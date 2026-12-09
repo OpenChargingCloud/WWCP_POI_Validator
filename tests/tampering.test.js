@@ -31,7 +31,10 @@ test('A change set changed after it was signed: its commit is refused, and every
 
     assert.equal(summary.verdict.level, 'error');
     assert.equal(summary.errors.length, 1);
-    assert.match(summary.errors[0], /^A commit of 'TH-commits-since-checkpoint-0\.json' \(revision 13\) is refused: The commit identification/);
+    // WWCP_POI.TS 0.6.0 checks the identification of the commit first. Since cd0acc5 it reads the change set first, as
+    // RoamingNetworkCommit.TryParse of WWCP_POI3 does, and refuses it as not identified by its content. With its next
+    // release on npm, only the second holds.
+    assert.match(summary.errors[0], /^A commit of 'TH-commits-since-checkpoint-0\.json' \(revision 13\) is refused: (The commit identification|Invalid change set: The change set '[0-9a-f]{64}' is not identified by its content)/);
 
     // Revisions 1 to 12 and the checkpoint after revision 6 hold; 13 is refused, 14 to 27 and three checkpoints follow it.
     assert.deepEqual(summary.head, { epoch: 1, revision: 12 });
