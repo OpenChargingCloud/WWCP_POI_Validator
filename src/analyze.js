@@ -982,7 +982,8 @@ export async function analyze(pool, settings, onProgress = () => {}) {
                             return { statement, ok: false, error };
                         });
                         try {
-                            verifyCheckpointPriceStatements(checkpoint, match.statements);
+                            // With the profiles of its epoch: a statement of an algorithm the epoch does not accept is refused (12.3, 11.4).
+                            verifyCheckpointPriceStatements(checkpoint, match.statements, history.epoch.profiles);
                             step.priceStatements.ok = step.priceStatements.statements.every(item => item.ok);
                         }
                         catch (e) {

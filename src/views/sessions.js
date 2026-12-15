@@ -11,7 +11,8 @@ import { emptyState } from './common.js';
 
 /** A badge for a status WWCP_POI.TS gives, from what it means: holds, does not hold, or not proven. */
 function statusBadge(status, title) {
-    const level = [ 'valid', 'bound', 'counted', 'current-snapshot', 'historical-attestation', 'rno-checkpoint', 'witnessed-checkpoint', 'witnessed-before-signed-start' ].includes(status) ? 'ok'
+    const level = [ 'valid', 'bound', 'counted', 'current-snapshot', 'historical-attestation', 'rno-checkpoint', 'witnessed-checkpoint', 'witnessed-before-signed-start',
+                   'bilateral-receipt-verified', 'driver-pinned-receipt-verified' ].includes(status) ? 'ok'
                 : [ 'invalid', 'ambiguous' ].includes(status) ? 'error'
                 : 'warn';
     return badge(status, level, title);
@@ -51,11 +52,36 @@ function meterKeyPart(meterKey) {
         h('h4', null, 'Its meter now ', statusBadge(evidence.association)),
         facts([
             [ 'Meter', h('span', null, h('code', null, binding.meterId), ` · serial ${binding.meterSerialNumber}, of the charging station `, h('code', null, binding.chargingStationId)) ],
+            [ 'Stated as', binding.meterSource !== undefined ? `the key of ${meterSourceText(binding.meterSource)}` : undefined ],
             [ 'Its key', keyLine(binding.key, sessionKey) ],
             [ 'As of', h('span', null, `revision ${evidence.revision}, commit `, shortId(evidence.commitId, 12), `, valid until ${formatTime(evidence.validUntil)}`) ],
         ]),
         h('p', 'note', 'The meter of the EVSE and its key as the attested version states them now, the serial number exactly the one the session names: an observation of the current version, valid no longer than the attestations and the certified keys counted. No claim of the time it measured (WWCP_POI.TS, verifyMeterKey).'));
 
+}
+
+/** Where the key of a meter is stated: of the meter of the EVSE, of a meter of its station, or of the station itself. */
+const METER_SOURCES = {
+    'evse-meter':        'the meter of the EVSE',
+    'station-meter':     'a meter of the charging station',
+    'charging-station':  'the charging station itself',
+};
+
+const meterSourceText = (source) => METER_SOURCES[source] ?? `'${source}', a source this page does not know`;
+
+/** The receipt of the consent of the customer: who countersigned it and when, or why it was refused. */
+function consentLine(result) {
+    const receipt = result.consentReceipt;
+    if (receipt === undefined)
+        return statusBadge(result.customerConsent, 'The session brings no receipt of the consent of its customer');
+    return h('span', null, statusBadge(result.customerConsent),
+        receipt.status !== 'invalid'
+            ? h('div', 'muted small', [
+                  receipt.consentedAt     !== undefined ? `signed by the customer ${formatTime(receipt.consentedAt)} with a key of this session alone` : null,
+                  receipt.signer          !== undefined ? `countersigned by ${receipt.signer}${receipt.role === 'eMobilityProvider' ? ', its e-mobility provider' : receipt.role === 'chargingStationOperator' ? ', its operator' : ''}${receipt.countersignedAt !== undefined ? ` ${formatTime(receipt.countersignedAt)}` : ''}` : null,
+                  receipt.driverOrigin === 'caller-pinned' ? 'the key or receipt the driver pinned' : 'no key or receipt pinned by the driver',
+              ].filter(Boolean).join('; '))
+            : null);
 }
 
 /** A measurement key, by its identification, and whether it is the key of the session. */
@@ -79,7 +105,8 @@ function historicalPart(historical) {
         h('table', 'grid', h('thead', null, h('tr', null, h('th', null, 'Measured'), h('th', null, 'Meter and key'), h('th', null, 'Version'), h('th', null, 'Attested until'))),
             h('tbody', null, ...verification.bindings.map(binding => h('tr', null,
                 h('td', null, ...binding.evidence.measurementTimes.map(time => h('div', null, formatTime(time)))),
-                h('td', null, h('code', null, binding.meterId), h('div', null, keyLine(binding.key, sessionKey ? true : undefined))),
+                h('td', null, h('code', null, binding.meterId), binding.meterSource !== undefined ? h('div', 'muted small', `of ${meterSourceText(binding.meterSource)}`) : null,
+                    h('div', null, keyLine(binding.key, sessionKey ? true : undefined))),
                 h('td', null, `revision ${binding.evidence.revision}, `, shortId(binding.evidence.commitId, 12)),
                 h('td', null, formatTime(binding.evidence.attestationValidUntil)))))),
         h('div', null, ...verification.versions.map(version => h('div', null, 'Published: ', statusBadge(version.publication),
@@ -116,7 +143,7 @@ function pricesPart(prices) {
             [ 'Published in a checkpoint', h('span', null, statusBadge(result.publication), result.checkpointIds.length ? h('span', null, ' ', ...result.checkpointIds.map(id => shortId(id, 12))) : null,
                   result.witnessedBy.length ? h('span', 'muted small', ` witnessed by ${result.witnessedBy.join(', ')}`) : null) ],
             [ 'Published before the start', statusBadge(result.publicationBeforeStart, 'Receipts of independent witnesses, of organizations the policy of the settings authorizes, that retrieved this offer publicly before the signed start') ],
-            [ 'Consent of the customer', statusBadge(result.customerConsent) ],
+            [ 'Consent of the customer', consentLine(result) ],
             [ 'The latest or only offer', statusBadge(result.latestOrSoleOffer) ],
             [ 'Gaps in the chain of statements', result.chainGaps ? badge('yes', 'warn') : undefined ],
         ]),
@@ -129,7 +156,7 @@ function pricesPart(prices) {
                 h('td', null, statusBadge(receipt.status), h('div', 'muted small', receipt.detail)))))) : null,
         witnesses ? h('p', 'muted small', `${plural(witnesses.organizations.length, 'organization')} of ${witnesses.requiredOrganizations} required counted; the start itself is ${witnesses.actualStartTime.replaceAll('-', ' ')}.`) : null,
         result.diagnostics.length ? h('ul', 'warnings', ...result.diagnostics.map(text => h('li', null, text))) : null,
-        h('p', 'note', 'The operator signed the price statement and bound it to the start of this session: its assertion, not the consent of the customer. That the offer was public before the session started only receipts of witnesses can show, counted when their organizations, keys and clocks are authorized by the policy of the settings, once per organization; a receipt the session brings authorizes nobody (WWCP_POI.TS, verifySessionPriceEvidence).'));
+        h('p', 'note', 'The operator signed the price statement and bound it to the start of this session: its assertion, not the consent of the customer. That only a receipt of the customer shows, signed before the start with a key of this session alone over the price bound, and countersigned by the operator or the e-mobility provider; it proves no identity of the customer. That the offer was public before the session started only receipts of witnesses can show, counted when their organizations, keys and clocks are authorized by the policy of the settings, once per organization; a receipt the session brings authorizes nobody (WWCP_POI.TS, verifySessionPriceEvidence).'));
 
 }
 

@@ -63,8 +63,11 @@ epochs and price statements fit together.
   checks them (WWCP_POI.TS 0.2.0): the meter of the EVSE and the key it signs with as the network states them now
   (`verifyMeterKey`), and as it stated them when the meter measured, with the checkpoints naming those versions
   (`verifyHistoricalMeterEvidence`); the prices bound to the session at its start, and the receipts of witnesses that
-  they were public before it (`verifySessionPriceEvidence`). What is not proven is said as such: the independent time of
-  a measurement, the latest version, the consent of the customer, the latest or only offer. The measurements themselves,
+  they were public before it, and the receipt of the consent of the customer, signed before the start with a key of the
+  session alone and countersigned by the operator (`verifySessionPriceEvidence`); for each meter key, whether the network
+  states it as the key of the meter of the EVSE, of a meter of its station or of the station itself. What is not proven
+  is said as such: the independent time of a measurement, the latest version, the consent of a customer without a
+  receipt, the latest or only offer. The measurements themselves,
   signed by the meter, are Chargy's to check.
 - **Documents** — everything loaded, as POI reads it. A document can be **edited and verified again**: change a price, a
   power, an identification or a signature, and see which check refuses it.
@@ -100,10 +103,11 @@ epochs and price statements fit together.
      exchanges, of which the one in euros pays, its offers URL, and the secure dynamic QR code of its stations, on their display, at its first charging park over Bluetooth Low Energy and NFC as well) and names its web payment page, with one of its own for its first charging park; four witnessed checkpoints, price statements and station proofs.
      Signed with test keys of fixed seeds.
    - **An app: charging sessions and trust transitions**, of the test network `CHARGY-POI-DEMO` WWCP_POI.TS keeps among
-     its test vectors (public test keys only). 18 sessions: the meter and its key from the proof of the station, now and
+     its test vectors (public test keys only). 27 sessions: the meter and its key from the proof of the station, now and
      when it measured; prices bound to the session in Ed25519, ML-DSA-65 and decimals as signed; and the receipts of the
      publication of the prices, witnessed by two organizations before the start, or not proven or refused for one reason
-     each. And how its trust moves on: a proof under its trust anchor, a transition to other identity keys and one to
+     each; and receipts of the consent of the customer, one verified and eight refused for one reason each. And how its
+     trust moves on: a proof under its trust anchor, a transition to other identity keys and one to
      epoch 2 — two ways on from the same policy —, a proof under each, and a transition refused.
 
    The demos are checked *as of the time of their recording*, as their attestations were valid for 15 minutes back then;
@@ -229,7 +233,7 @@ node "D:\Coding\OpenChargingCloud\WWCP_POI_Validator\tools\mock-poi-server.mjs" 
   its manifest; the run and the time it is checked as of are those of `WWCP_POI.TS/tests/at.ts` (`VECTORS_RUN`, `AT`),
   so that running it again after WWCP_POI.TS moved on to a new run follows it. Its package on npm carries no test
   vectors: they are read from a checkout of WWCP_POI.TS next to the validator, at the tag of the release the validator
-  takes (`v0.7.0` today), or from the path given as its argument:
+  takes (`v0.8.0` today), or from the path given as its argument:
 
   ```bash
   node "D:\Coding\OpenChargingCloud\WWCP_POI_Validator\tools\vendor-qa-demo.mjs"
@@ -237,7 +241,8 @@ node "D:\Coding\OpenChargingCloud\WWCP_POI_Validator\tools\mock-poi-server.mjs" 
 
 - `tools/vendor-sessions-demo.mjs` copies the charging sessions of the same checkout (`tests/vectors`, since 0.2.0)
   into `demo/sessions`: five sessions as they are, and the one session of `price-publication.json` once with each of its
-  13 variants of the receipts of the publication of its prices in its place, each described in the manifest; and of
+  13 variants of the receipts of the publication of its prices in its place, each described in the manifest; the nine
+  sessions with a receipt of the consent of their customer of `chargy/POIPrices`, of the same trust anchor; and of
   `trust-transitions.json` the proofs and transitions, in the order an app meets them; the trusted witness of the
   checkpoints and the policy of the witnesses of price publications go into the settings:
 

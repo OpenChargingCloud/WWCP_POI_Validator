@@ -45,6 +45,15 @@ test('Sessions: every session of the demo, as an app checks it with the trust an
         'publication-tampered-receipt.chargy':      [ '—', 'rno-checkpoint', 'bound', 'invalid' ],
         'publication-future-receipt.chargy':        [ '—', 'rno-checkpoint', 'bound', 'invalid' ],
         'publication-private-source.chargy':        [ '—', 'rno-checkpoint', 'bound', 'invalid' ],
+        'consent-valid.chargy':                     [ '—', 'witnessed-checkpoint', 'bound', 'not-proven' ],
+        'consent-after-start.chargy':               [ '—', 'witnessed-checkpoint', 'bound', 'not-proven' ],
+        'consent-expired-before-start.chargy':      [ '—', 'witnessed-checkpoint', 'bound', 'not-proven' ],
+        'consent-wrong-price.chargy':               [ '—', 'witnessed-checkpoint', 'bound', 'not-proven' ],
+        'consent-mode-mismatch.chargy':             [ '—', 'witnessed-checkpoint', 'bound', 'not-proven' ],
+        'consent-cpo-key.chargy':                   [ '—', 'witnessed-checkpoint', 'bound', 'not-proven' ],
+        'consent-rno-key.chargy':                   [ '—', 'witnessed-checkpoint', 'bound', 'not-proven' ],
+        'consent-tampered-customer.chargy':         [ '—', 'witnessed-checkpoint', 'bound', 'not-proven' ],
+        'consent-tampered-counter.chargy':          [ '—', 'witnessed-checkpoint', 'bound', 'not-proven' ],
     });
 
     // The meter signed with the key the network states for it, when it measured as well; the decimals as signed.
@@ -53,9 +62,38 @@ test('Sessions: every session of the demo, as an app checks it with the trust an
 
     // A refused receipt is a finding, with the reason WWCP_POI.TS gives; not proven is none.
     const sessionErrors = summary.errors.filter(text => text.startsWith('The charging session'));
-    assert.equal(sessionErrors.length, 7);
-    assert.ok(sessionErrors.every(text => /^The charging session 'publication-[a-z-]+\.chargy': a receipt of the publication of its prices is refused \(.+\)\.$/.test(text)), sessionErrors.join('\n'));
+    assert.equal(sessionErrors.length, 15);
+    assert.ok(sessionErrors.every(text => /^The charging session '(publication-[a-z-]+\.chargy': a receipt of the publication of its prices|consent-[a-z-]+\.chargy': the receipt of the consent of its customer) is refused \(.+\)\.$/.test(text)), sessionErrors.join('\n'));
     assert.deepEqual(summary.warnings, []);
+
+});
+
+test('Sessions: the consent of the customer, verified where its receipt holds, refused for the reason WWCP_POI.TS gives', async () => {
+
+    const report  = await analyzeDemo('sessions');
+    const consent = Object.fromEntries(report.sessions.map(result => [ result.document.name, result.prices?.verification?.customerConsent ]));
+    const reason  = (name) => report.sessions.find(result => result.document.name === `consent-${name}.chargy`).prices.verification.diagnostics.join('; ');
+
+    // As the vectors of WWCPPOIConformanceTests have it (poi-verifier.json, consent-session-*): no consent policy pinned.
+    assert.equal(consent['consent-valid.chargy'], 'bilateral-receipt-verified');
+    for (const name of [ 'after-start', 'expired-before-start', 'wrong-price', 'mode-mismatch', 'cpo-key', 'rno-key', 'tampered-customer', 'tampered-counter' ])
+        assert.equal(consent[`consent-${name}.chargy`], 'invalid', name);
+
+    // A session without a receipt proves no consent.
+    assert.equal(consent['session-price-ed.chargy'], 'not-proven');
+
+    assert.match(reason('after-start'),        /does not cover this EVSE, network or session start time/);
+    assert.match(reason('wrong-price'),        /does not bind the exact selected session terms/);
+    assert.match(reason('cpo-key'),            /cannot serve as an ephemeral customer consent key/);
+    assert.match(reason('tampered-customer'),  /Invalid ephemeral customer consent signature/);
+    assert.match(reason('tampered-counter'),   /Invalid consent receipt countersignature/);
+
+    const valid = report.sessions.find(result => result.document.name === 'consent-valid.chargy');
+    assert.equal(valid.ok, true);
+    assert.deepEqual([ valid.prices.verification.consentReceipt.signer, valid.prices.verification.consentReceipt.role ], [ 'DE*POI', 'chargingStationOperator' ]);
+
+    // Every meter key of the demo is stated as the key of the meter of the EVSE.
+    assert.ok(report.sessions.every(result => [ result.meterKey?.binding, ...(result.historical?.verification?.bindings ?? []) ].filter(Boolean).every(binding => binding.meterSource === 'evse-meter')));
 
 });
 
@@ -85,7 +123,7 @@ test('Sessions: the trust anchor a session brings is not trusted by itself, nor 
     // No trust anchor in the settings: nothing of a session is checked, it only offers its own.
     const none = await analyzeDemo('sessions', { settings: { trustAnchorText: '' } });
     assert.ok(none.sessions.every(result => result.authority === 'none' && result.meterKey === undefined && result.prices === undefined));
-    assert.equal(summaryOf(none).warnings.length, 18);
+    assert.equal(summaryOf(none).warnings.length, 27);
 
     // Two holders, a quorum of two: without one of them, no trust context.
     const anchor = TrustAnchor.parse(readDemo('sessions').manifest.trustAnchor);

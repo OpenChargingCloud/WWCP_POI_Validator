@@ -21,8 +21,8 @@
   "dependencies": {
     "@noble/curves": "^2.5.0",
     "@noble/hashes": "^2.5.0",
-    "@open-charging-cloud/wwcp-poi": "^0.7.0",
-    "@vanaheimr/cose": "^0.16.1",
+    "@open-charging-cloud/wwcp-poi": "^0.8.0",
+    "@vanaheimr/cose": "^0.17.0",
     "leaflet": "^1.9.4",
     "qrcode-generator": "^2.0.4"
   },

@@ -151,7 +151,10 @@ export function analyzeSessions(documents, settings, issue) {
             current = result.evaluation.context;
             if (current === undefined)
                 return refuse(`the identity keys trusted here give no trust context for the key statement of its operator: ${(result.evaluation.verificationError ?? 'signatures, signers, quorum or validity do not hold.').replace(/[^.!?]$/, '$&.')}`);
-            historical = HistoricalTrustContext.create(anchor, operator.keyStatement, { ...options, now: at });
+            // Its operation clock stands at the moment the page checks as of, as the conformance tests of WWCP_POI.TS
+            // replay it: since 0.8.0 a historical authorization expires 60 seconds of that clock after it began, and
+            // `now` alone no longer replays a past moment. It is made for this one session and dropped after it.
+            historical = HistoricalTrustContext.create(anchor, operator.keyStatement, { ...options, now: at, clock: () => at });
         }
         catch (e) {
             return refuse(`the key statement of its operator: ${message(e)}`);
@@ -218,4 +221,5 @@ const REFUSALS = {
     applicability:           'its prices can not be bound to it',
     publication:             'the publication of its prices in a checkpoint does not verify',
     publicationBeforeStart:  'a receipt of the publication of its prices is refused',
+    customerConsent:         'the receipt of the consent of its customer is refused',
 };

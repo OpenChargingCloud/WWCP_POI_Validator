@@ -82,6 +82,31 @@ const unknown = Object.keys(publication.variants).filter(variant => !(variant in
 if (unknown.length > 0)
     throw new Error(`price-publication.json has variants not described here: ${unknown.join(', ')}`);
 
+/**
+ * Sessions with a receipt of the consent of their customer (since 0.7.0): the customer signed the price before the start
+ * with a key of this session alone, the operator countersigned it. Of the same network and trust anchor, made by
+ * WWCPPOIConformanceTests among the price evidence of Chargy (chargy/POIPrices).
+ */
+const CONSENT = {
+    'consent-valid.chargy':                 'Consent of the customer: signed before the start with a key of this session alone, countersigned by the operator',
+    'consent-after-start.chargy':           'Consent countersigned by the operator after the start: refused',
+    'consent-expired-before-start.chargy':  'Consent whose window ended before the start: refused',
+    'consent-wrong-price.chargy':           'Consent to 0.29 EUR/kWh, where the session binds 0.35 EUR/kWh: refused',
+    'consent-mode-mismatch.chargy':         'Consent to a contract, where the operator names a session paid ad hoc: refused',
+    'consent-cpo-key.chargy':               'Consent signed with the signing key of the operator as the key of the customer: refused',
+    'consent-rno-key.chargy':               'Consent signed with a signing key of the roaming network operator as the key of the customer: refused',
+    'consent-tampered-customer.chargy':     'Consent whose signature of the customer was changed after signing: refused',
+    'consent-tampered-counter.chargy':      'Consent whose countersignature of the operator was changed after signing: refused',
+};
+
+for (const [ name, description ] of Object.entries(CONSENT)) {
+    const text = read(join('chargy', 'POIPrices', name));
+    if (parseJSON(text).poiEvidence?.bootstrap?.trustAnchor !== publication.session.poiEvidence.bootstrap.trustAnchor)
+        throw new Error(`${name} is of another trust anchor than the sessions`);
+    writeFileSync(join(target, name), text);
+    files.push({ path: name, description });
+}
+
 const sessions = files.length;
 
 // How the trust of the network moves on, in the order an app would meet it. The two transitions start from the same
@@ -110,7 +135,7 @@ const manifest = {
     title:               'An app: charging sessions and trust transitions',
     description:         `${sessions} charging sessions of the test network ${meta.networkId} of WWCP_POI.TS, as Chargy writes them: the meter and its key from the proof of the ` +
                          'station, now and when it measured; prices bound to the session, in Ed25519, ML-DSA-65 and decimals; and the receipts of the publication of the prices, ' +
-                         'witnessed before the start or refused for one reason each. And how the trust of the network moves on: trust transitions to other identity keys, and ' +
+                         'witnessed before the start or refused for one reason each; and receipts of the consent of the customer, verified or refused for one reason each. And how the trust of the network moves on: trust transitions to other identity keys, and ' +
                          'to epoch 2, with a proof under each. Public test keys only.',
     source:              'tools/vendor-sessions-demo.mjs',
     recordedAt:          publication.now,
