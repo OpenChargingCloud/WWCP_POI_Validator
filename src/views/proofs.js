@@ -407,21 +407,23 @@ function evTalerEvidenceCard(result, actions) {
             verified.flatFee && verified.flatFee.toFixed(2) !== '0.00' ? `flat fee ${money(verified.flatFee, verified.currency)}`   : null,
             verified.reserve   ? `reserve ${money(verified.reserve, verified.currency)}`    : null,
         ].filter(Boolean);
-        return h('tr', step.ok ? null : 'error-row',
+        return h('tr', step.ok === false ? 'error-row' : null,
             h('td', 'num', step.index + 1),
             h('td', null, h('code', null, step.orderId ?? '?'), verified?.start ? h('div', 'muted small', `starts at ${kWh(verified.start.reading.energy)}, signed by ${verified.start.signedBy}`) : null),
             h('td', null, terms ? terms.step.covers.toString() : '—'),
             h('td', 'num nowrap', terms ? money(terms.amount, terms.currency) : '—'),
             h('td', 'small', parts.length ? parts.join(', ') : '—'),
             h('td', 'small', terms ? time(terms.payDeadline) : '—'),
-            h('td', null, step.ok ? h('span', null, badge('verified', 'ok'), ' ', amountCheck(verified.amountCheck)) : h('span', null, badge('refused', 'error'), h('div', 'error-text small', step.error))));
+            h('td', null, step.ok === true      ? h('span', null, badge('verified', 'ok'), ' ', amountCheck(verified.amountCheck))
+                        : step.ok === undefined ? badge('not checked here', 'info', 'It starts at a signed meter value, or follows a step that does: the Chargy WebApp verifies it')
+                        :                         h('span', null, badge('refused', 'error'), h('div', 'error-text small', step.error))));
     })));
 
     const diagnostics = [ ...steps.flatMap(step => step.verified?.diagnostics ?? []), ...(verification?.diagnostics ?? []) ];
 
     return h('div', `card ${result.ok === false ? 'error-card' : ''}`,
         h('div', 'card-title-row', h('h3', null, `A session paid with EV Taler at ${result.evseId || '?'}`),
-            result.ok === true ? badge('verified', 'ok') : result.ok === false ? badge('refused', 'error') : badge('not settled', 'warn')),
+            result.ok === true ? badge('verified', 'ok') : result.ok === false ? badge('refused', 'error') : settlement ? badge('partly verified', 'info') : badge('not settled', 'warn')),
         result.ok === false ? h('p', 'error-text', `At ${result.failedAt}: ${result.error}`) : null,
         result.detail ? h('p', 'note', result.detail) : null,
 
@@ -438,12 +440,10 @@ function evTalerEvidenceCard(result, actions) {
                                                                  : 'by the charging tariff itself, as the proof gives it: no price statement priced it')) : undefined ],
             [ 'Was the operator paid?', first ? h('span', null, `${plural(steps.length, 'order')}, each of the merchant `, shortId(first.merchant.merchantPublicKey, 16), ' the station proof gives',
                                                     h('div', 'muted small', `at ${first.merchant.merchantBaseURL}, with exchanges of its EV Taler merchant in ${first.currency}`)) : undefined ],
-            [ 'Was it delivered?', verification ? h('span', null, `${kWh(verification.start.reading.energy)} to ${kWh(verification.end.reading.energy)}: `, h('strong', null, kWh(verification.energy)),
-                                                      h('div', 'muted small', `${time(verification.start.reading.timestamp)} to ${time(verification.end.reading.timestamp)}; both signed by ${verification.start.signedBy}, meter ${verification.start.reading.meterSerialNumber}, with the measurement key `, shortId(verification.start.keyId, 12), ' the proof gives',
-                                                          verification.end.reading.algorithm ? `, OCMF with ${verification.end.reading.algorithm}` : '')) : undefined ],
-            [ 'Was the rest refunded?', settlement ? h('span', null, h('strong', null, money(settlement.price, settlement.currency)), ` of ${money(settlement.paid, settlement.currency)} paid, `, h('strong', null, `${money(settlement.refunded, settlement.currency)} refunded`), ' ',
-                                                         verification ? amountCheck(verification.priceCheck) : null,
-                                                         h('div', 'muted small', `settlement statement signed by ${settlement.signer} at ${time(settlement.signedAt)} with the key `, shortId(settlement.keyId, 12), ', which may sign payments')) : undefined ],
+            [ 'Was it delivered?', settlement ? h('span', null, h('strong', null, kWh(settlement.energy)), ` from ${time(settlement.start)} to ${time(settlement.end)}, as the settlement statement says`,
+                                                    h('div', 'muted small', 'Not verified here: its two signed meter values are for a transparency software that knows the format of the meter, such as the Chargy WebApp.')) : undefined ],
+            [ 'Was the rest refunded?', settlement ? h('span', null, h('strong', null, money(settlement.price, settlement.currency)), ` of ${money(settlement.paid, settlement.currency)} paid, `, h('strong', null, `${money(settlement.refunded, settlement.currency)} refunded`),
+                                                         h('div', 'muted small', `as the settlement statement of ${settlement.signer} says it, signed at ${time(settlement.signedAt)} with the key `, shortId(settlement.keyId, 12), '; not verified here, since it rests on the signed meter values')) : undefined ],
             [ 'Document', h('span', null, linkButton(result.document.name, () => actions.showDocument(result.document)), ` (${formatBytes(result.document.size)})`) ],
         ]),
 
@@ -453,7 +453,8 @@ function evTalerEvidenceCard(result, actions) {
 
         h('p', 'note', 'Months later, when the session is disputed, this file alone decides it (EVTaler.md 7): the station proof as the session began gives the merchant, the tariff and the measurement keys; every step names the roaming network, the EVSE, that tariff and the price statement current then, follows the step before, and its amount is recalculated where the prices are of the simple profile; ' +
                        'the settlement statement of the operator names the orders, both signed meter values and what was refunded. A part that fails ends it, since each builds on the one before. ' +
-                       'The signed meter values are OCMF, verified here as far as the example needs it (one good reading in kWh, ECDSA-secp256r1-SHA256); Chargy verifies OCMF in full. Not checked: that the wallet paid these orders and got the refund, which only the wallet and the exchange know.'));
+                       'This page checks what WWCP_POI decides: the station, its merchant, its tariff and its measurement keys, and the steps as long as they start without a signed meter value. ' +
+                       'Verifying what a meter signed is the part of a transparency software that knows its format: the Chargy WebApp verifies the steps after them and the settlement statement. Checked by neither: that the wallet paid these orders and got the refund, which only the wallet and the exchange know.'));
 
 }
 

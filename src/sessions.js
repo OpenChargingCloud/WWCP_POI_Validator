@@ -30,7 +30,7 @@ function ocmfPayload(text) {
 }
 
 /** A time as OCMF writes it, `2026-06-01T10:00:00,000+0000 S`, in milliseconds. */
-export function ocmfTime(text) {
+function ocmfTime(text) {
     const match = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}),(\d{3})([+-]\d{2})(\d{2})/.exec(String(text));
     if (match === null)
         throw new Error(`'${text}' is no time as OCMF writes it.`);
