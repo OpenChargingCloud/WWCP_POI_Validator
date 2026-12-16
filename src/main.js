@@ -411,8 +411,8 @@ const actions = {
         state.selection.historyStep = { epoch, index };
         switchTab('history');
     },
-    showVersion(epoch, revision) {
-        state.selection.version = `${epoch}:${revision}`;
+    showVersion(epoch, revision, key) {
+        state.selection.version = key ?? `${epoch}:${revision}`;
         switchTab('network');
     },
     showEntity(epoch, revision, entity) {

@@ -1,0 +1,514 @@
+[
+  {
+    "@id": "cb94e76b05c33872e11d6ac17ef2ad9e23b895f7a86125aa7a1b7050f7c87963",
+    "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/commit/v3",
+    "roamingNetworkId": "SU",
+    "revision": 1,
+    "eTags": [
+      [
+        "json",
+        "sha256",
+        "hex",
+        "6787d251a11a0bf8c58f763a11459fc044d6fb2456fc9d9779337a34f5de14a3"
+      ],
+      [
+        "cbor",
+        "sha256",
+        "hex",
+        "ea67e02a1f107c76ed2e0f0eb3249f1b7e6307201bb540d6dfe26d70f591a138"
+      ],
+      [
+        "effectiveTree",
+        "sha256",
+        "hex",
+        "100f9eb7af0ef36b50d03ad2bfeef7b5898e2fc481ec19ada3808d1da091d686"
+      ]
+    ],
+    "parentIds": [
+      "2e2b106f2b39e83a370d135621986484de8d84675eca7cead2a5d8316937cbcb"
+    ],
+    "changeSet": {
+      "@id": "5f5c9a8a907b72c822f585e96a1a3adaaf159eff59a5a603961ca9bbae207fe2",
+      "roamingNetworkId": "SU",
+      "createdAt": "2026-11-03T08:01:01.800Z",
+      "description": {
+        "en": "Two charging station operators join the network"
+      },
+      "changes": [
+        {
+          "kind": "Add",
+          "entityType": "ChargingStationOperator",
+          "entityId": "DE*XSA",
+          "newValue": {
+            "@id": "DE*XSA",
+            "name": {
+              "en": "Saale Strom (test)"
+            },
+            "description": {
+              "en": "A generated charging station operator of the Saale-Unstrut test network, around Naumburg."
+            },
+            "signingKeys": [
+              {
+                "@id": "35b0e7708838e1054207f63dfe35c651b6728ec8e905e1a9d77ea7e4598f2385",
+                "key": "pAECIAEhWCC918Fn8Oelp1seUaDCBvtWIQnqkORJsNc57/RTFfm7MCJYIDhzdURtDKdHC3pzy/VrJopi1ORxG+cVbeDhMIfFifYB",
+                "notAfter": "2028-11-01T00:00:00.000Z",
+                "usages": [
+                  "priceStatements",
+                  "tariffs"
+                ]
+              },
+              {
+                "@id": "a06a857656fd85a52b0ddd6fa349f4db8afb9ac2be6ea6b22614a2e53fc8fd02",
+                "key": "pAECIAEhWCBSA8Hv7GurarrrnFEIgpx/GJFGkK7nUWchLOJ29dgnrCJYICg5/y61xZ40oeCjGMOfwIogV05LPoo/Ocq32CEi/vpc",
+                "notAfter": "2028-11-01T00:00:00.000Z",
+                "usages": [
+                  "infrastructure"
+                ]
+              }
+            ],
+            "identityKeys": [
+              {
+                "@id": "0d5aef8f9cd6e3feff3eba8c565157b530fee4e500f69448f4e370a13bd3c33d",
+                "key": "owEBIAYhWCBq+yC0mfuip2fp9yX1wzLKz++La/IzSOmtGdsKQY2YIQ=="
+              }
+            ],
+            "created": "2026-11-02T08:01:01.800Z",
+            "lastChange": "2026-11-02T08:01:01.800Z"
+          }
+        },
+        {
+          "kind": "Add",
+          "entityType": "ChargingStationOperator",
+          "entityId": "DE*XSB",
+          "newValue": {
+            "@id": "DE*XSB",
+            "name": {
+              "en": "Unstrut Laden (test)"
+            },
+            "description": {
+              "en": "A generated charging station operator of the Saale-Unstrut test network, around Freyburg."
+            },
+            "signingKeys": [
+              {
+                "@id": "3cd528d56cf9f8c3df5b04d068823349379f6dd5072c4951c9931cb29bfa8172",
+                "key": "pAECIAEhWCC3swODuanmTidw/6bkeOOgGUXLg4Xr+dAmGzSS2wEoTyJYIAC1E54LrphQmDeCq3x7ggQELvwhMOrjc5xedSjKQh0B",
+                "notAfter": "2028-11-01T00:00:00.000Z",
+                "usages": [
+                  "priceStatements",
+                  "tariffs"
+                ]
+              },
+              {
+                "@id": "6a85df129797011e00aa8a8a6b08d431b57662bf760206a0b963aa2bb66f6d10",
+                "key": "pAECIAEhWCAXgF4nsmWBIzR8QtRbskrwkAnppHT+Bu47LkuZPdPuRSJYIEMPyaRJdMu6uaunV11HVJZ2moL13EHIFzBtGWrf/oau",
+                "notAfter": "2028-11-01T00:00:00.000Z",
+                "usages": [
+                  "infrastructure"
+                ]
+              }
+            ],
+            "identityKeys": [
+              {
+                "@id": "a850164501fdcd2312455a9dd5f0e36669c5efb3c151c74204772cd69606c9f4",
+                "key": "owEBIAYhWCDQWA+644oz0GRBF+ME6LQTh34B+eGU7LUlFcHQCqtZdg=="
+              }
+            ],
+            "created": "2026-11-02T08:01:01.800Z",
+            "lastChange": "2026-11-02T08:01:01.800Z"
+          }
+        }
+      ],
+      "beforeETags": [
+        [
+          "json",
+          "sha256",
+          "hex",
+          "cf0a3720a3c0b1abcbcca48e37b8d2189fdb3d103a279d83690394bb3464e77b"
+        ],
+        [
+          "cbor",
+          "sha256",
+          "hex",
+          "f8c43d7b317ad7e900da680c4a11a1b5c739cbf9985ef1f0b0d41261286ded12"
+        ]
+      ],
+      "afterETags": [
+        [
+          "json",
+          "sha256",
+          "hex",
+          "6787d251a11a0bf8c58f763a11459fc044d6fb2456fc9d9779337a34f5de14a3"
+        ],
+        [
+          "cbor",
+          "sha256",
+          "hex",
+          "ea67e02a1f107c76ed2e0f0eb3249f1b7e6307201bb540d6dfe26d70f591a138"
+        ]
+      ],
+      "signatures": [
+        {
+          "algorithm": "ES256",
+          "keyId": "31bf6d19951b79165dc4a3528a5047a573c46cbdd4494f898248254898c33503",
+          "value": "I9ThfrdTKSprc1FLfVBDq0YU0nAhcPv595uHkE2hH1Q+oEmZ8SeSVs5SX1fdKEvPIzfJllnIqM13WojzWE/C+Q=="
+        },
+        {
+          "algorithm": "ES256",
+          "keyId": "8d99d54d537cbf6e7b1832b02c4518bf53993b46870abe0a46556eb81bdaef8e",
+          "value": "lbnXTXQ12c/ur/lb2rkUZYZVc+1kIAMULlN3FUyb8sfN0WqgXaV/MBkegR1YpFmCmo7NpSlsIfC5zqjWDBNf+Q=="
+        },
+        {
+          "algorithm": "Ed25519",
+          "keyId": "0d5aef8f9cd6e3feff3eba8c565157b530fee4e500f69448f4e370a13bd3c33d",
+          "value": "Y5aCAMbInV+eCH+zWrnt6FeA7lCpH/g1rkJXHkOp9eojM4dJNj5TucYWe5uPYt2NRdqmQkVRJaNy8FlKkuFgCw=="
+        },
+        {
+          "algorithm": "Ed25519",
+          "keyId": "a850164501fdcd2312455a9dd5f0e36669c5efb3c151c74204772cd69606c9f4",
+          "value": "ABL3OfbosQfRvFNqoaeSXktatSZKh7FeP8rbkvP/gJ5vnSiOe0dv/m+H4L+bgj7KcuWKD5JK4w+Ubo3QW+ZaCQ=="
+        }
+      ]
+    },
+    "signatures": [
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-03T08:01:32.400Z",
+        "algorithm": "ES256",
+        "keyId": "31bf6d19951b79165dc4a3528a5047a573c46cbdd4494f898248254898c33503",
+        "value": "qazs8pt0MVlBpQgeIsm/iY8YYxvE5ySspg3IayuL1S9e9jKvQp0GD4xwTOCY96lCsIhPs+0O4hHjhgiZPKJJ7A=="
+      },
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-03T08:01:33.000Z",
+        "algorithm": "ES256",
+        "keyId": "8d99d54d537cbf6e7b1832b02c4518bf53993b46870abe0a46556eb81bdaef8e",
+        "value": "hQDbDuzdOHi4YxO/geQaZ2K+4u6m1zV7xKclL1GyhGhZKlqPMUxnh5VA+eLJzVcSuwJjCBE2kukLqLHl8l94BQ=="
+      },
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-03T08:01:33.600Z",
+        "algorithm": "ES256",
+        "keyId": "494e3805859cbb06118c126ca023c9248f9a65d321cfe1f50ba1a01c9526f990",
+        "value": "bKQzGfszo9Kjinh23b/d4aTcLgkJ/91Eq74h9hQArenMwvfmQsisK2PoZZqxOhk8WCa6ueEsNnwsvnhOws3C3Q=="
+      }
+    ]
+  },
+  {
+    "@id": "39e22304b80caf39e2f9d4a35dd82b9c54ad26fbd61aee98d741b43507cdb3de",
+    "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/commit/v3",
+    "roamingNetworkId": "SU",
+    "revision": 2,
+    "eTags": [
+      [
+        "json",
+        "sha256",
+        "hex",
+        "76f486e300196f356371aa5569f43ef99d894d8244f282bcdaa4f61c42d51f5b"
+      ],
+      [
+        "cbor",
+        "sha256",
+        "hex",
+        "67bc6084ff5267cc36fbb9018719cac5847df6b91c1d8c63917b2eb36d12b2f7"
+      ],
+      [
+        "effectiveTree",
+        "sha256",
+        "hex",
+        "c8553dc3cb4c1a6f507e31c1ce73432ea22cc072520bd8f0a529511ec0d65c45"
+      ]
+    ],
+    "parentIds": [
+      "cb94e76b05c33872e11d6ac17ef2ad9e23b895f7a86125aa7a1b7050f7c87963"
+    ],
+    "changeSet": {
+      "@id": "571ef45629729e7d32af8acc32144e31c455aaac195a4687fe2ffc727213a244",
+      "roamingNetworkId": "SU",
+      "createdAt": "2026-11-03T16:01:33.600Z",
+      "description": {
+        "en": "The tariffs and EVSE templates of both operators"
+      },
+      "changes": [
+        {
+          "kind": "Add",
+          "entityType": "ChargingTariff",
+          "entityId": "DE*XSA*T_AC",
+          "newValue": {
+            "@id": "DE*XSA*T_AC",
+            "name": {
+              "en": "AC charging"
+            },
+            "currency": "EUR",
+            "elements": [
+              {
+                "priceComponents": [
+                  {
+                    "type": "ENERGY",
+                    "price": 0.49,
+                    "stepSize": 1
+                  }
+                ]
+              }
+            ],
+            "created": "2026-11-03T08:01:33.600Z",
+            "lastChange": "2026-11-03T08:01:33.600Z"
+          }
+        },
+        {
+          "kind": "Add",
+          "entityType": "EVSETemplate",
+          "entityId": "DE*XSA*ET_AC",
+          "newValue": {
+            "@id": "DE*XSA*ET_AC",
+            "name": {
+              "en": "AC EVSE, 22 kW"
+            },
+            "chargingTariffId": "DE*XSA*T_AC",
+            "currentTypes": [
+              "AC_ThreePhases"
+            ],
+            "maxPower": 22000,
+            "chargingConnectors": [
+              {
+                "@id": "1",
+                "format": "SOCKET",
+                "type": "IEC_62196_T2"
+              }
+            ],
+            "created": "2026-11-03T08:01:33.600Z",
+            "lastChange": "2026-11-03T08:01:33.600Z"
+          }
+        },
+        {
+          "kind": "Add",
+          "entityType": "ChargingTariff",
+          "entityId": "DE*XSA*T_DC",
+          "newValue": {
+            "@id": "DE*XSA*T_DC",
+            "name": {
+              "en": "DC charging"
+            },
+            "currency": "EUR",
+            "elements": [
+              {
+                "priceComponents": [
+                  {
+                    "type": "ENERGY",
+                    "price": 0.59,
+                    "stepSize": 1
+                  }
+                ]
+              }
+            ],
+            "created": "2026-11-03T08:01:33.600Z",
+            "lastChange": "2026-11-03T08:01:33.600Z"
+          }
+        },
+        {
+          "kind": "Add",
+          "entityType": "EVSETemplate",
+          "entityId": "DE*XSA*ET_DC",
+          "newValue": {
+            "@id": "DE*XSA*ET_DC",
+            "name": {
+              "en": "DC EVSE, 150 kW"
+            },
+            "chargingTariffId": "DE*XSA*T_DC",
+            "currentTypes": [
+              "DC"
+            ],
+            "maxPower": 150000,
+            "chargingConnectors": [
+              {
+                "@id": "1",
+                "format": "CABLE",
+                "type": "IEC_62196_T2_COMBO"
+              }
+            ],
+            "created": "2026-11-03T08:01:33.600Z",
+            "lastChange": "2026-11-03T08:01:33.600Z"
+          }
+        },
+        {
+          "kind": "Add",
+          "entityType": "ChargingTariff",
+          "entityId": "DE*XSB*T_AC",
+          "newValue": {
+            "@id": "DE*XSB*T_AC",
+            "name": {
+              "en": "AC charging"
+            },
+            "currency": "EUR",
+            "elements": [
+              {
+                "priceComponents": [
+                  {
+                    "type": "ENERGY",
+                    "price": 0.49,
+                    "stepSize": 1
+                  }
+                ]
+              }
+            ],
+            "created": "2026-11-03T08:01:33.600Z",
+            "lastChange": "2026-11-03T08:01:33.600Z"
+          }
+        },
+        {
+          "kind": "Add",
+          "entityType": "EVSETemplate",
+          "entityId": "DE*XSB*ET_AC",
+          "newValue": {
+            "@id": "DE*XSB*ET_AC",
+            "name": {
+              "en": "AC EVSE, 22 kW"
+            },
+            "chargingTariffId": "DE*XSB*T_AC",
+            "currentTypes": [
+              "AC_ThreePhases"
+            ],
+            "maxPower": 22000,
+            "chargingConnectors": [
+              {
+                "@id": "1",
+                "format": "SOCKET",
+                "type": "IEC_62196_T2"
+              }
+            ],
+            "created": "2026-11-03T08:01:33.600Z",
+            "lastChange": "2026-11-03T08:01:33.600Z"
+          }
+        },
+        {
+          "kind": "Add",
+          "entityType": "ChargingTariff",
+          "entityId": "DE*XSB*T_DC",
+          "newValue": {
+            "@id": "DE*XSB*T_DC",
+            "name": {
+              "en": "DC charging"
+            },
+            "currency": "EUR",
+            "elements": [
+              {
+                "priceComponents": [
+                  {
+                    "type": "ENERGY",
+                    "price": 0.59,
+                    "stepSize": 1
+                  }
+                ]
+              }
+            ],
+            "created": "2026-11-03T08:01:33.600Z",
+            "lastChange": "2026-11-03T08:01:33.600Z"
+          }
+        },
+        {
+          "kind": "Add",
+          "entityType": "EVSETemplate",
+          "entityId": "DE*XSB*ET_DC",
+          "newValue": {
+            "@id": "DE*XSB*ET_DC",
+            "name": {
+              "en": "DC EVSE, 150 kW"
+            },
+            "chargingTariffId": "DE*XSB*T_DC",
+            "currentTypes": [
+              "DC"
+            ],
+            "maxPower": 150000,
+            "chargingConnectors": [
+              {
+                "@id": "1",
+                "format": "CABLE",
+                "type": "IEC_62196_T2_COMBO"
+              }
+            ],
+            "created": "2026-11-03T08:01:33.600Z",
+            "lastChange": "2026-11-03T08:01:33.600Z"
+          }
+        }
+      ],
+      "beforeETags": [
+        [
+          "json",
+          "sha256",
+          "hex",
+          "6787d251a11a0bf8c58f763a11459fc044d6fb2456fc9d9779337a34f5de14a3"
+        ],
+        [
+          "cbor",
+          "sha256",
+          "hex",
+          "ea67e02a1f107c76ed2e0f0eb3249f1b7e6307201bb540d6dfe26d70f591a138"
+        ]
+      ],
+      "afterETags": [
+        [
+          "json",
+          "sha256",
+          "hex",
+          "76f486e300196f356371aa5569f43ef99d894d8244f282bcdaa4f61c42d51f5b"
+        ],
+        [
+          "cbor",
+          "sha256",
+          "hex",
+          "67bc6084ff5267cc36fbb9018719cac5847df6b91c1d8c63917b2eb36d12b2f7"
+        ]
+      ],
+      "signatures": [
+        {
+          "algorithm": "ES256",
+          "keyId": "35b0e7708838e1054207f63dfe35c651b6728ec8e905e1a9d77ea7e4598f2385",
+          "value": "k6+zeg3oNxfLZryBO+uAT1H5QFvosnROTqx7TEJmVvO0NhscIxtoVbWP4Z0NiPfoXDsoqVLNIhAd5qvSvoHPPQ=="
+        },
+        {
+          "algorithm": "ES256",
+          "keyId": "a06a857656fd85a52b0ddd6fa349f4db8afb9ac2be6ea6b22614a2e53fc8fd02",
+          "value": "YzunWM58L/rPuomSNvoK9agJ9LDTHCJf5l/V53yqGdi62EwcnmUm4xVDi8+FsMR6WdoZ2zI8LAgqAEWYmlRJgw=="
+        },
+        {
+          "algorithm": "ES256",
+          "keyId": "3cd528d56cf9f8c3df5b04d068823349379f6dd5072c4951c9931cb29bfa8172",
+          "value": "v9JlJv8yb5CxAyFj11ZDsS6CxglC4lw5t7PjJktHSEfG/3GmjItu1fRijqHTyNcjjm61qsYn8ihEZPTOhlY/DQ=="
+        },
+        {
+          "algorithm": "ES256",
+          "keyId": "6a85df129797011e00aa8a8a6b08d431b57662bf760206a0b963aa2bb66f6d10",
+          "value": "OYWnleKkBzNNlIVlGTLCixpR+qIW+BrgsJLAl3HXJg1PQCVipurfCW0nkWTjUvbcf16X5gdifkXYONhHro9zxg=="
+        }
+      ]
+    },
+    "signatures": [
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-03T16:02:04.200Z",
+        "algorithm": "ES256",
+        "keyId": "31bf6d19951b79165dc4a3528a5047a573c46cbdd4494f898248254898c33503",
+        "value": "lwkaGIg9RhnXf7oFpndrJc/7YCaDjQGUnkSZSzONqUfLQ779eOO/48TV4M2pSyHAKnn9wveOcsMo/lWOMbpyNg=="
+      },
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-03T16:02:04.800Z",
+        "algorithm": "ES256",
+        "keyId": "8d99d54d537cbf6e7b1832b02c4518bf53993b46870abe0a46556eb81bdaef8e",
+        "value": "Gz7xY6o6Shj/TI5g6Ntnz+TOrY1ywcZ+q+0prPu7+9GCv3fIdkMF7HLIzTwrDWOeDqyDgZDoqhTlBdrA8HldFg=="
+      },
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-03T16:02:05.400Z",
+        "algorithm": "ES256",
+        "keyId": "494e3805859cbb06118c126ca023c9248f9a65d321cfe1f50ba1a01c9526f990",
+        "value": "Wo8tzORlv8p741ZM73ErUMBbRgWYw/Dff9Dn7cEBU51oK9wZHgrJ1l7GrRybYuVa4DFiOtR4QKMj1oP2iQsO4g=="
+      }
+    ]
+  }
+]

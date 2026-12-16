@@ -13,10 +13,11 @@ import { offersSessionsURL } from '../payments.js';
 /** Every version the report holds, in their order: `{ key: 'epoch:revision', label, version }`. */
 export function versionsOf(report) {
     return [ ...report.versions.values() ]
-               .sort((left, right) => left.epoch - right.epoch || left.revision - right.revision)
+               .sort((left, right) => left.epoch - right.epoch || left.revision - right.revision || Number(Boolean(left.key?.split(':')[2])) - Number(Boolean(right.key?.split(':')[2])) || (left.commit.id < right.commit.id ? -1 : 1))
                .map(version => ({
-                   key:     `${version.epoch}:${version.revision}`,
-                   label:   `Epoch ${version.epoch} · revision ${version.revision}${version.step?.changeSet?.description ? ' — ' + version.step.changeSet.description : version.revision === 0 ? ' — genesis' : ''}`,
+                   key:     version.key ?? `${version.epoch}:${version.revision}`,
+                   label:   `Epoch ${version.epoch} · revision ${version.revision}${version.key?.split(':').length > 2 ? ` (${version.commit.id.slice(0, 8)}…${version.offHead ? ', off the head' : ', merged into the head'})` : ''}` +
+                            (version.step?.automatic ? ' — merged by the history' : version.step?.changeSet?.description ? ' — ' + version.step.changeSet.description : version.revision === 0 ? ' — genesis' : ''),
                    version,
                }));
 }

@@ -1,0 +1,204 @@
+{
+  "timestamp": "2026-11-02T08:01:01.800Z",
+  "commit": {
+    "@id": "2e2b106f2b39e83a370d135621986484de8d84675eca7cead2a5d8316937cbcb",
+    "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/commit/v3",
+    "roamingNetworkId": "SU",
+    "revision": 0,
+    "eTags": [
+      [
+        "json",
+        "sha256",
+        "hex",
+        "cf0a3720a3c0b1abcbcca48e37b8d2189fdb3d103a279d83690394bb3464e77b"
+      ],
+      [
+        "cbor",
+        "sha256",
+        "hex",
+        "f8c43d7b317ad7e900da680c4a11a1b5c739cbf9985ef1f0b0d41261286ded12"
+      ],
+      [
+        "effectiveTree",
+        "sha256",
+        "hex",
+        "470369a2b3bb9b38b71b012dd00b59a30d90175c882d4c6ec2ad5dbfe310d423"
+      ]
+    ],
+    "signatures": [
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-02T08:01:00.600Z",
+        "algorithm": "ES256",
+        "keyId": "31bf6d19951b79165dc4a3528a5047a573c46cbdd4494f898248254898c33503",
+        "value": "hmxu0JtboHR2fOY9sb52BWCo5EchmU/qOoAqkDlPj0yY959CXFMoiKnIhRraYjukQPyp3/zOgzcCyGKkeUKrdg=="
+      },
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-02T08:01:01.200Z",
+        "algorithm": "ES256",
+        "keyId": "8d99d54d537cbf6e7b1832b02c4518bf53993b46870abe0a46556eb81bdaef8e",
+        "value": "CrEk3Tg3XXnz/fKCnGQ3D4TtYXJ+PPMWSzp5pXk/7unSxcAtE/NPZw39kCFWnZHl7YB8mcQId3WrdvQFPKA87w=="
+      },
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-02T08:01:01.800Z",
+        "algorithm": "ES256",
+        "keyId": "494e3805859cbb06118c126ca023c9248f9a65d321cfe1f50ba1a01c9526f990",
+        "value": "huafaKmewQGXCum6kH+sCdvFalaUhVoWmulUvzMVJHQdjhTMaWR/+0Z+d8vshAQlw0OjyDxTnzuw5eD8BfW9rw=="
+      }
+    ]
+  },
+  "roamingNetwork": {
+    "@id": "SU",
+    "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/v1",
+    "name": {
+      "en": "Saale-Unstrut Test Network"
+    },
+    "description": {
+      "en": "A generated test network of WWCP POI 3 whose history branches: three servers took different commits, and the head is chosen among the tips (5.3)."
+    },
+    "operator": {
+      "@id": "SUNO",
+      "name": {
+        "en": "Saale-Unstrut Network Operator (test)"
+      },
+      "minConsensus": 2,
+      "keyStatement": {
+        "roamingNetworkId": "SU",
+        "roamingNetworkOperatorId": "SUNO",
+        "identityKeys": [
+          {
+            "@id": "01ba719ad395a135fbc5875eeffb3b5adf6f0486da3af6228b304d73f0ebc765",
+            "key": "owEBIAYhWCDHFxyG8pguXtlToBiHGDJ8kpC7iKDnRB030KELEk8iKg==",
+            "holder": "Naumburg Trust"
+          },
+          {
+            "@id": "82a589d02e00e568adc15cae87750caf4b9978a63c4e581877fc788f54880375",
+            "key": "owEBIAYhWCC0krX9hkrUFBzfyVwblCZu7AkWG8l3+0YfIkA0NaGkAg==",
+            "holder": "Merseburg Trust"
+          },
+          {
+            "@id": "a7acfee098b9d270b5db1c1e67df2f5bcbb1261c6e7d5571ae3b075cb283e0b9",
+            "key": "pAECIAEhWCAtVSEnKzZGxnSrQ73tp5gty1D5mCOXK2cUGKJw59dBKiJYIJJCZAsy587KVPA0215i00GbueEqVbqyoH3QEPF/6opz",
+            "holder": "Freyburg Trust"
+          }
+        ],
+        "minConsensus": 2,
+        "signedAt": "2026-11-02T08:00:00.000Z",
+        "validUntil": "2028-10-31T00:00:00.000Z",
+        "signatures": [
+          {
+            "algorithm": "Ed25519",
+            "keyId": "01ba719ad395a135fbc5875eeffb3b5adf6f0486da3af6228b304d73f0ebc765",
+            "value": "ZXr2jA7uf4bHUQV/ph/KK5dghB1nnHfqkbSjq/HhfLRvt9LNYFT0JsdJfRqqHZ2IQVdwKXmhwHz6Jqu9yubuBA=="
+          },
+          {
+            "algorithm": "ES256",
+            "keyId": "a7acfee098b9d270b5db1c1e67df2f5bcbb1261c6e7d5571ae3b075cb283e0b9",
+            "value": "yFPbMk6eIX65sVTVSIm9BHn9suRZmVhGHOZ58xJ3N9YoE20ne8pNc/AUd+JQV2OxNgXtvCdKFpNBVHyl3Rsm6w=="
+          },
+          {
+            "algorithm": "Ed25519",
+            "keyId": "82a589d02e00e568adc15cae87750caf4b9978a63c4e581877fc788f54880375",
+            "value": "56UfQqWy/88kHrgvXrK+MMt8DUdiUZHmvGmUOMiJoLssNe5ipGP56syrZN7ejPi0YNYOoAjppkatFvqsdgqWAQ=="
+          }
+        ]
+      },
+      "signingKeyCertificates": [
+        {
+          "roamingNetworkOperatorId": "SUNO",
+          "signingKey": {
+            "@id": "31bf6d19951b79165dc4a3528a5047a573c46cbdd4494f898248254898c33503",
+            "key": "pAECIAEhWCDXuXlRSha4XN8R6mCYhHziAjFN5woaSZGpkYV6OCpOTCJYIGCyhsPbVaG50VPy2gF90ttQYhCMDRRQCdwi/j4VDAOO",
+            "notAfter": "2028-11-01T00:00:00.000Z",
+            "holder": "Naumburg Trust",
+            "usages": [
+              "party"
+            ]
+          },
+          "signedAt": "2026-11-02T08:00:00.000Z",
+          "algorithm": "Ed25519",
+          "keyId": "01ba719ad395a135fbc5875eeffb3b5adf6f0486da3af6228b304d73f0ebc765",
+          "value": "LRdjbkGCj56nRxgal41n4iIvoYeQHzyj1/r4JLR9ocJJFoa8L3BBL+GJbwDQQTo+IKqjLJUNG76RSiZxBz+hAQ=="
+        },
+        {
+          "roamingNetworkOperatorId": "SUNO",
+          "signingKey": {
+            "@id": "494e3805859cbb06118c126ca023c9248f9a65d321cfe1f50ba1a01c9526f990",
+            "key": "pAECIAEhWCC+Ai9Rrk2H/cL6Rr9N5WXm2hoqxY2mC+7hpA5+Tt6U/SJYIConbZOBKUH70tDBNNtmXCDlKBh0v25f/myKfu6bWBk7",
+            "notAfter": "2028-11-01T00:00:00.000Z",
+            "holder": "Merseburg Trust",
+            "usages": [
+              "party"
+            ]
+          },
+          "signedAt": "2026-11-02T08:00:00.000Z",
+          "algorithm": "Ed25519",
+          "keyId": "82a589d02e00e568adc15cae87750caf4b9978a63c4e581877fc788f54880375",
+          "value": "N6Qq41c9d6EoyX8sxpznSKYIbuSfNOd5Z+RXKzn68JJECBTcVhWgi+VKT5zkgMpal7AIMXLOrg0wlMOFPOvTCA=="
+        },
+        {
+          "roamingNetworkOperatorId": "SUNO",
+          "signingKey": {
+            "@id": "8d99d54d537cbf6e7b1832b02c4518bf53993b46870abe0a46556eb81bdaef8e",
+            "key": "pAECIAEhWCDPU9ERMo/CauNz6vSInpOhwuKXP1whtsPjVSLYte5WwiJYIL6gfAntrAe5BYVDJXmPnTTMrP14Ak/6ydW50t+CcXBu",
+            "notAfter": "2028-11-01T00:00:00.000Z",
+            "holder": "Freyburg Trust",
+            "usages": [
+              "party"
+            ]
+          },
+          "signedAt": "2026-11-02T08:00:00.000Z",
+          "algorithm": "ES256",
+          "keyId": "a7acfee098b9d270b5db1c1e67df2f5bcbb1261c6e7d5571ae3b075cb283e0b9",
+          "value": "tU3IwWYjCxwuIdSC5R7nV7yG6OF3D4ILYlB19OJTQTEwz5KKhIJ/KQ4isKvK+eNdub2WO0sy9Z8QhorNS16I1g=="
+        }
+      ],
+      "identityKeys": [
+        {
+          "@id": "01ba719ad395a135fbc5875eeffb3b5adf6f0486da3af6228b304d73f0ebc765",
+          "key": "owEBIAYhWCDHFxyG8pguXtlToBiHGDJ8kpC7iKDnRB030KELEk8iKg==",
+          "holder": "Naumburg Trust"
+        },
+        {
+          "@id": "82a589d02e00e568adc15cae87750caf4b9978a63c4e581877fc788f54880375",
+          "key": "owEBIAYhWCC0krX9hkrUFBzfyVwblCZu7AkWG8l3+0YfIkA0NaGkAg==",
+          "holder": "Merseburg Trust"
+        },
+        {
+          "@id": "a7acfee098b9d270b5db1c1e67df2f5bcbb1261c6e7d5571ae3b075cb283e0b9",
+          "key": "pAECIAEhWCAtVSEnKzZGxnSrQ73tp5gty1D5mCOXK2cUGKJw59dBKiJYIJJCZAsy587KVPA0215i00GbueEqVbqyoH3QEPF/6opz",
+          "holder": "Freyburg Trust"
+        }
+      ],
+      "created": "2026-11-02T08:00:00.000Z",
+      "lastChange": "2026-11-02T08:00:00.000Z"
+    },
+    "created": "2026-11-02T08:00:00.000Z",
+    "lastChange": "2026-11-02T08:00:00.000Z",
+    "eTags": [
+      [
+        "json",
+        "sha256",
+        "base64",
+        "zwo3IKPAsavLzKSON7jSGJ/bPRA6J52DaQOUuzRk53s="
+      ],
+      [
+        "cbor",
+        "sha256",
+        "base64",
+        "+MQ9ezF61+kA2mgMShGhtcc5y/mYXvHwsNQSYSht7RI="
+      ],
+      [
+        "effectiveTree",
+        "sha256",
+        "base64",
+        "RwNporO7mzi3GwEt0AtZow2QF1yILUxuwq1dv+MQ1CM="
+      ]
+    ]
+  }
+}

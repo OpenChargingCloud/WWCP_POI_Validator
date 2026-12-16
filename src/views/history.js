@@ -24,13 +24,62 @@ function stepTitle(step) {
         return `Start · revision ${step.revision}`;
     if (step.type === 'checkpoint')
         return `Checkpoint ${step.checkpoint.sequence}${step.checkpoint.isFinal ? ' · final' : ''}`;
-    return `Revision ${step.revision}`;
+    return `Revision ${step.revision}${step.merge ? ' · merge' : ''}`;
+}
+
+/** Whether the quorum of the operator does not back a commit (5.3): a merge not signed itself is backed where its parents are. */
+function withoutQuorum(step) {
+    return step.quorumBacked === false && !step.operatorCheck?.invalid && !(step.merge && step.commit.signatures.length === 0);
 }
 
 function stepState(step) {
     if (step.type === 'root')
-        return step.checks.every(check => check.ok !== false) && step.trust?.ok !== false ? 'good' : 'bad';
-    return step.ok === false || step.operatorCheck?.ok === false || step.signatureCheck?.ok === false || step.priceStatements?.ok === false ? 'bad' : 'good';
+        return !step.checks.every(check => check.ok !== false) || step.trust?.ok === false || step.operatorCheck?.invalid ? 'bad' : withoutQuorum(step) ? 'warn' : 'good';
+    if (step.ok === false || step.operatorCheck?.invalid || step.signatureCheck?.ok === false || step.priceStatements?.ok === false)
+        return 'bad';
+    return withoutQuorum(step) ? 'warn' : 'good';
+}
+
+/** The marks of a commit in the list: the head, a branch off it, a merge the history made, no quorum. */
+function stepBadges(epoch, step) {
+    if (step.type === 'checkpoint' || step.network === undefined)
+        return [];
+    return [
+        epoch.history?.head.commit.id === step.commit.id && epoch.tips?.length > 1 ? badge('head', 'ok') : null,
+        step.offHead ? badge('off the head', 'info', 'A version on a branch the head does not follow') : null,
+        step.automatic ? badge('merged here', 'info', 'Merged by the history itself: its tips did not conflict (5.3)') : null,
+        withoutQuorum(step) ? badge('no quorum', 'warn', 'Not backed by the quorum of the roaming network operator: taken, but it can not displace a head the quorum backs (5.3, 7.2)') : null,
+    ].filter(Boolean).flatMap(item => [ ' ', item ]);
+}
+
+/** The tips of an epoch, the head first, in the order the library chose it by (5.3); and the conflicts keeping them apart. */
+function tipsBlock(epoch, onSelect) {
+
+    const indexOf = (commitId) => epoch.steps.findIndex(step => step.type !== 'checkpoint' && step.commit?.id === commitId);
+
+    const rows = epoch.tips.map(tip => {
+        const row = h('button', `tip${tip.head ? ' head' : ''}`,
+            h('span', 'tip-name', `Revision ${tip.revision}`), ' ', h('code', null, `${tip.commit.id.slice(0, 8)}…`), ' ',
+            tip.head ? badge('head', 'ok') : null, ' ',
+            h('span', 'muted small', typeof tip.quorumAnchoredRevision === 'number' ? `backed up to revision ${tip.quorumAnchoredRevision}`
+                                     : tip.quorumAnchoredRevision === null ? 'backed by no quorum' : ''));
+        row.type = 'button';
+        row.addEventListener('click', () => onSelect(epoch.number, indexOf(tip.commit.id)));
+        return row;
+    });
+
+    const conflicts = epoch.conflicts ?? [];
+
+    return h('div', 'tips',
+        h('div', 'tips-title', `${plural(epoch.tips.length, 'tip')}: the head is the one the quorum of the operator backs furthest, then the higher revision, then the lower identification (5.3)`),
+        ...rows,
+        conflicts.length > 0
+            ? h('div', 'tips-conflicts', h('div', 'muted small', 'They conflict, so the history does not merge them:'),
+                ...conflicts.slice(0, 4).map(conflict => h('div', 'small', conflict.description)),
+                conflicts.length > 4 ? h('div', 'muted small', `and ${conflicts.length - 4} more`) : null)
+            : null,
+        epoch.tipsError ? h('div', 'muted small', `The quorum-anchored revisions are not known: ${epoch.tipsError}`) : null);
+
 }
 
 function matches(step, filter) {
@@ -60,6 +109,9 @@ function timelineList(report, selection, filter, onSelect) {
             epoch.profiles ? h('span', 'muted', ` ${epoch.profiles.identificationHash}${epoch.profiles.signatureAlgorithms.length ? ' · ' + epoch.profiles.signatureAlgorithms.join(', ') : ''}`) : null,
             epoch.status ? badge(epoch.status, epoch.status === 'active' ? 'ok' : 'info') : badge('not started', 'warn')));
 
+        if (epoch.tips?.length > 1)
+            list.append(tipsBlock(epoch, onSelect));
+
         epoch.steps.forEach((step, index) => {
 
             if (!matches(step, filter))
@@ -72,14 +124,14 @@ function timelineList(report, selection, filter, onSelect) {
             item.classList.toggle('selected', selected);
 
             const summary = step.type === 'commit'
-                                ? h('div', 'item-text', step.changeSet?.description ?? '', changeChips(step.changeSet, 3))
+                                ? h('div', 'item-text', step.automatic ? `revisions ${step.commit.parentIds.map(id => epoch.history?.versionOf(id)?.commit.revision ?? '?').join(' and ')} merged by the history ` : step.changeSet?.description ?? '', changeChips(step.changeSet, 3))
                                 : step.type === 'checkpoint'
                                     ? h('div', 'item-text', `revision ${step.checkpoint.revision}, ${plural(step.checkpoint.commits.size, 'commit')}`,
                                         step.signatureCheck?.witnessedBy?.length ? ` · witnessed by ${step.signatureCheck.witnessedBy.length}` : '',
                                         step.checkpoint.priceStatements ? ` · ${plural(step.checkpoint.priceStatements.size, 'price statement')}` : '')
                                     : h('div', 'item-text', ROOT_KINDS[step.kind] ?? step.kind);
 
-            item.append(h('div', 'item-mark'), h('div', 'item-body', h('div', 'item-title', stepTitle(step), step.type === 'commit' ? h('span', 'muted', ` · ${formatTime(step.changeSet?.createdAt)}`) : null), summary));
+            item.append(h('div', 'item-mark'), h('div', 'item-body', h('div', 'item-title', stepTitle(step), step.type === 'commit' && !step.automatic ? h('span', 'muted', ` · ${formatTime(step.changeSet?.createdAt)}`) : null, ...stepBadges(epoch, step)), summary));
             item.addEventListener('click', () => onSelect(epoch.number, index));
             list.append(item);
 
@@ -165,25 +217,43 @@ function commitDetail(report, epoch, step, actions) {
     const commit    = step.commit;
     const directory = keyDirectory(step.before, { witnesses: report.witnesses });
 
-    const operatorSummary = step.operatorCheck?.ok === true
-        ? h('span', null, badge('quorum reached', 'ok'), ` ${step.operatorCheck.holders.join(', ')} — ${step.operatorCheck.required} of the holders required${step.operatorCheck.byKeysStatedAnew ? ', as this commit states the keys of the operator anew' : ''}`)
-        : step.operatorCheck?.ok === false
-            ? h('span', null, badge('quorum not reached', 'error'), ' ', step.operatorCheck.error)
-            : h('span', 'muted', step.operatorCheck?.detail ?? 'not checked');
+    const unsignedMerge   = step.merge && commit.signatures.length === 0;
+    const operatorSummary = unsignedMerge
+        ? h('span', null, step.quorumBacked === true ? badge('backed by its parents', 'ok') : step.quorumBacked === false ? badge('a parent without quorum', 'warn') : null,
+            ' A merge is not signed: it is as backed as the versions it merges (5.3).')
+        : step.operatorCheck?.ok === true
+            ? h('span', null, badge('quorum reached', 'ok'), ` ${step.operatorCheck.holders.join(', ')} — ${step.operatorCheck.required} of the holders required${step.operatorCheck.byKeysStatedAnew ? ', as this commit states the keys of the operator anew' : ''}`)
+            : step.operatorCheck?.ok === false && step.operatorCheck.invalid
+                ? h('span', null, badge('invalid signature', 'error'), ' ', step.operatorCheck.error)
+                : step.operatorCheck?.ok === false
+                    ? h('span', null, badge('quorum not reached', 'warn'), ' ', step.operatorCheck.error.replace(/[.!]?$/, '.'),
+                        step.quorumBacked === true ? ' A checkpoint signed by the quorum names it, which backs it.' : ' Taken, as the specification has it, but not backed by the quorum: it can not displace a head the quorum backs (5.3, 7.2).')
+                    : h('span', 'muted', step.operatorCheck?.detail ?? 'not checked');
+
+    const parents = commit.parentIds.map(id => {
+        const index   = epoch.steps.findIndex(item => item.type !== 'checkpoint' && item.commit?.id === id);
+        const version = epoch.history?.versionOf(id);
+        return h('span', null, shortId(id, 24), index >= 0 ? h('span', null, ' ', linkButton(`revision ${version?.commit.revision ?? '?'}`, () => actions.showStep(epoch.number, index))) : null);
+    });
 
     return h('div', 'detail',
         h('div', 'detail-head',
-            h('h2', null, `Revision ${commit.revision} of epoch ${epoch.number}`, ' ', step.ok === false ? badge('refused', 'error') : badge('taken', 'ok')),
-            h('p', 'lead', step.changeSet?.description ?? '')),
+            h('h2', null, `Revision ${commit.revision} of epoch ${epoch.number}`, ' ', step.ok === false ? badge('refused', 'error') : badge('taken', 'ok'), ...stepBadges(epoch, step)),
+            h('p', 'lead', step.automatic ? `The history merged revisions ${commit.parentIds.map(id => epoch.history?.versionOf(id)?.commit.revision ?? '?').join(' and ')} itself: two tips that do not conflict.`
+                         : step.merge ? `A merge of revisions ${commit.parentIds.map(id => epoch.history?.versionOf(id)?.commit.revision ?? '?').join(' and ')}, as the server published it.`
+                         : step.changeSet?.description ?? '')),
+        step.offHead
+            ? h('div', 'trust-followed', 'Off the head: a branch the head does not follow, as another tip comes first in quorum-anchored order or conflicts with it (5.3). An app follows the head.')
+            : null,
         facts([
             [ 'Commit', shortId(commit.id, 32) ],
-            [ 'Parent', commit.parentIds.length ? shortId(commit.parentIds[0], 32) : undefined ],
+            [ commit.parentIds.length > 1 ? 'Parents' : 'Parent', parents.length ? h('span', 'stack', ...parents) : undefined ],
             [ 'Change set', step.changeSet ? h('code', null, step.changeSet.id) : undefined ],
             [ 'Created at', formatTime(step.changeSet?.createdAt) ],
             [ 'Documents', documentLinks(step.documents, actions) ],
         ]),
         h('div', 'detail-actions',
-            step.network ? button('Explore the network at this revision →', () => actions.showVersion(epoch.number, commit.revision), 'primary small') : null),
+            step.network ? button('Explore the network at this revision →', () => actions.showVersion(epoch.number, commit.revision, step.versionKey), 'primary small') : null),
 
         h('h3', null, 'What was checked'),
         checkList(step.checks),
@@ -200,13 +270,13 @@ function commitDetail(report, epoch, step, actions) {
         step.changeSet ? changesTable(step) : null,
         step.changeSet ? h('p', 'note', 'The owner of each change, as the table of section 4.1 names it; the library checks that each of them signed the change set with a key of the version before.') : null,
 
-        h('h3', null, 'Signatures of the change set'),
-        step.changeSetSigners?.length ? changeSetSignatureTable(step.changeSetSigners) : h('p', 'muted', 'none'),
-        h('p', 'note', 'They sign the change set without its signatures, so that owners and holders sign on their own, in any order (4, 4.2).'),
+        step.merge ? null : h('h3', null, 'Signatures of the change set'),
+        step.merge ? null : step.changeSetSigners?.length ? changeSetSignatureTable(step.changeSetSigners) : h('p', 'muted', 'none'),
+        step.merge ? null : h('p', 'note', 'They sign the change set without its signatures, so that owners and holders sign on their own, in any order (4, 4.2).'),
 
-        h('h3', null, 'Signatures of the commit'),
-        roleSignatureTable(step.operatorSignatures, directory),
-        h('p', 'note', 'They sign the commit with its identification, its ETags, the change set and its signatures: whoever signs a commit confirms the data together with who signed it (5.4).'),
+        step.automatic ? null : h('h3', null, 'Signatures of the commit'),
+        step.automatic ? null : roleSignatureTable(step.operatorSignatures, directory),
+        step.automatic ? null : h('p', 'note', 'They sign the commit with its identification, its ETags, the change set and its signatures: whoever signs a commit confirms the data together with who signed it (5.4).'),
 
         h('h3', null, 'ETags'),
         h('div', 'etag-flow',
@@ -347,7 +417,7 @@ function rootDetail(report, epoch, step, actions) {
             [ 'Profiles', epoch.profiles ? `${epoch.profiles.identificationHash}; ${epoch.profiles.signatureAlgorithms.join(', ') || 'any signature algorithm'}` : undefined ],
             [ 'Document', step.document ? linkButton(step.document.name, () => actions.showDocument(step.document)) : undefined ],
         ]),
-        step.network ? h('div', 'detail-actions', button('Explore this version →', () => actions.showVersion(epoch.number, step.revision), 'primary small')) : null,
+        step.network ? h('div', 'detail-actions', button('Explore this version →', () => actions.showVersion(epoch.number, step.revision, step.versionKey), 'primary small')) : null,
         h('h3', null, 'What was checked'),
         checkList(step.checks),
         h('h3', null, 'Trust in the roaming network operator'),
@@ -368,7 +438,7 @@ function rootDetail(report, epoch, step, actions) {
             h('h3', null, 'Signatures of its commit'),
             h('div', 'operator-check', h('strong', null, 'Signed by the roaming network operator: '),
                 step.operatorCheck?.ok === true ? h('span', null, badge('quorum reached', 'ok'), ` ${step.operatorCheck.holders.join(', ')} — ${step.operatorCheck.required} of the holders required${step.operatorCheck.byKeysStatedAnew ? ', as this commit states the keys of the operator anew' : ''}`)
-                : step.operatorCheck?.ok === false ? h('span', null, badge('quorum not reached', 'error'), ' ', step.operatorCheck.error)
+                : step.operatorCheck?.ok === false ? h('span', null, badge(step.operatorCheck.invalid ? 'invalid signature' : 'quorum not reached', step.operatorCheck.invalid ? 'error' : 'warn'), ' ', step.operatorCheck.error)
                 : h('span', 'muted', step.operatorCheck?.detail ?? 'not checked')),
             roleSignatureTable(step.operatorSignatures, keyDirectory(step.network, { witnesses: report.witnesses })),
             h('p', 'note', 'A signed commit is taken only with a verifier of its signatures, the commit of a snapshot as well (O3 of WWCPPOIConformanceTests).')) : null,

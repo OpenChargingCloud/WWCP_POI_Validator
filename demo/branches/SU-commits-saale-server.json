@@ -1,0 +1,456 @@
+[
+  {
+    "@id": "019e02c5dc25f2e53425ffbb7b1fcaa4b7a6fc9ae07cea04fa4d878e3cbdf11b",
+    "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/commit/v3",
+    "roamingNetworkId": "SU",
+    "revision": 3,
+    "eTags": [
+      [
+        "json",
+        "sha256",
+        "hex",
+        "05d37becd4bf03cb4d120b19cccabca733420a32833b78fabb35dae98e7e0a5c"
+      ],
+      [
+        "cbor",
+        "sha256",
+        "hex",
+        "1be690ee9ef6b471828dc83ec1de61f9abd9f2332113fb123b235866fbbd1d98"
+      ],
+      [
+        "effectiveTree",
+        "sha256",
+        "hex",
+        "91511f5012b150fd24eeca7484e1a789c8201a229a57de96d1269a46ed34b648"
+      ]
+    ],
+    "parentIds": [
+      "39e22304b80caf39e2f9d4a35dd82b9c54ad26fbd61aee98d741b43507cdb3de"
+    ],
+    "changeSet": {
+      "@id": "3eba53a7cbade63c16a8f944f70bebb561003f11e021361d0023d19d7960ccfc",
+      "roamingNetworkId": "SU",
+      "createdAt": "2026-11-04T22:24:05.400Z",
+      "description": {
+        "en": "Saale Strom (test): DC charging at 0.62 EUR/kWh"
+      },
+      "changes": [
+        {
+          "kind": "UpdateProperty",
+          "entityType": "ChargingTariff",
+          "entityId": "DE*XSA*T_DC",
+          "propertyName": "elements",
+          "oldValue": [
+            {
+              "priceComponents": [
+                {
+                  "type": "ENERGY",
+                  "price": 0.59,
+                  "stepSize": 1
+                }
+              ]
+            }
+          ],
+          "newValue": [
+            {
+              "priceComponents": [
+                {
+                  "type": "ENERGY",
+                  "price": 0.62,
+                  "stepSize": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "beforeETags": [
+        [
+          "json",
+          "sha256",
+          "hex",
+          "76f486e300196f356371aa5569f43ef99d894d8244f282bcdaa4f61c42d51f5b"
+        ],
+        [
+          "cbor",
+          "sha256",
+          "hex",
+          "67bc6084ff5267cc36fbb9018719cac5847df6b91c1d8c63917b2eb36d12b2f7"
+        ]
+      ],
+      "afterETags": [
+        [
+          "json",
+          "sha256",
+          "hex",
+          "05d37becd4bf03cb4d120b19cccabca733420a32833b78fabb35dae98e7e0a5c"
+        ],
+        [
+          "cbor",
+          "sha256",
+          "hex",
+          "1be690ee9ef6b471828dc83ec1de61f9abd9f2332113fb123b235866fbbd1d98"
+        ]
+      ],
+      "signatures": [
+        {
+          "algorithm": "ES256",
+          "keyId": "35b0e7708838e1054207f63dfe35c651b6728ec8e905e1a9d77ea7e4598f2385",
+          "value": "hIAGRMaUzHda0C0FvaVwdE7LdWYSl25eqdXSOALB5yfirGxpdq6g7FlK53Z4fLTUfgjeYhPj6zmtrag5nZuFVg=="
+        }
+      ]
+    },
+    "signatures": [
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-04T22:24:36.000Z",
+        "algorithm": "ES256",
+        "keyId": "31bf6d19951b79165dc4a3528a5047a573c46cbdd4494f898248254898c33503",
+        "value": "xifQ1ScPuC0GL59fkKd1yZplt0rRqid4jCqWsiqyYDad18NXidZdeWeL0I8tOqJR3aCo2ooeimiu9JdHrsjw2g=="
+      },
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-04T22:24:36.600Z",
+        "algorithm": "ES256",
+        "keyId": "8d99d54d537cbf6e7b1832b02c4518bf53993b46870abe0a46556eb81bdaef8e",
+        "value": "Y2ug2Sf8+i1PkmYBoH3kuC63TdTOZ1+Rmw/4oU1MhrdgP5fPQY4CGWzcz1xBwqD/GgPsImMAKni+N/r8e8NGzA=="
+      }
+    ]
+  },
+  {
+    "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/commit/v3",
+    "@id": "589e90d524a265d7ec036d5e1eaa05b320c86d0a18c0d509f0411997cd738c03",
+    "changeSet": {
+      "@id": "merge-2c31b14b14488aad075d8885d8d5f5d3",
+      "afterETags": [
+        [
+          "json",
+          "sha256",
+          "hex",
+          "7eed216a995aab47c13236d2e7b3aacc51f0b4342fc4eac072d8b5b7158fad17"
+        ],
+        [
+          "cbor",
+          "sha256",
+          "hex",
+          "08647fdafd2fbc1d3a89a2eedfebd786a4a0a6a0862da4bf17e4c34ebc46fc5e"
+        ]
+      ],
+      "beforeETags": [
+        [
+          "json",
+          "sha256",
+          "hex",
+          "05d37becd4bf03cb4d120b19cccabca733420a32833b78fabb35dae98e7e0a5c"
+        ],
+        [
+          "cbor",
+          "sha256",
+          "hex",
+          "1be690ee9ef6b471828dc83ec1de61f9abd9f2332113fb123b235866fbbd1d98"
+        ]
+      ],
+      "changes": [
+        {
+          "entityId": "DE*XSB*P1",
+          "entityType": "ChargingPool",
+          "kind": "Add",
+          "newValue": {
+            "@id": "DE*XSB*P1",
+            "chargingStations": [
+              {
+                "@id": "DE*XSB*S11",
+                "EVSEs": [
+                  {
+                    "@id": "DE*XSB*E11*1",
+                    "created": "2026-11-04T22:24:36.600Z",
+                    "lastChange": "2026-11-04T22:24:36.600Z",
+                    "templateIds": [
+                      "DE*XSB*ET_AC"
+                    ]
+                  },
+                  {
+                    "@id": "DE*XSB*E11*2",
+                    "created": "2026-11-04T22:24:36.600Z",
+                    "lastChange": "2026-11-04T22:24:36.600Z",
+                    "templateIds": [
+                      "DE*XSB*ET_AC"
+                    ]
+                  }
+                ],
+                "created": "2026-11-04T22:24:36.600Z",
+                "lastChange": "2026-11-04T22:24:36.600Z"
+              },
+              {
+                "@id": "DE*XSB*S12",
+                "EVSEs": [
+                  {
+                    "@id": "DE*XSB*E12*1",
+                    "created": "2026-11-04T22:24:36.600Z",
+                    "lastChange": "2026-11-04T22:24:36.600Z",
+                    "templateIds": [
+                      "DE*XSB*ET_AC"
+                    ]
+                  },
+                  {
+                    "@id": "DE*XSB*E12*2",
+                    "created": "2026-11-04T22:24:36.600Z",
+                    "lastChange": "2026-11-04T22:24:36.600Z",
+                    "templateIds": [
+                      "DE*XSB*ET_AC"
+                    ]
+                  }
+                ],
+                "created": "2026-11-04T22:24:36.600Z",
+                "lastChange": "2026-11-04T22:24:36.600Z"
+              }
+            ],
+            "created": "2026-11-04T22:24:36.600Z",
+            "geoLocation": {
+              "lat": 51.214,
+              "lng": 11.772
+            },
+            "name": {
+              "en": "Freyburg Markt"
+            }
+          },
+          "parentEntityId": "DE*XSB",
+          "parentEntityType": "ChargingStationOperator"
+        },
+        {
+          "entityId": "DE*XSB*P2",
+          "entityType": "ChargingPool",
+          "kind": "Add",
+          "newValue": {
+            "@id": "DE*XSB*P2",
+            "chargingStations": [
+              {
+                "@id": "DE*XSB*S21",
+                "EVSEs": [
+                  {
+                    "@id": "DE*XSB*E21*1",
+                    "created": "2026-11-04T22:24:36.600Z",
+                    "lastChange": "2026-11-04T22:24:36.600Z",
+                    "templateIds": [
+                      "DE*XSB*ET_DC"
+                    ]
+                  },
+                  {
+                    "@id": "DE*XSB*E21*2",
+                    "created": "2026-11-04T22:24:36.600Z",
+                    "lastChange": "2026-11-04T22:24:36.600Z",
+                    "templateIds": [
+                      "DE*XSB*ET_DC"
+                    ]
+                  }
+                ],
+                "created": "2026-11-04T22:24:36.600Z",
+                "lastChange": "2026-11-04T22:24:36.600Z"
+              }
+            ],
+            "created": "2026-11-04T22:24:36.600Z",
+            "geoLocation": {
+              "lat": 51.209,
+              "lng": 11.776
+            },
+            "name": {
+              "en": "Freyburg Sektkellerei"
+            }
+          },
+          "parentEntityId": "DE*XSB",
+          "parentEntityType": "ChargingStationOperator"
+        }
+      ],
+      "createdAt": "2026-11-05T00:24:36.600Z",
+      "description": {
+        "en": "Merge"
+      },
+      "roamingNetworkId": "SU"
+    },
+    "eTags": [
+      [
+        "json",
+        "sha256",
+        "hex",
+        "7eed216a995aab47c13236d2e7b3aacc51f0b4342fc4eac072d8b5b7158fad17"
+      ],
+      [
+        "cbor",
+        "sha256",
+        "hex",
+        "08647fdafd2fbc1d3a89a2eedfebd786a4a0a6a0862da4bf17e4c34ebc46fc5e"
+      ],
+      [
+        "effectiveTree",
+        "sha256",
+        "hex",
+        "8c46a77afcf231d629381ecfd4bf111481bfdaffbb8f746e264e7406fc2f6ee8"
+      ]
+    ],
+    "parentIds": [
+      "019e02c5dc25f2e53425ffbb7b1fcaa4b7a6fc9ae07cea04fa4d878e3cbdf11b",
+      "db528a2e7229125c73cad66e459ddd939f1b7019bc77cc49818b390249a55e80"
+    ],
+    "revision": 4,
+    "roamingNetworkId": "SU"
+  },
+  {
+    "@id": "4a579383ea75731c3d890f541b41b6916b935bf4c5869e6c716cc7c573ee1a29",
+    "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/commit/v3",
+    "roamingNetworkId": "SU",
+    "revision": 5,
+    "eTags": [
+      [
+        "json",
+        "sha256",
+        "hex",
+        "e2dde54931134b665bf35d597b951d81138954ffa59cdd3ee76383e9b1158612"
+      ],
+      [
+        "cbor",
+        "sha256",
+        "hex",
+        "93642f1437d924244dd77ceeaf189c49f7ca1349c7d23de3ff1c4bc8a14cd688"
+      ],
+      [
+        "effectiveTree",
+        "sha256",
+        "hex",
+        "ed495f38a42862f206a9ef3dfc233d971a672566bc29e302825c4a90446dbd0b"
+      ]
+    ],
+    "parentIds": [
+      "589e90d524a265d7ec036d5e1eaa05b320c86d0a18c0d509f0411997cd738c03"
+    ],
+    "changeSet": {
+      "@id": "154d3066c287a537c84850c9c035130b813aef8aa974e3038c051427be92da9d",
+      "roamingNetworkId": "SU",
+      "createdAt": "2026-11-05T06:25:07.800Z",
+      "description": {
+        "en": "Saale Strom (test): a charging pool at Naumburg Dom"
+      },
+      "changes": [
+        {
+          "kind": "Add",
+          "entityType": "ChargingPool",
+          "entityId": "DE*XSA*P1",
+          "newValue": {
+            "@id": "DE*XSA*P1",
+            "name": {
+              "en": "Naumburg Dom"
+            },
+            "geoLocation": {
+              "lat": 51.154,
+              "lng": 11.807
+            },
+            "chargingStations": [
+              {
+                "@id": "DE*XSA*S11",
+                "EVSEs": [
+                  {
+                    "@id": "DE*XSA*E11*1",
+                    "templateIds": [
+                      "DE*XSA*ET_AC"
+                    ],
+                    "created": "2026-11-05T01:25:07.800Z",
+                    "lastChange": "2026-11-05T01:25:07.800Z"
+                  },
+                  {
+                    "@id": "DE*XSA*E11*2",
+                    "templateIds": [
+                      "DE*XSA*ET_AC"
+                    ],
+                    "created": "2026-11-05T01:25:07.800Z",
+                    "lastChange": "2026-11-05T01:25:07.800Z"
+                  }
+                ],
+                "created": "2026-11-05T01:25:07.800Z",
+                "lastChange": "2026-11-05T01:25:07.800Z"
+              },
+              {
+                "@id": "DE*XSA*S12",
+                "EVSEs": [
+                  {
+                    "@id": "DE*XSA*E12*1",
+                    "templateIds": [
+                      "DE*XSA*ET_DC"
+                    ],
+                    "created": "2026-11-05T01:25:07.800Z",
+                    "lastChange": "2026-11-05T01:25:07.800Z"
+                  },
+                  {
+                    "@id": "DE*XSA*E12*2",
+                    "templateIds": [
+                      "DE*XSA*ET_DC"
+                    ],
+                    "created": "2026-11-05T01:25:07.800Z",
+                    "lastChange": "2026-11-05T01:25:07.800Z"
+                  }
+                ],
+                "created": "2026-11-05T01:25:07.800Z",
+                "lastChange": "2026-11-05T01:25:07.800Z"
+              }
+            ],
+            "created": "2026-11-05T01:25:07.800Z",
+            "lastChange": "2026-11-05T01:25:07.800Z"
+          }
+        }
+      ],
+      "beforeETags": [
+        [
+          "json",
+          "sha256",
+          "hex",
+          "7eed216a995aab47c13236d2e7b3aacc51f0b4342fc4eac072d8b5b7158fad17"
+        ],
+        [
+          "cbor",
+          "sha256",
+          "hex",
+          "08647fdafd2fbc1d3a89a2eedfebd786a4a0a6a0862da4bf17e4c34ebc46fc5e"
+        ]
+      ],
+      "afterETags": [
+        [
+          "json",
+          "sha256",
+          "hex",
+          "e2dde54931134b665bf35d597b951d81138954ffa59cdd3ee76383e9b1158612"
+        ],
+        [
+          "cbor",
+          "sha256",
+          "hex",
+          "93642f1437d924244dd77ceeaf189c49f7ca1349c7d23de3ff1c4bc8a14cd688"
+        ]
+      ],
+      "signatures": [
+        {
+          "algorithm": "ES256",
+          "keyId": "a06a857656fd85a52b0ddd6fa349f4db8afb9ac2be6ea6b22614a2e53fc8fd02",
+          "value": "SHe+fxyABXQk5if9k3/SmniwsoqQzZ637AslNZzZqXE98OSXC6a3RqeRu9H5Xp5xBsZzpJLrVMx9eR7DHDBxgw=="
+        }
+      ]
+    },
+    "signatures": [
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-05T06:25:38.400Z",
+        "algorithm": "ES256",
+        "keyId": "31bf6d19951b79165dc4a3528a5047a573c46cbdd4494f898248254898c33503",
+        "value": "hDPn36I25XItP1pUNJOyq4RWeDvpOhTTTyi/sRnMp9pazxFLZ2ssQ/OgJLxEel1UNiaFIqDvQMaltiuza/EHbQ=="
+      },
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-05T06:25:39.000Z",
+        "algorithm": "ES256",
+        "keyId": "8d99d54d537cbf6e7b1832b02c4518bf53993b46870abe0a46556eb81bdaef8e",
+        "value": "ch0Fd6Yustsk4hh66bO33+MUtH5clLYuOPt4lgM+ufG4ghdp/CCAiiH5fSEIdrRptcK0HCSIOmMzl0uYpSho5g=="
+      }
+    ]
+  }
+]

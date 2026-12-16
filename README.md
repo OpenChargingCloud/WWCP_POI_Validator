@@ -33,7 +33,11 @@ epochs and price statements fit together.
   with what was checked: the identification, the parent, the change set applied again with the signatures of its owners
   (and who owns each change, section 4.1), the ETags it leads to, the quorum of the operator; for checkpoints their
   commits tree, the signatures of the operator and the witnesses, and the price statements they name. Refused documents
-  are shown where they would have been, with the reason.
+  are shown where they would have been, with the reason. A history that branches is taken branch by branch, merges as
+  the server published them and the tips that do not conflict merged by the history itself; the tips are listed with
+  how far the quorum of the operator backs each, and the head is the one it backs furthest, not the highest revision
+  (5.3). A commit the quorum does not back is taken all the same and marked, a warning: it can not displace a head the
+  quorum backs (7.2). The head itself without the quorum is an error, as nothing vouches for the version an app follows.
 - **Network** — any version, effective (as proofs and apps see it) or as stored; a map of the charging pools; for each
   entity where its values come from (its own or a template, 9.2), the tariffs an EVSE takes and whether it is paid
   with EV Taler and where an app asks for offers for it (`offersURL`), the EV Taler merchant of an operator, the web
@@ -104,6 +108,10 @@ epochs and price statements fit together.
      that takes **EV Taler** at its charging parks along the A4 (its merchant, changed with a key for payments, two
      exchanges, of which the one in euros pays, its offers URL, and the secure dynamic QR code of its stations, on their display, at its first charging park over Bluetooth Low Energy and NFC as well) and names its web payment page, with one of its own for its first charging park; four witnessed checkpoints, price statements and station proofs.
      Signed with test keys of fixed seeds.
+   - **Saale-Unstrut**, a small generated network whose history branches after its first checkpoint: two servers take
+     commits of the quorum, one publishes their merge, and two later tips are merged by the history itself; a third
+     server takes five commits signed by one holder alone, one of them another price of a tariff. Its branch reaches
+     revision 7, higher than the head at revision 6, and conflicts with it: it stays a tip, as no quorum backs it.
    - **An app: charging sessions and trust transitions**, of the test network `CHARGY-POI-DEMO` WWCP_POI.TS keeps among
      its test vectors (public test keys only). 27 sessions: the meter and its key from the proof of the station, now and
      when it measured; prices bound to the session in Ed25519, ML-DSA-65 and decimals as signed; and the receipts of the
@@ -115,7 +123,7 @@ epochs and price statements fit together.
    The demos are checked *as of the time of their recording*, as their attestations were valid for 15 minutes back then;
    switch the verification time to *now* in the settings to see them refused.
 
-`index.html?demo=qa`, `index.html?demo=thuringia` and `index.html?demo=sessions` start a demo right away.
+`index.html?demo=qa`, `index.html?demo=thuringia`, `index.html?demo=branches` and `index.html?demo=sessions` start a demo right away.
 
 
 ## Your trust decisions
@@ -261,6 +269,13 @@ node "D:\Coding\OpenChargingCloud\WWCP_POI_Validator\tools\mock-poi-server.mjs" 
   node "D:\Coding\OpenChargingCloud\WWCP_POI_Validator\tools\generate-demo-network.mjs"
   ```
 
+- `tools/generate-demo-branches.mjs` generates the Saale-Unstrut network in the same way, the merge the Saale server
+  publishes calculated by the library, and replays it to check that the head and the tips are the ones described:
+
+  ```bash
+  node "D:\Coding\OpenChargingCloud\WWCP_POI_Validator\tools\generate-demo-branches.mjs"
+  ```
+
 
 ## Tests
 
@@ -276,6 +291,9 @@ npm --prefix "D:\Coding\OpenChargingCloud\WWCP_POI_Validator" test
   trust anchor no checkpoint carries it is refused; the proof of a station along the A4 says how its EVSEs are paid with
   EV Taler, where offers are asked for, which web payment page applies and over which channels it gives its secure
   dynamic QR code.
+- `tests/branches.test.js`: the Saale-Unstrut demo: every branch taken, the merge as published, the tips merged by
+  the history, the head the quorum backs before the longer branch of one holder, its versions keyed apart; that branch
+  alone is the head and an error; a commit refused on it leaves the commits after it untaken and the rest as it is.
 - `tests/authentication.test.js`: the authentication modes of a pool, each with what its type has, and the channels
   of its secure dynamic QR code.
 - `tests/evTaler.test.js`: of the session of example A16, the station and step 1 verify, with the trust anchor of the
@@ -309,7 +327,7 @@ of its release:
   Windows with Node 24.
 - **Nightly** (`nightly.yml`): the same once more, and with WWCP_POI.TS master, built and taken instead of the release. A
   red there means WWCP_POI.TS moved on and the validator has to follow before its next release: adapt it, make the demos
-  anew (`npm run vendor:qa`, `npm run vendor:sessions`, `npm run generate:thuringia`), and take the release once it is on
+  anew (`npm run vendor:qa`, `npm run vendor:sessions`, `npm run generate:thuringia`, `npm run generate:branches`), and take the release once it is on
   npm.
 
 
@@ -332,11 +350,12 @@ of its release:
 | `src/entities.js` | the entities of a version: tree, provenance of effective values, Merkle paths, entity history |
 | `src/views/*.js` | overview, trust, history, network, proofs & prices (with `qidigital.js`), sessions, documents |
 | `tests/*.test.js` | the demos, documents changed after they were signed, loading from servers, sessions, trust decisions and transitions |
-| `tools/*.mjs` | the QA and the sessions demo vendored, the Thuringia demo generated, a stand-in POI_API server |
+| `tools/*.mjs` | the QA and the sessions demo vendored, the Thuringia and the Saale-Unstrut demo generated, a stand-in POI_API server |
 
 Every verdict is the library's: the page only records what it checked, step by step, and goes on where it can, so that
-one refused signature does not hide the rest of the history. Branches and merges, element changes and preconditions are
-refused by WWCP_POI.TS as not yet supported, and shown as such.
+one refused signature does not hide the rest of the history, and a commit refused on one branch does not hide the others.
+The documents are taken as a server takes a batch of another (`TryAppend` of WWCP_POI3, `appendAll` of WWCP_POI.TS), up
+to each checkpoint: the history merges what does not conflict at the end of the batch, not after every commit.
 
 A history starts as WWCP_POI.TS lets it start (10.5): a snapshot of a checkpoint or of the head anchored in the trust
 anchor, by the signatures of the operator's quorum or by its attestations; a genesis, or the base of an archive segment,

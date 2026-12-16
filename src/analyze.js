@@ -3,9 +3,10 @@
  *
  * It does what a witness or an app following a roaming network does (SPECIFICATION.md 5, 8.6, 10, 11): it trusts the
  * roaming network operator by the identity keys its trust anchor pins, starts each epoch from a snapshot, takes the commits
- * since one after the other - each change set applied to the version before, signed by its owners and leading to the ETags
- * of its commit, each commit signed by the quorum of the operator - follows the keys the operator states, takes the
- * checkpoints with the signatures of the operator and the witnesses, and moves into the next epoch at the final checkpoint.
+ * since on every branch - each change set applied to the version before, signed by its owners and leading to the ETags of
+ * its commit, merges as their parents merge - follows the keys the operator states, takes the checkpoints with the
+ * signatures of the operator and the witnesses, chooses the head among the tips by how far the quorum of the operator backs
+ * them (5.3), and moves into the next epoch at the final checkpoint.
  *
  * Every verdict is the library's. What this file adds is bookkeeping: it records each step, so that the page can show who
  * signed what, and it goes on where it can, so that one refused signature does not hide the rest of the history.
@@ -19,7 +20,7 @@ import {
     parseArchiveSegmentInfo, verifySegmentLine, sameETags, etagToText, canonicalJSON, toHex, get, isArray, isObject,
     DigitalCalibrationCertificate, DigitalCertificateOfConformity, DigitalDeclarationOfConformity,
     evTalerMerchantOf, evTalerTariffOf, evTalerExchangesAt,
-    RoamingNetworkOperator, TrustContext, verifyChargingDocumentKeys, parseWitnessPublicationPolicy,
+    RoamingNetworkOperator, TrustContext, verifyChargingDocumentKeys, parseWitnessPublicationPolicy, selectCanonicalHead,
 } from '@open-charging-cloud/wwcp-poi';
 
 import { keyDirectory } from './keys.js';
@@ -121,12 +122,12 @@ export function operatorIdOf(content, entityId) {
  */
 function checkPriceStatements(report, priceLists, issue) {
 
-    const versions = [ ...report.versions.values() ].sort((left, right) => right.epoch - left.epoch || right.revision - left.revision);
+    const versions = [ ...report.versions.values() ].sort((left, right) => right.epoch - left.epoch || Number(left.offHead) - Number(right.offHead) || right.revision - left.revision);
     const keysOf   = new Map();
     const checked  = new Set(priceLists.filter(list => list.checkpointId !== undefined).flatMap(list => list.statements.map(statement => statement.digestHex())));
 
     const signingKeys = (version, operatorId) => {
-        const id = `${version.epoch}:${version.revision}:${operatorId}`;
+        const id = `${version.key}:${operatorId}`;
         if (!keysOf.has(id)) {
             try {
                 keysOf.set(id, POIPublicKey.parseAll(get(version.network.chargingStationOperator(operatorId) ?? {}, 'signingKeys'), 'signing keys'));
@@ -298,6 +299,86 @@ const PARTY_ARRAYS = {
  * Each signature of a change set: whose key, which kind, and whether it is valid. Where the library applied the change
  * set (`verified`), it verified every signature of it already: they are not verified again.
  */
+/**
+ * The tips of the history of an epoch (5.3), in the order the library chose its head by: the quorum-anchored revision
+ * first, the highest revision of the tip or its ancestors that the quorum of the operator backs, then the revision, then
+ * the lower identification. With one tip, there is nothing to choose; the conflicts are those keeping tips apart.
+ */
+function describeTips(epochReport, history, epochVersions, at) {
+
+    const tips = history.tips;
+    let quorum = new Map();
+
+    if (tips.length > 1) {
+        try {
+            const result = selectCanonicalHead({ root: history.root, commits: epochVersions.slice(1).map(version => version.commit), checkpoints: history.checkpoints, at });
+            quorum = new Map(result.tips.map(tip => [ tip.commitId, tip.quorumAnchoredRevision ]));
+        }
+        catch (e) {
+            epochReport.tipsError = message(e);
+        }
+    }
+
+    epochReport.conflicts = [ ...history.conflicts ];
+    epochReport.tips      = tips.map((version, index) => ({ commit: version.commit, revision: version.commit.revision, head: index === 0,
+                                                            quorumAnchoredRevision: quorum.get(version.commit.id) }));
+
+}
+
+/**
+ * Which commits of an epoch the quorum of the roaming network operator backs (5.3): signed by as many of its holders as it
+ * requires, or named by a checkpoint so signed. A merge that is not signed itself is backed where its parents are. One
+ * not backed is taken all the same, as the specification has it, and can not displace a head the quorum backs (5.3, 7.2):
+ * a warning; the head itself not backed, an error, for then nothing vouches for the version an app follows.
+ */
+function checkQuorum(epochReport, history, issue) {
+
+    const steps  = new Map(epochReport.steps.filter(step => step.type !== 'checkpoint' && step.network !== undefined).map(step => [ step.commit.id, step ]));
+    const byCheckpoint = new Set(epochReport.steps.filter(step => step.type === 'checkpoint' && step.ok !== false && step.signatureCheck?.ok === true).map(step => step.checkpoint.commitId));
+    const known  = new Map();
+
+    const backed = (commitId) => {
+        if (known.has(commitId))
+            return known.get(commitId);
+        const step = steps.get(commitId);
+        let result;
+        if (step === undefined)
+            result = undefined;
+        else if (step.operatorCheck?.ok === true || byCheckpoint.has(commitId))
+            result = true;
+        else if (step.merge && step.commit.signatures.length === 0) {
+            const parents = step.commit.parentIds.map(backed);
+            result = parents.includes(false) ? false : parents.includes(undefined) ? undefined : true;
+        }
+        else
+            result = step.operatorCheck?.ok === false ? false : undefined;
+        known.set(commitId, result);
+        return result;
+    };
+
+    for (const step of steps.values())
+        step.quorumBacked = backed(step.commit.id);
+
+    const head = history.head;
+    const headStep = steps.get(head.commit.id);
+
+    if (headStep?.quorumBacked === false) {
+        const why      = headStep.merge && headStep.commit.signatures.length === 0 ? 'a version it merges is not' : (headStep.operatorCheck?.error ?? '').replace(/^\w/, letter => letter.toLowerCase()).replace(/[.!]$/, '');
+        const anchored = epochReport.tips?.find(tip => tip.head)?.quorumAnchoredRevision;
+        issue('error', `The head of epoch ${epochReport.number}, revision ${head.commit.revision}, is not backed by the quorum of the roaming network operator (${why}): ` +
+                       `nothing vouches for the version an app follows (5.3).${typeof anchored === 'number' ? ` Its line is backed up to revision ${anchored}.` : ''}`, headStep.documents?.[0] ?? headStep.document);
+    }
+
+    const others = [ ...steps.values() ].filter(step => step !== headStep && step.quorumBacked === false && !(step.merge && step.commit.signatures.length === 0) && !step.operatorCheck?.invalid);
+
+    if (others.length > 0)
+        issue('warning', `${plural(others.length, 'commit')} of epoch ${epochReport.number} ${others.length === 1 ? 'is' : 'are'} not backed by the quorum of the roaming network operator: ` +
+                         `${others.map(step => `revision ${step.revision}${step.offHead ? ` ('${step.commit.id.slice(0, 12)}…', off the head)` : ''}`).join(', ')}. ` +
+                         'Taken all the same, as the specification has it; such a commit can not displace a head the quorum backs (5.3, 7.2).',
+              others[0].documents?.[0] ?? others[0].document);
+
+}
+
 function describeChangeSetSignatures(changeSet, before, witnesses, verified = false) {
 
     const directory = keyDirectory(before, { witnesses });
@@ -693,14 +774,33 @@ export async function analyze(pool, settings, onProgress = () => {}) {
         const epochSnapshots   = snapshots.filter(snapshot => snapshot.epoch === epochNumber && ofNetwork(snapshot.commit.roamingNetworkId))
                                           .sort((left, right) => left.revision - right.revision || Number(Boolean(right.checkpoint)) - Number(Boolean(left.checkpoint)));
 
-        // Each step's record, filled by the callbacks the history calls.
+        // Each step's record, filled by the callbacks the history calls: a commit's by its identification, as the history
+        // takes a batch of them at once; a snapshot's or a checkpoint's the current one.
         let currentStep;
+        const stepOf = new Map();
+
+        // The keys trusted after each version, for its children: branches may state the keys of the operator differently (8.6).
+        const trustOf = new Map();
+        const trustAfter = (commitId) => {
+            for (let id = commitId, version; id !== undefined; id = version.commit.parentIds[0]) {
+                if (trustOf.has(id))
+                    return trustOf.get(id);
+                version = history?.versionOf(id);
+                if (version === undefined || id === history.root.commit.id)
+                    break;
+            }
+            return trust;
+        };
 
         const options = {
 
             verifyCommit: (commit, before, after) => {
 
-                const step = currentStep;
+                const step = stepOf.get(commit.id) ?? currentStep;
+
+                // The keys trusted in the version before, on its branch.
+                if (stepOf.has(commit.id))
+                    trust = trustAfter(commit.parentIds[0]);
 
                 // The keys the operator states anew are followed when the trusted ones signed their statement (8.6, Succession).
                 // The commit of a snapshot has no version before it here: its statement is the one trusted already.
@@ -754,6 +854,14 @@ export async function analyze(pool, settings, onProgress = () => {}) {
                 // Every signature by a trusted key is valid where the library took them; otherwise each is checked to tell which.
                 step.operatorSignatures = describeRoleSignatures(commit.signatures, signedIn, report.witnesses, (signature, key) => commit.verifySignature(signature, key),
                                                                  step.operatorCheck.ok === true ? new Map() : undefined);
+
+                // An invalid signature refuses the commit (5.4); too few holders only leave it without the quorum: it is
+                // taken, and can not displace a head the quorum backs (5.3, 7.2).
+                if (step.operatorCheck.ok === false)
+                    step.operatorCheck.invalid = step.operatorSignatures.some(signature => signature.status === 'invalid');
+
+                if (stepOf.has(commit.id))
+                    trustOf.set(commit.id, trust);
 
             },
 
@@ -855,7 +963,7 @@ export async function analyze(pool, settings, onProgress = () => {}) {
                                        ? 'Anchored in the trust anchor: its checkpoint is signed by signing keys of the quorum of the operator, certified by trusted identity keys (10.5)'
                                        : 'Anchored in the trust anchor: its attestations attest the root of its head (8.5, 10.5)', ok: true }
                         : { label: 'Taken unanchored, its key statement verified against the trust anchor here and its commit signed by the quorum of the operator', ok: step.trust?.ok === true ? true : undefined });
-                    if (step.operatorCheck?.ok === false)
+                    if (step.operatorCheck?.invalid)
                         issue('error', `The commit of the snapshot '${snapshot.document.name}' is not signed as the roaming network operator requires: ${step.operatorCheck.error}`, snapshot.document);
                     rootStep = step;
                     if (snapshot.checkpoint)
@@ -891,7 +999,12 @@ export async function analyze(pool, settings, onProgress = () => {}) {
         epochReport.profiles = history.epoch.profiles;
         epochReport.steps.push(rootStep);
         takenCommits.add(history.root.commit.id);
-        report.versions.set(`${epochNumber}:${history.root.commit.revision}`, { epoch: epochNumber, revision: history.root.commit.revision, network: history.root.network, commit: history.root.commit, step: rootStep });
+
+        // The versions of the epoch, keyed once the head is known: those of its line by epoch and revision, the others
+        // with their identification as well.
+        const epochVersions = [ { epoch: epochNumber, revision: history.root.commit.revision, network: history.root.network, commit: history.root.commit, step: rootStep } ];
+
+        trustOf.set(history.root.commit.id, trust);
 
         // The checkpoint of a snapshot is taken with it; record it as a step of its own.
         if (history.checkpoints.length > 0 && currentStep === rootStep && rootStep.signatures !== undefined) {
@@ -903,17 +1016,12 @@ export async function analyze(pool, settings, onProgress = () => {}) {
             delete rootStep.signatureCheck;
         }
 
-        // The commits of the epoch from its root on, parent by parent.
-        const children = new Map();
-        for (const item of epochCommits)
-            for (const parentId of item.commit.parentIds.slice(0, 1))
-                children.set(parentId, [ ...(children.get(parentId) ?? []), item ]);
-
         const checkpointsOf = (commitId) => epochCheckpoints.filter(item => item.checkpoint.commitId === commitId && !takenCheckpoints.has(item.checkpoint.id));
 
-        let stopped = false;
-
         const takeCheckpoints = (commitId) => {
+
+            // Signed by the keys trusted in the version it names; anchored, the trust anchor's from there on.
+            trust = trustAfter(commitId);
 
             for (const { checkpoint, documents } of checkpointsOf(commitId)) {
 
@@ -996,77 +1104,193 @@ export async function analyze(pool, settings, onProgress = () => {}) {
 
             }
 
+            trustOf.set(commitId, trust);
+
         };
 
         // Checkpoints of the root itself, beyond the one its snapshot took.
         takeCheckpoints(history.root.commit.id);
 
-        let headId = history.root.commit.id;
+        // Every commit of the epoch whose parents are held or given, in causal order: by revision, then by the lower
+        // identification (5.3). The documents are taken as a server takes a batch of another (TryAppend of WWCP_POI3): one
+        // after the other on any branch, merges as the server published them, and the tips that do not conflict merged at the
+        // end only - of the batch up to each checkpoint, which names a version the server held then.
+        const order = [];
+        {
+            const known = new Set(history.all.map(version => version.commit.id));
+            let rest    = epochCommits.filter(item => !known.has(item.commit.id));
+            for (;;) {
+                const ready = rest.filter(item => item.commit.parentIds.length > 0 && item.commit.parentIds.every(id => known.has(id)))
+                                  .sort((left, right) => left.commit.revision - right.commit.revision || (left.commit.id < right.commit.id ? -1 : 1));
+                if (ready.length === 0)
+                    break;
+                const item = ready[0];
+                order.push(item);
+                known.add(item.commit.id);
+                rest = rest.filter(other => other !== item);
+            }
+        }
 
-        while (!stopped) {
+        const segments = [ [] ];
+        for (const item of order) {
+            segments.at(-1).push(item);
+            if (checkpointsOf(item.commit.id).length > 0)
+                segments.push([]);
+        }
 
-            const next = children.get(headId) ?? [];
+        /** A merge the history made itself: its tips did not conflict. */
+        const autoMergeStep = (version) => {
+            const step = { type: 'commit', epoch: epochNumber, revision: version.commit.revision, commit: version.commit, before: history.versionOf(version.commit.parentIds[0])?.network,
+                           network: version.network, merge: true, automatic: true, ok: true, documents: [], checks: [
+                               { label: `Merged by the history itself, as the tips ${version.commit.parentIds.map(id => `revision ${history.versionOf(id)?.commit.revision} ('${id.slice(0, 12)}…')`).join(' and ')} do not conflict: ` +
+                                        'its change set is the three-way merge from their common ancestor (5.3)', ok: true },
+                               { label: 'Deterministic: every server holding both tips merges them into this very commit, unsigned', ok: true } ] };
+            try {
+                step.changeSet = ChangeSet.parse(version.commit.changeSet);
+            }
+            catch {
+                // A merge without a change set to show.
+            }
+            stepOf.set(version.commit.id, step);
+            takenCommits.add(version.commit.id);
+            epochVersions.push({ epoch: epochNumber, revision: version.commit.revision, network: version.network, commit: version.commit, step });
+            return step;
+        };
 
-            if (next.length === 0)
-                break;
-
-            const [ item, ...others ] = next.sort((left, right) => left.commit.id < right.commit.id ? -1 : 1);
-
-            for (const other of others)
-                epochReport.notTaken.push({ type: 'commit', commit: other.commit, documents: other.documents, reason: `another child of '${headId.slice(0, 12)}…': branches and merges are not taken by WWCP_POI.TS yet` });
-
+        /** The record of a commit the documents give, before the history takes it. */
+        const commitStep = (item) => {
             const commit = item.commit;
-            const before = history.head.network;
-            const step   = { type: 'commit', epoch: epochNumber, revision: commit.revision, commit, before, documents: item.documents, checks: [] };
-
+            const merge  = commit.parentIds.length > 1;
+            const before = history.versionOf(commit.parentIds[0])?.network;
+            const step   = { type: 'commit', epoch: epochNumber, revision: commit.revision, commit, before, merge, documents: item.documents, checks: [] };
             try {
                 step.changeSet = ChangeSet.parse(commit.changeSet);
-                step.owners = step.changeSet.changes.map(change => ownerOfChange(change, before));
+                if (!merge && before !== undefined)
+                    step.owners = step.changeSet.changes.map(change => ownerOfChange(change, before));
             }
             catch (e) {
                 step.checks.push({ label: 'The change set can be read', ok: false, detail: message(e) });
             }
-
-            currentStep = step;
+            stepOf.set(commit.id, step);
             epochReport.steps.push(step);
+            return step;
+        };
 
-            try {
-                const version = history.append(commit);
+        /** What the history said of a commit: taken, or refused with the error given. */
+        const recordCommit = (item, error) => {
+
+            const commit = item.commit;
+            const step   = stepOf.get(commit.id);
+            const merge  = step.merge;
+
+            if (error === undefined) {
+                const version = history.versionOf(commit.id);
+                step.before ??= history.versionOf(commit.parentIds[0])?.network;
                 step.network  = version.network;
-                step.ok       = step.operatorCheck?.ok !== false;
+                step.ok       = step.operatorCheck?.invalid !== true;
                 takenCommits.add(commit.id);
                 step.checks.push({ label: 'Its identification is the digest of its content (5.1)', ok: true });
-                step.checks.push({ label: `It follows the head: its parent is revision ${commit.revision - 1}, its revision one more (5.2)`, ok: true });
-                step.checks.push({ label: 'Its change set fits the version before it: the before ETags are those of that version (4)', ok: true });
-                step.checks.push({ label: 'Its change set is signed by the owners of what it changes, with keys of the version before, valid when it was made (4.1)', ok: true });
+                if (merge) {
+                    step.checks.push({ label: `It merges its parents, revisions ${commit.parentIds.map(id => history.versionOf(id).commit.revision).join(' and ')}, named in their order: the higher revision first, the lower identification among equal ones; its revision is one more than the higher (5.3)`, ok: true });
+                    step.checks.push({ label: 'Its change set is the three-way merge of its parents from their common ancestor, unsigned as the change set of a merge is, and they do not conflict (5.3)', ok: true });
+                }
+                else {
+                    step.checks.push({ label: `Its parent, revision ${commit.revision - 1}, is held here; its revision is one more (5.2)`, ok: true });
+                    step.checks.push({ label: 'Its change set fits the version before it: the before ETags are those of that version (4)', ok: true });
+                    step.checks.push({ label: 'Its change set is signed by the owners of what it changes, with keys of the version before, valid when it was made (4.1)', ok: true });
+                }
                 step.checks.push({ label: 'Applied, the change set leads to the after ETags and to the ETags of the commit: json, cbor and effectiveTree (3, 5.2, 8.3)', ok: true });
-                report.versions.set(`${epochNumber}:${commit.revision}`, { epoch: epochNumber, revision: commit.revision, network: version.network, commit, step });
+                epochVersions.push({ epoch: epochNumber, revision: commit.revision, network: version.network, commit, step });
             }
-            catch (e) {
+            else {
                 step.ok    = false;
-                step.error = message(e);
-                step.checks.push({ label: 'The history takes the commit (5.2): identification, parent, change set, owners, ETags', ok: false, detail: message(e) });
-                issue('error', `Revision ${commit.revision} of epoch ${epochNumber} is refused: ${message(e)}`, item.documents[0]);
-                stopped = true;
+                step.error = message(error);
+                step.checks.push({ label: merge ? 'The history takes the merge commit (5.3): identification, parents and their order, the merge of its parents, ETags'
+                                               : 'The history takes the commit (5.2): identification, parent, change set, owners, ETags', ok: false, detail: message(error) });
+                issue('error', `Revision ${commit.revision} of epoch ${epochNumber} is refused: ${message(error)}`, item.documents[0]);
             }
 
             // Who signed the change set: applied, the library verified every signature of it.
-            if (step.changeSet !== undefined)
-                step.changeSetSigners = describeChangeSetSignatures(step.changeSet, before, report.witnesses, step.network !== undefined);
+            if (step.changeSet !== undefined && !merge && step.before !== undefined)
+                step.changeSetSigners = describeChangeSetSignatures(step.changeSet, step.before, report.witnesses, step.network !== undefined);
 
-            if (step.ok === false && step.error === undefined && step.operatorCheck?.ok === false)
+            if (step.operatorCheck?.invalid && step.error === undefined)
                 issue('error', `Revision ${commit.revision} of epoch ${epochNumber} is not signed as the roaming network operator requires: ${step.operatorCheck.error}`, item.documents[0]);
 
             if (step.trustFollowed?.ok === false)
                 issue('error', `After revision ${commit.revision} of epoch ${epochNumber}, the key statement of the operator is not signed by keys trusted before: ${step.trustFollowed.error}`);
 
-            if (!stopped) {
-                headId = commit.id;
-                takeCheckpoints(commit.id);
+        };
+
+        for (const segment of segments) {
+
+            // A merge the server published that the history merged itself already: the very commit, as merges are deterministic.
+            let queue = [];
+            for (const item of segment) {
+                const held = stepOf.get(item.commit.id);
+                if (held?.automatic) {
+                    held.documents = [ ...held.documents, ...item.documents ];
+                    held.checks.push({ label: 'The server published this merge: it is the very commit merged here', ok: true });
+                }
+                else
+                    queue.push(item);
             }
 
-            progressed++;
-            onProgress(`Epoch ${epochNumber}: revision ${commit.revision} …`, 0.05 + 0.75 * progressed / totalCommits);
+            for (const item of queue)
+                commitStep(item);
+
+            const heldBefore = history.all.length;
+
+            while (queue.length > 0) {
+
+                let refusedItem;
+                let error;
+                try {
+                    history.appendAll(queue.map(item => item.commit));
+                }
+                catch (e) {
+                    refusedItem = queue.find(item => history.versionOf(item.commit.id) === undefined);
+                    error       = e;
+                }
+
+                for (const item of queue)
+                    if (item !== refusedItem && history.versionOf(item.commit.id) !== undefined && !takenCommits.has(item.commit.id))
+                        recordCommit(item);
+
+                if (refusedItem === undefined)
+                    break;
+
+                recordCommit(refusedItem, error);
+
+                // The rest of the batch, without what descends from the commit refused: those are not taken.
+                const left = new Set();
+                queue = queue.filter(item => {
+                    if (item === refusedItem || takenCommits.has(item.commit.id))
+                        return false;
+                    if (item.commit.parentIds.every(id => history.versionOf(id) !== undefined || left.has(id))) {
+                        left.add(item.commit.id);
+                        return true;
+                    }
+                    epochReport.steps.splice(epochReport.steps.indexOf(stepOf.get(item.commit.id)), 1);
+                    stepOf.delete(item.commit.id);
+                    return false;
+                });
+
+            }
+
+            // The tips the history merged itself at the end of the batch.
+            const merged = history.all.slice(heldBefore).filter(version => !stepOf.has(version.commit.id));
+            for (const version of merged)
+                epochReport.steps.push(autoMergeStep(version));
+
+            const last = segment.at(-1);
+            if (last !== undefined && takenCommits.has(last.commit.id))
+                takeCheckpoints(last.commit.id);
+            for (const version of merged)
+                takeCheckpoints(version.commit.id);
+
+            progressed += segment.length;
+            onProgress(`Epoch ${epochNumber}: revision ${last?.commit.revision ?? history.head.commit.revision} …`, 0.05 + 0.75 * progressed / totalCommits);
             await yieldToBrowser();
 
         }
@@ -1083,14 +1307,17 @@ export async function analyze(pool, settings, onProgress = () => {}) {
         const whyNot = (commit) => {
             if (commit.revision <= history.root.commit.revision)
                 return `before revision ${history.root.commit.revision}, where this history starts: its version before is not held`;
-            const parentId = commit.parentIds[0];
-            if (refused.some(item => item.json?.['@id'] === parentId))
-                return `its parent, revision ${commit.revision - 1}, was refused`;
-            if (!commits.has(parentId) && !takenCommits.has(parentId))
-                return `its parent '${parentId.slice(0, 12)}…' is not among the documents`;
-            if (!takenCommits.has(parentId))
-                return 'its parent was not taken';
-            return 'it does not follow the commits taken: another branch';
+            for (const parentId of commit.parentIds) {
+                if (takenCommits.has(parentId))
+                    continue;
+                const revision = commits.get(parentId)?.commit.revision ?? refused.find(item => item.json?.['@id'] === parentId)?.revision;
+                if (refused.some(item => item.json?.['@id'] === parentId) || epochReport.steps.some(step => step.commit?.id === parentId && step.network === undefined))
+                    return `its parent${revision !== undefined ? `, revision ${revision},` : ''} was refused`;
+                if (!commits.has(parentId))
+                    return `its parent '${parentId.slice(0, 12)}…' is not among the documents`;
+                return `its parent${revision !== undefined ? `, revision ${revision},` : ''} was not taken`;
+            }
+            return 'the history did not take it';
         };
 
         for (const { commit, documents } of epochCommits.filter(item => !takenCommits.has(item.commit.id)).sort((left, right) => left.commit.revision - right.commit.revision))
@@ -1104,9 +1331,43 @@ export async function analyze(pool, settings, onProgress = () => {}) {
                                             reason: checkpoint.revision < history.root.commit.revision ? `of revision ${checkpoint.revision}, before revision ${history.root.commit.revision}, where this history starts` : 'its commit is not held here' });
             }
 
+        // The head and the tips (5.3): the versions of the head's line keyed by epoch and revision, the others with their
+        // identification as well; the keys trusted from here on those of the head.
+        const head = history.head;
+        trust = trustAfter(head.commit.id);
+        describeTips(epochReport, history, epochVersions, at);
+
+        const line = new Set();
+        for (let version = head; version !== undefined && !line.has(version.commit.id);
+             version = version.commit.id === history.root.commit.id ? undefined : history.versionOf(version.commit.parentIds[0]))
+            line.add(version.commit.id);
+
+        // What the head holds: every version it descends from, merged in or not.
+        const ancestors = new Set();
+        for (const stack = [ head.commit.id ]; stack.length > 0;) {
+            const id = stack.pop();
+            if (ancestors.has(id) || history.versionOf(id) === undefined)
+                continue;
+            ancestors.add(id);
+            if (id !== history.root.commit.id)
+                stack.push(...history.versionOf(id).commit.parentIds);
+        }
+
+        for (const version of epochVersions) {
+            version.offHead = !ancestors.has(version.commit.id);
+            version.key     = line.has(version.commit.id) ? `${epochNumber}:${version.revision}` : `${epochNumber}:${version.revision}:${version.commit.id.slice(0, 12)}`;
+            if (version.step !== undefined) {
+                version.step.versionKey = version.key;
+                version.step.offHead    = version.offHead;
+            }
+            report.versions.set(version.key, version);
+        }
+
+        checkQuorum(epochReport, history, issue);
+
         epochReport.status = history.epochStatus;
         previousHistory    = history;
-        report.head        = { epoch: epochNumber, version: history.head, history };
+        report.head        = { epoch: epochNumber, version: head, history };
 
     }
 

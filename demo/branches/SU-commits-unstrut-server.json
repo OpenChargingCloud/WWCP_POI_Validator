@@ -1,0 +1,321 @@
+[
+  {
+    "@id": "db528a2e7229125c73cad66e459ddd939f1b7019bc77cc49818b390249a55e80",
+    "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/commit/v3",
+    "roamingNetworkId": "SU",
+    "revision": 3,
+    "eTags": [
+      [
+        "json",
+        "sha256",
+        "hex",
+        "a8f1c4f013eb2f2418e54d94e82ee9696157780e0a62e2f1ca7ecf2f01b26d64"
+      ],
+      [
+        "cbor",
+        "sha256",
+        "hex",
+        "b28df210ea7359214e2240867afafae03c2eb54e3e45c787317862520e3c612c"
+      ],
+      [
+        "effectiveTree",
+        "sha256",
+        "hex",
+        "c23461a1779b4d95ce223a525b8a657be0bc895eed72a8b5524869d847e56225"
+      ]
+    ],
+    "parentIds": [
+      "39e22304b80caf39e2f9d4a35dd82b9c54ad26fbd61aee98d741b43507cdb3de"
+    ],
+    "changeSet": {
+      "@id": "5b3d2e88cbb60365db7c1f55f52c773347ef22751c2870bcbbbf14e4f84cd4e7",
+      "roamingNetworkId": "SU",
+      "createdAt": "2026-11-05T00:24:36.600Z",
+      "description": {
+        "en": "Unstrut Laden (test): two charging pools in Freyburg"
+      },
+      "changes": [
+        {
+          "kind": "Add",
+          "entityType": "ChargingPool",
+          "entityId": "DE*XSB*P1",
+          "newValue": {
+            "@id": "DE*XSB*P1",
+            "name": {
+              "en": "Freyburg Markt"
+            },
+            "geoLocation": {
+              "lat": 51.214,
+              "lng": 11.772
+            },
+            "chargingStations": [
+              {
+                "@id": "DE*XSB*S11",
+                "EVSEs": [
+                  {
+                    "@id": "DE*XSB*E11*1",
+                    "templateIds": [
+                      "DE*XSB*ET_AC"
+                    ],
+                    "created": "2026-11-04T22:24:36.600Z",
+                    "lastChange": "2026-11-04T22:24:36.600Z"
+                  },
+                  {
+                    "@id": "DE*XSB*E11*2",
+                    "templateIds": [
+                      "DE*XSB*ET_AC"
+                    ],
+                    "created": "2026-11-04T22:24:36.600Z",
+                    "lastChange": "2026-11-04T22:24:36.600Z"
+                  }
+                ],
+                "created": "2026-11-04T22:24:36.600Z",
+                "lastChange": "2026-11-04T22:24:36.600Z"
+              },
+              {
+                "@id": "DE*XSB*S12",
+                "EVSEs": [
+                  {
+                    "@id": "DE*XSB*E12*1",
+                    "templateIds": [
+                      "DE*XSB*ET_AC"
+                    ],
+                    "created": "2026-11-04T22:24:36.600Z",
+                    "lastChange": "2026-11-04T22:24:36.600Z"
+                  },
+                  {
+                    "@id": "DE*XSB*E12*2",
+                    "templateIds": [
+                      "DE*XSB*ET_AC"
+                    ],
+                    "created": "2026-11-04T22:24:36.600Z",
+                    "lastChange": "2026-11-04T22:24:36.600Z"
+                  }
+                ],
+                "created": "2026-11-04T22:24:36.600Z",
+                "lastChange": "2026-11-04T22:24:36.600Z"
+              }
+            ],
+            "created": "2026-11-04T22:24:36.600Z",
+            "lastChange": "2026-11-04T22:24:36.600Z"
+          }
+        },
+        {
+          "kind": "Add",
+          "entityType": "ChargingPool",
+          "entityId": "DE*XSB*P2",
+          "newValue": {
+            "@id": "DE*XSB*P2",
+            "name": {
+              "en": "Freyburg Sektkellerei"
+            },
+            "geoLocation": {
+              "lat": 51.209,
+              "lng": 11.776
+            },
+            "chargingStations": [
+              {
+                "@id": "DE*XSB*S21",
+                "EVSEs": [
+                  {
+                    "@id": "DE*XSB*E21*1",
+                    "templateIds": [
+                      "DE*XSB*ET_DC"
+                    ],
+                    "created": "2026-11-04T22:24:36.600Z",
+                    "lastChange": "2026-11-04T22:24:36.600Z"
+                  },
+                  {
+                    "@id": "DE*XSB*E21*2",
+                    "templateIds": [
+                      "DE*XSB*ET_DC"
+                    ],
+                    "created": "2026-11-04T22:24:36.600Z",
+                    "lastChange": "2026-11-04T22:24:36.600Z"
+                  }
+                ],
+                "created": "2026-11-04T22:24:36.600Z",
+                "lastChange": "2026-11-04T22:24:36.600Z"
+              }
+            ],
+            "created": "2026-11-04T22:24:36.600Z",
+            "lastChange": "2026-11-04T22:24:36.600Z"
+          }
+        }
+      ],
+      "beforeETags": [
+        [
+          "json",
+          "sha256",
+          "hex",
+          "76f486e300196f356371aa5569f43ef99d894d8244f282bcdaa4f61c42d51f5b"
+        ],
+        [
+          "cbor",
+          "sha256",
+          "hex",
+          "67bc6084ff5267cc36fbb9018719cac5847df6b91c1d8c63917b2eb36d12b2f7"
+        ]
+      ],
+      "afterETags": [
+        [
+          "json",
+          "sha256",
+          "hex",
+          "a8f1c4f013eb2f2418e54d94e82ee9696157780e0a62e2f1ca7ecf2f01b26d64"
+        ],
+        [
+          "cbor",
+          "sha256",
+          "hex",
+          "b28df210ea7359214e2240867afafae03c2eb54e3e45c787317862520e3c612c"
+        ]
+      ],
+      "signatures": [
+        {
+          "algorithm": "ES256",
+          "keyId": "6a85df129797011e00aa8a8a6b08d431b57662bf760206a0b963aa2bb66f6d10",
+          "value": "EFe9kVACZZCPqXRCybZOpwzGjAKh4IcwCKF9nq0ppBZSP7euFBsr3FgRPb4V4UiHkAKVPuA9DQefMGQiFQesiA=="
+        }
+      ]
+    },
+    "signatures": [
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-05T00:25:07.200Z",
+        "algorithm": "ES256",
+        "keyId": "8d99d54d537cbf6e7b1832b02c4518bf53993b46870abe0a46556eb81bdaef8e",
+        "value": "3U1ROkhPqUKCjq0UGHrV7sq8ullF/PBvyhLsvY2F3ef8gJObF+/CNsYgbf7ludYRD8X2ga1bKR5f6HVsUKpZXQ=="
+      },
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-05T00:25:07.800Z",
+        "algorithm": "ES256",
+        "keyId": "494e3805859cbb06118c126ca023c9248f9a65d321cfe1f50ba1a01c9526f990",
+        "value": "LjB3g6Bkxc2SZHMkJsKBax0Xoi+a9O5OA9eWiapNRfTnTmpxrB+O3GE+cteiShTvxK+3f2eQkBthiawkNjMpDQ=="
+      }
+    ]
+  },
+  {
+    "@id": "a60a92b520e1155ee6aea27561b765be82ce0469669d9d3c5a7811893d730410",
+    "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/commit/v3",
+    "roamingNetworkId": "SU",
+    "revision": 5,
+    "eTags": [
+      [
+        "json",
+        "sha256",
+        "hex",
+        "c5914114bb7a8ef5ab7ae8b42956f04296df096094d8e4af14c4bf4a40890b6d"
+      ],
+      [
+        "cbor",
+        "sha256",
+        "hex",
+        "ff1586b3a621ab1c3313c6da2123d57aad7ddba0c36a27b64eb2cabe9900a803"
+      ],
+      [
+        "effectiveTree",
+        "sha256",
+        "hex",
+        "ee1a65cb00ea2476faa50a6e6b3b9e1f3a0208c305ecf236d271a1a0a3ecc90d"
+      ]
+    ],
+    "parentIds": [
+      "589e90d524a265d7ec036d5e1eaa05b320c86d0a18c0d509f0411997cd738c03"
+    ],
+    "changeSet": {
+      "@id": "d60185caffd1f10521489995921d34c753e2b424a8fb65eb0fc60d7ac9fe90a3",
+      "roamingNetworkId": "SU",
+      "createdAt": "2026-11-05T09:25:39.000Z",
+      "description": {
+        "en": "Unstrut Laden (test): AC charging at 0.45 EUR/kWh"
+      },
+      "changes": [
+        {
+          "kind": "UpdateProperty",
+          "entityType": "ChargingTariff",
+          "entityId": "DE*XSB*T_AC",
+          "propertyName": "elements",
+          "oldValue": [
+            {
+              "priceComponents": [
+                {
+                  "price": 0.49,
+                  "stepSize": 1,
+                  "type": "ENERGY"
+                }
+              ]
+            }
+          ],
+          "newValue": [
+            {
+              "priceComponents": [
+                {
+                  "type": "ENERGY",
+                  "price": 0.45,
+                  "stepSize": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "beforeETags": [
+        [
+          "json",
+          "sha256",
+          "hex",
+          "7eed216a995aab47c13236d2e7b3aacc51f0b4342fc4eac072d8b5b7158fad17"
+        ],
+        [
+          "cbor",
+          "sha256",
+          "hex",
+          "08647fdafd2fbc1d3a89a2eedfebd786a4a0a6a0862da4bf17e4c34ebc46fc5e"
+        ]
+      ],
+      "afterETags": [
+        [
+          "json",
+          "sha256",
+          "hex",
+          "c5914114bb7a8ef5ab7ae8b42956f04296df096094d8e4af14c4bf4a40890b6d"
+        ],
+        [
+          "cbor",
+          "sha256",
+          "hex",
+          "ff1586b3a621ab1c3313c6da2123d57aad7ddba0c36a27b64eb2cabe9900a803"
+        ]
+      ],
+      "signatures": [
+        {
+          "algorithm": "ES256",
+          "keyId": "3cd528d56cf9f8c3df5b04d068823349379f6dd5072c4951c9931cb29bfa8172",
+          "value": "F1i3gAoyzkryzTTkDDjpuk7jnG6kOfAyqWWTGwnlLtuCoJ3qm3778OlS23/6QEkj3ymRTa4d5YUYfFZp6IaCiw=="
+        }
+      ]
+    },
+    "signatures": [
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-05T09:26:09.600Z",
+        "algorithm": "ES256",
+        "keyId": "8d99d54d537cbf6e7b1832b02c4518bf53993b46870abe0a46556eb81bdaef8e",
+        "value": "qeA7SZuSkM8K+dTFkmlgs50fjbZ8vh7Hx5llRbxoxuB7hAJzRxVTlSpLruxZ7dbIaPlmmbtxUg2q2Imrj34vhg=="
+      },
+      {
+        "role": "roamingNetworkOperator",
+        "signer": "SUNO",
+        "signedAt": "2026-11-05T09:26:10.200Z",
+        "algorithm": "ES256",
+        "keyId": "494e3805859cbb06118c126ca023c9248f9a65d321cfe1f50ba1a01c9526f990",
+        "value": "Fk/9uAdc3/MjCKLtXAicoKlndupo6Z44Pggiy6pO5RDT8wdy7Y950t+e6xqqrPs1Il0Nvhzzhk/Wa1m/EMr0DQ=="
+      }
+    ]
+  }
+]

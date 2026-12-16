@@ -769,6 +769,37 @@ button.history-item:hover { background: var(--panel-inset); }
 .history-item.checkpoint .item-mark { border-radius: 2px; transform: rotate(45deg); background: var(--accent); }
 .history-item.root .item-mark { background: var(--info-fg); }
 .history-item.bad .item-mark { background: var(--error-fg); }
+.history-item.warn .item-mark { background: var(--warn-fg); }
+
+.tips {
+    margin:        2px 0 8px;
+    padding:       8px;
+    border:        1px solid var(--border-soft);
+    border-radius: 8px;
+    background:    var(--panel-inset);
+    display:       flex;
+    flex-direction: column;
+    gap:           4px;
+}
+
+.tips-title { font-size: 0.8rem; color: var(--muted); }
+
+.tip {
+    display:       flex;
+    align-items:   center;
+    flex-wrap:     wrap;
+    gap:           4px;
+    text-align:    left;
+    border:        1px solid transparent;
+    background:    none;
+    border-radius: 6px;
+    padding:       3px 6px;
+    font-size:     0.85rem;
+}
+
+button.tip:hover { background: var(--panel); }
+.tip.head .tip-name { font-weight: 700; }
+.tips-conflicts { display: flex; flex-direction: column; gap: 2px; padding: 4px 6px 0; overflow-wrap: anywhere; }
 .history-item.skipped .item-mark { background: var(--border); }
 
 .item-body  { min-width: 0; flex: 1; }

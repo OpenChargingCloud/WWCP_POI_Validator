@@ -1,0 +1,68 @@
+{
+  "@id": "2a74b885aee849320fa88a20c9714bd768e51a9e4c228511d0930b6ad8702416",
+  "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/checkpoint/v1",
+  "roamingNetworkId": "SU",
+  "epoch": 1,
+  "sequence": 0,
+  "commitId": "39e22304b80caf39e2f9d4a35dd82b9c54ad26fbd61aee98d741b43507cdb3de",
+  "revision": 2,
+  "eTags": [
+    [
+      "json",
+      "sha256",
+      "hex",
+      "76f486e300196f356371aa5569f43ef99d894d8244f282bcdaa4f61c42d51f5b"
+    ],
+    [
+      "cbor",
+      "sha256",
+      "hex",
+      "67bc6084ff5267cc36fbb9018719cac5847df6b91c1d8c63917b2eb36d12b2f7"
+    ],
+    [
+      "effectiveTree",
+      "sha256",
+      "hex",
+      "c8553dc3cb4c1a6f507e31c1ce73432ea22cc072520bd8f0a529511ec0d65c45"
+    ]
+  ],
+  "commits": {
+    "@merkleRoot": "da952d9680945a80ec227ca9e65916cd58eccefb37919fa45c06387882da52d5",
+    "@size": 3
+  },
+  "createdAt": "2026-11-03T16:22:05.400Z",
+  "signatures": [
+    {
+      "role": "roamingNetworkOperator",
+      "signer": "SUNO",
+      "signedAt": "2026-11-03T16:22:35.400Z",
+      "algorithm": "ES256",
+      "keyId": "31bf6d19951b79165dc4a3528a5047a573c46cbdd4494f898248254898c33503",
+      "value": "Tz679LkYuWZvK6IrshYiHrdjSmMIuJv6mTcXRgzZUMH1kOe9YPxjrHoy8/IzOq6waO/VlbDRCAQHkyd5hpOtCQ=="
+    },
+    {
+      "role": "roamingNetworkOperator",
+      "signer": "SUNO",
+      "signedAt": "2026-11-03T16:23:05.400Z",
+      "algorithm": "ES256",
+      "keyId": "8d99d54d537cbf6e7b1832b02c4518bf53993b46870abe0a46556eb81bdaef8e",
+      "value": "aLoZG9PeA3E1KRd0s+hatuwn+clJgMFcNDWHqklw/lCOt7QHF1XWgtk70C5tbPvhm/rm+hb1C9nBFFaB2YdxIQ=="
+    },
+    {
+      "role": "roamingNetworkOperator",
+      "signer": "SUNO",
+      "signedAt": "2026-11-03T16:23:35.400Z",
+      "algorithm": "ES256",
+      "keyId": "494e3805859cbb06118c126ca023c9248f9a65d321cfe1f50ba1a01c9526f990",
+      "value": "hOh0bMSDIoKPFm+4rV0bSyUVxURqazcO+Kpa27pNDkD+W6uRsWADOjRTuFCKa7FPTkQFxhLyYHxvus/C3gtCTw=="
+    },
+    {
+      "role": "witness",
+      "signer": "witness.naumburg.example",
+      "signedAt": "2026-11-03T16:24:05.400Z",
+      "algorithm": "Ed25519",
+      "keyId": "11be8f131b2158a7551be619b5301274349e1c4af02aa437cb84d45484683a3a",
+      "value": "nIyFha8ObE9iFT21WaBh8XQm+HtB3sBPLyVygYdOHQiS7FoEUWY8BDUF0yOXvWdr5gDHfkoIdu653bf1FAGRCA=="
+    }
+  ]
+}

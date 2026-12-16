@@ -1,0 +1,44 @@
+{
+  "id": "branches",
+  "title": "Saale-Unstrut, a history that branches",
+  "description": "A small generated network whose history branches after checkpoint 0. Two servers take commits of the quorum of the operator; one publishes their merge, and two later tips are merged by the history itself. A third server takes five commits signed by one holder alone, one of them conflicting: its branch reaches revision 7, higher than the head, and can not displace it, as no quorum backs it (5.3, 7.2).",
+  "source": "tools/generate-demo-branches.mjs",
+  "recordedAt": "2026-11-07T01:28:43.200Z",
+  "trustAnchor": "WWCP/TA-2:P1LJ683VC3OACVCC$C6REF6B$90CGEUXQ4HKD$V45HAFUTM74BSXP0LQRA5V$QHRZ9PKUF9PF6BANG0JHV 530TL/LBWBR5H7R13P9GBF3S776BQ7F%AF+UAUJ0F6B*8L/9W$DJ7RQP:M/O3-5DI:5ZXP  4P/D3 A81M*-0OPMJISFVCBEC7%CYJCK/DYE3:DCTVD+W5F/DKWE8%E-346$CSUE:+9PWE04E.PD6%E/VDOGGAF3MWEW9E0G7*:5 3E.%5$9FQ$DTVD9:5D-9A:5*ZAD68-3E7WEBAFB9FA9DIWENPEJ/5/3E1$C+%5 8D$KEZED:1DRPC34E.TCUPCG/DB$CLWE10684F98E0LEBECZEDV2D7$CK4F-KE/:56LE QEAC8NPC04E006%G6J$DC.D-3ELQEF/D7%E20",
+  "witnesses": [
+    {
+      "witness": "witness.naumburg.example",
+      "key": {
+        "@id": "11be8f131b2158a7551be619b5301274349e1c4af02aa437cb84d45484683a3a",
+        "key": "owEBIAYhWCB0tNRkijiohZ+ReWxa2Q9HTQEJdoAVzJSwN10VAqST4g=="
+      }
+    }
+  ],
+  "requiredWitnesses": 1,
+  "files": [
+    {
+      "path": "SU-genesis.json",
+      "description": "Snapshot of the genesis: revision 0, the roaming network SU, its operator SUNO and the key statement of its three holders"
+    },
+    {
+      "path": "SU-commits-since-genesis.json",
+      "description": "Commits 1 and 2: the operators join, their tariffs and EVSE templates"
+    },
+    {
+      "path": "SU-checkpoint-0.json",
+      "description": "Checkpoint 0, revision 2, signed by the quorum of the operator and a witness"
+    },
+    {
+      "path": "SU-commits-saale-server.json",
+      "description": "The Saale server: a DC tariff, the merge with the Unstrut server, a pool — signed by the quorum, the merge unsigned"
+    },
+    {
+      "path": "SU-commits-unstrut-server.json",
+      "description": "The Unstrut server: two pools, an AC tariff on the merge — signed by the quorum"
+    },
+    {
+      "path": "SU-commits-burgenland-server.json",
+      "description": "The Burgenland server: five commits up to revision 7 signed by one holder alone, another DC tariff of Saale Strom among them"
+    }
+  ]
+}
