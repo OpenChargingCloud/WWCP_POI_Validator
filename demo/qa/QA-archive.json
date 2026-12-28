@@ -2,36 +2,36 @@
   {
     "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/archiveSegmentInfo/v1",
     "number": 1,
-    "rootId": "72bc5352d5ca91c893b549ffa72e802a0a667a9cbfb9604fb022e513f059386a",
-    "endId": "39310f0ff8c5ac545a20e6def38924a298622961c3dbf5b4bc00d3e2b8418b41",
+    "rootId": "1e10845f234607068d9683af96dd1e9589c08241333ed3fcd0c32254352ba63f",
+    "endId": "baf7c6f7aff9ea59a372a47380a22f582c7036200966ac9e1758670c5cdecac0",
     "fromRevision": 0,
     "toRevision": 9,
     "size": 9,
-    "archivedAt": "2026-11-27T01:28:03.104Z",
+    "archivedAt": "2026-12-20T20:11:47.800Z",
     "commitIds": [
-      "1f6e76d8210d5f0c001f42675732fa719dd2491ceebf12a6e2fe579f07c39019",
-      "8b3cabad2d06aaf89d4c6b53ce04f1a3d37db0f6111728b38a0c4be377f03991",
-      "fb7ff7f4d7b0990ca21522c0ccdc3e41a61dfa412b83226f6c5d077fa529e371",
-      "58c414054ab793a08a27cee57d9095c6cef6780bc105ede8c4f951ba402c49bd",
-      "3b2bae432138aeb49f0064d04a59cee42bc2efffa024619724f09f2378b5464a",
-      "c6a319fcdb2fec7c7093b9eed82985aa724445467692a8b2def6034b8afde1c2",
-      "ee997a95cd64ebff5fff29bbeb7df79c2c897d51f5c7e56313689e0de4632696",
-      "8c40fb8f8d6bc8d3460bf5a78ae081763e8340a8f81e04c82cef80424984d1d3",
-      "39310f0ff8c5ac545a20e6def38924a298622961c3dbf5b4bc00d3e2b8418b41"
+      "8a0cdd3efa841ee326c57c3d9f80c95258fcf9e077a030a8eac88de592f8d9d4",
+      "eb621e0f9a3545031a1577791b8952ff0e4c4b54ed50fce71067fceb271f1308",
+      "212a8516a1df0a67b9dfa0fee2e810d1256dd2ad0a516d2b861b5b49b8ba5594",
+      "d6b1fe808cc0e864e1bb89a440db8ee3cd50692fc62f298a333708ee694a2421",
+      "0253143d3590b254ce351c7685856cf0717f872152544b45ed4637b66952f9ec",
+      "acf1f0ef54fceb0c97b18b2a0138d9b8811dce327392e727b125fc523ae6ea8a",
+      "584ccf08a010c5e2bcb0ccb8ac1f206b79886ccd5b55a9c163652b2aec2f2bb3",
+      "b55985684b063277d475a9fc49c0516ae747016ef98f1d8f0bcd0af0e5695cf0",
+      "baf7c6f7aff9ea59a372a47380a22f582c7036200966ac9e1758670c5cdecac0"
     ]
   },
   {
     "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/archiveSegmentInfo/v1",
     "number": 2,
-    "rootId": "39310f0ff8c5ac545a20e6def38924a298622961c3dbf5b4bc00d3e2b8418b41",
-    "endId": "468a5283885151ebe9dea32254667a7d7d7debd9fcf20705f4b55a14509f967f",
+    "rootId": "baf7c6f7aff9ea59a372a47380a22f582c7036200966ac9e1758670c5cdecac0",
+    "endId": "03c98f97c7100b5869e05157f63f345e72a2e8bb31cb7cb08b26f8536c52ab45",
     "fromRevision": 9,
     "toRevision": 11,
     "size": 2,
-    "archivedAt": "2026-11-27T01:28:03.193Z",
+    "archivedAt": "2026-12-20T20:11:47.963Z",
     "commitIds": [
-      "0c8003fe4935fad1ece4ff6af35717cff6b7b21b3a986bb4fab993d6194b4995",
-      "468a5283885151ebe9dea32254667a7d7d7debd9fcf20705f4b55a14509f967f"
+      "c0784b6d681e16c50647e650ffabb23a97ad0f29f5356bb2e09a586c7b34d354",
+      "03c98f97c7100b5869e05157f63f345e72a2e8bb31cb7cb08b26f8536c52ab45"
     ]
   }
 ]

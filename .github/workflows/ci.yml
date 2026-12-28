@@ -21,7 +21,7 @@ permissions:
 jobs:
   verify:
     # Debian 13, what the rest of this stack is deployed on, in a container on the Ubuntu runner (verify.yml), on Node
-    # 22.18, the minimum package.json promises, and on Node 26; Windows on Node 24, where a checkout converting line
+    # 24.11.0, the minimum package.json promises, and on Node 26; Windows on Node 24, where a checkout converting line
     # endings would change the signed bytes of the demos (.gitattributes keeps them).
     strategy:
       fail-fast: false
@@ -29,8 +29,8 @@ jobs:
         include:
           - os: ubuntu-latest
             container: 'debian:13'
-            node: '22.18'
-            leg: debian-13-node-22.18
+            node: '24.11.0'
+            leg: debian-13-node-24.11
           - os: ubuntu-latest
             container: 'debian:13'
             node: '26'

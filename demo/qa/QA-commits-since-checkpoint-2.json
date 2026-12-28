@@ -1,6 +1,6 @@
 [
   {
-    "@id": "9492b968b5cb1dad16b8f9c29febb7e40bea5d2e25d8229796fad5b25a481fc6",
+    "@id": "3fb0996f889467bf5fcaf067443a907a4afa1f6aefdeba872bfa8856ac646f68",
     "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/commit/v3",
     "roamingNetworkId": "QA",
     "revision": 13,
@@ -9,36 +9,36 @@
         "json",
         "sha256",
         "hex",
-        "a8b950dbb532cca5e62eee41fec93cbb973dafe3662d2fb0b8822fdca18390ac"
+        "6f2319cfee7d5ff90ca867fd09d4d84f47cfd4c7f13304a59ce74ae157c5adcd"
       ],
       [
         "cbor",
         "sha256",
         "hex",
-        "95452f1a9a9f333830702c97be77dae578d71f7492c6429a2cc6921758b69e68"
+        "880bdc15f173c95cc82774d054bb3ed0895a0e3e475f5eaa748ed1f329f92a17"
       ],
       [
         "effectiveTree",
         "sha256",
         "hex",
-        "6a5b900b811bc527eb724c55d7f78ff6a085b9eb0aecd485b997a53c179ff37d"
+        "5d89015cd8602cef162d9c747082ce88ea061a82abef0109acd93006acfbd3f2"
       ]
     ],
     "parentIds": [
-      "0d8a63a25b55674057b268767a293347c87b1c6568d28cb387ec0ef6315695e4"
+      "03cca1e4876bbea9fc832fa0a6a183974778540ee3da47f2d2a5f1acfbccbb3b"
     ],
     "changeSet": {
-      "@id": "40317ed5b122dd2e1b5ab242b49fad29933a8a6dd051aa11fb5890521a8e2a34",
+      "@id": "4a868de292dc2f651f36d1e5ab2eab8f85981ed0091eab0e532a3a9e0e69b5cb",
       "roamingNetworkId": "QA",
-      "createdAt": "2026-11-27T01:28:04.351Z",
+      "createdAt": "2026-12-20T20:11:49.034Z",
       "description": {
         "en": "The AC and the DC charging tariffs"
       },
       "signatures": [
         {
           "algorithm": "ES256",
-          "keyId": "8f852d4b3d6604a06ad8a0e5238558f8be60bb39af716c1223ecee2e2a91f64f",
-          "value": "IiLRGF+03RwGNi8G8IP0nG56e4eSng/tYL+iZXMJIdVYlO+Ig17eBWGOyVCZuWoQiiWJI4HTZaWconq9O1sWiA=="
+          "keyId": "8e930bd43328afcd58632038bfa8e09efef9da99dc6cd32d0117450cfcc5ad11",
+          "value": "6YTyZjikhoitwRBekXFoZp9zeSmF/onGLmhddIYBwNXeP+qQj/5YNNRcF6gMSeo4AFpoglBWUO0AjuUfhprokA=="
         }
       ],
       "changes": [
@@ -63,7 +63,7 @@
                 ]
               }
             ],
-            "created": "2026-11-27T01:28:04.326Z"
+            "created": "2026-12-20T20:11:49.021Z"
           }
         },
         {
@@ -87,7 +87,7 @@
                 ]
               }
             ],
-            "created": "2026-11-27T01:28:04.351Z"
+            "created": "2026-12-20T20:11:49.034Z"
           }
         }
       ],
@@ -96,13 +96,13 @@
           "json",
           "sha256",
           "hex",
-          "5f0f8b27165c4429a929a3f52f5931499ae44e8a2932e0c19e81f5db44f769f9"
+          "8c6a780e5e8f274ad469cb27f5de885e022cb70529cbac2b7212d01ac28b0e8f"
         ],
         [
           "cbor",
           "sha256",
           "hex",
-          "988f625e27cfd7d5de58aa9bb102dabe2c42783d24ee98c6765cd5a9e55e3217"
+          "98983c24fffee1ecfa12858a6f8f33b74efbafae77c4e44f6d0c90b8b3a1ec42"
         ]
       ],
       "afterETags": [
@@ -110,13 +110,13 @@
           "json",
           "sha256",
           "hex",
-          "a8b950dbb532cca5e62eee41fec93cbb973dafe3662d2fb0b8822fdca18390ac"
+          "6f2319cfee7d5ff90ca867fd09d4d84f47cfd4c7f13304a59ce74ae157c5adcd"
         ],
         [
           "cbor",
           "sha256",
           "hex",
-          "95452f1a9a9f333830702c97be77dae578d71f7492c6429a2cc6921758b69e68"
+          "880bdc15f173c95cc82774d054bb3ed0895a0e3e475f5eaa748ed1f329f92a17"
         ]
       ]
     },
@@ -124,31 +124,40 @@
       {
         "role": "roamingNetworkOperator",
         "signer": "OCC",
-        "signedAt": "2026-11-27T01:28:04.416Z",
+        "signedAt": "2026-12-20T20:11:49.079Z",
+        "changeSetSignatures": [
+          "8e930bd43328afcd58632038bfa8e09efef9da99dc6cd32d0117450cfcc5ad11"
+        ],
         "algorithm": "ES256",
-        "keyId": "2d73b59e5fbf318cdd41cc5d3eb4756ba9e43b1d889883240b42b02368c25d8b",
-        "value": "+AcN00IHfLo8WG0cI8W3fkUzx3MN0DRIv9v7sQ5tGvtpEkRxPwQdgO2qoyvgEiEVVYrHItodcOYk3B+AMpAV0A=="
+        "keyId": "ea440cefa80e5024eb6fcf5d4b602b148b3268cc0712273b23d4b4a265369338",
+        "value": "OCwYXGV+15OFtiH0YLNCpakweevyB2SS+rlVvMESiqm8R7ytvkE3zkLSWqp45rwyDKxHggARjcRK48zdnKUuYw=="
       },
       {
         "role": "roamingNetworkOperator",
         "signer": "OCC",
-        "signedAt": "2026-11-27T01:28:04.420Z",
+        "signedAt": "2026-12-20T20:11:49.083Z",
+        "changeSetSignatures": [
+          "8e930bd43328afcd58632038bfa8e09efef9da99dc6cd32d0117450cfcc5ad11"
+        ],
         "algorithm": "ES256",
-        "keyId": "4f347606fb618e05d307e546e9085a6c09df07198021cecfb2d7d0c8a4c65332",
-        "value": "qptsk6KRtjZXIl/bFMJ3Vo0TOO2/AkrWgLMtHRYoTy8vxE8yvj5rNeV6pCqcivoSddxMOgu/wzV+fzFaj+a4MA=="
+        "keyId": "bfc59544780c82e7729b5f50124a5f6e2902d2ae07613cc5292d77df260a4463",
+        "value": "gjPQwHzyxU/8l2L1JHvxj51f8mwnphWjeotCmrf/NFD5xVAqSzgbuoGPbfGDK/vVvf6cuTuvR0bcDkxpQCXC9Q=="
       },
       {
         "role": "roamingNetworkOperator",
         "signer": "OCC",
-        "signedAt": "2026-11-27T01:28:04.425Z",
+        "signedAt": "2026-12-20T20:11:49.087Z",
+        "changeSetSignatures": [
+          "8e930bd43328afcd58632038bfa8e09efef9da99dc6cd32d0117450cfcc5ad11"
+        ],
         "algorithm": "ES256",
-        "keyId": "f1fa1047ee0f54e59adda74d12e94b32fce17e71c874c5f0ae198620e467cfca",
-        "value": "nSmBJViPJNIfAY4WewliimgP4XgTL0srOjRmxjnwtFm8AZkax4KYav5GBI6IgQSgSj0kAuNrFNcDdr27PGdAcA=="
+        "keyId": "428cc72c8e07bf3e9ceb6dc49ec0e2730c8e993c2458506e8553bf7d039ce2c1",
+        "value": "YHwkACiseXi+ZqpWivsUVaPUpVw+vyBXAiQ9Wel+9VQQZQT91QIblywXgDr9d4QF+GNRJzMGhdtRziAiYeu40Q=="
       }
     ]
   },
   {
-    "@id": "9d5ed2b60ced1cc6f5e89c343e04fa16af03d0a94459b491c40b4a0861384d27",
+    "@id": "b59e62b12971cab18e583f21283ffbb50128d102670eb34f51b272aa225d1666",
     "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/commit/v3",
     "roamingNetworkId": "QA",
     "revision": 14,
@@ -157,36 +166,36 @@
         "json",
         "sha256",
         "hex",
-        "8030740285b355449bc597f020199c505c1f586a697fef22806fed04af6f188a"
+        "c9e3ee92aa85cc0bffdd16e542f6b01c3fa9b6cbbe21ec1ecb7d7aafe5257eac"
       ],
       [
         "cbor",
         "sha256",
         "hex",
-        "3a246b79fe693da7d06e02dfd188d9d6482987ee026d57b9284c3bea9400497f"
+        "5243e3ae894e391916342a203e04da9f40995953646b837e17e242c93d1c5daa"
       ],
       [
         "effectiveTree",
         "sha256",
         "hex",
-        "740fc1f44b9a40d9a7b4190d9f46cf226e5c2083525079da3a431d6d9e32103d"
+        "2488102e5ddcb160cc27d3c5df402ebb6b6ef4280af9949aecd53186fda1e939"
       ]
     ],
     "parentIds": [
-      "9492b968b5cb1dad16b8f9c29febb7e40bea5d2e25d8229796fad5b25a481fc6"
+      "3fb0996f889467bf5fcaf067443a907a4afa1f6aefdeba872bfa8856ac646f68"
     ],
     "changeSet": {
-      "@id": "34a3f75fcdac62a4af19542d4f83805601cba0b74e07b287f82a651fb422173f",
+      "@id": "567934949f6aa463c9ba90bef0f3b9bc941da3072a25880d6da575f418aff931",
       "roamingNetworkId": "QA",
-      "createdAt": "2026-11-27T01:28:04.435Z",
+      "createdAt": "2026-12-20T20:11:49.098Z",
       "description": {
         "en": "The EVSE templates name the tariffs"
       },
       "signatures": [
         {
           "algorithm": "ES256",
-          "keyId": "690bdd270b354baf5d069312a2a301913e9dd74d5521b9dfecf91694824c4ae9",
-          "value": "d4eKOeha3JUUD6syLsPbAi54Lju34Zth9aiYdLiVgWdRvfcmTrZIFvBiVM4eeVOaC6OK+xfrPZv1Ml4dtZeH1Q=="
+          "keyId": "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d",
+          "value": "kBM5iH5aC0C4ZIUULFs446KxIznjdhc/4LJQxhU26oJ1ahzOlf4Cij4r8efPFvi9dDCBLXle/1lBi2S6gb5jiA=="
         }
       ],
       "changes": [
@@ -212,13 +221,13 @@
           "json",
           "sha256",
           "hex",
-          "a8b950dbb532cca5e62eee41fec93cbb973dafe3662d2fb0b8822fdca18390ac"
+          "6f2319cfee7d5ff90ca867fd09d4d84f47cfd4c7f13304a59ce74ae157c5adcd"
         ],
         [
           "cbor",
           "sha256",
           "hex",
-          "95452f1a9a9f333830702c97be77dae578d71f7492c6429a2cc6921758b69e68"
+          "880bdc15f173c95cc82774d054bb3ed0895a0e3e475f5eaa748ed1f329f92a17"
         ]
       ],
       "afterETags": [
@@ -226,13 +235,13 @@
           "json",
           "sha256",
           "hex",
-          "8030740285b355449bc597f020199c505c1f586a697fef22806fed04af6f188a"
+          "c9e3ee92aa85cc0bffdd16e542f6b01c3fa9b6cbbe21ec1ecb7d7aafe5257eac"
         ],
         [
           "cbor",
           "sha256",
           "hex",
-          "3a246b79fe693da7d06e02dfd188d9d6482987ee026d57b9284c3bea9400497f"
+          "5243e3ae894e391916342a203e04da9f40995953646b837e17e242c93d1c5daa"
         ]
       ]
     },
@@ -240,31 +249,40 @@
       {
         "role": "roamingNetworkOperator",
         "signer": "OCC",
-        "signedAt": "2026-11-27T01:28:04.522Z",
+        "signedAt": "2026-12-20T20:11:49.143Z",
+        "changeSetSignatures": [
+          "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d"
+        ],
         "algorithm": "ES256",
-        "keyId": "2d73b59e5fbf318cdd41cc5d3eb4756ba9e43b1d889883240b42b02368c25d8b",
-        "value": "cqIL+cpFc8mhBotGemHcj2NQ9UzsWjV80NADjsPEDFRPwWoCiciDbq+2IwP0kWrBZNMBehqTd/OWx3f0n6S2qg=="
+        "keyId": "ea440cefa80e5024eb6fcf5d4b602b148b3268cc0712273b23d4b4a265369338",
+        "value": "qOEeSk6gR2i5T3IKXV60dviOEN6szYo+qfE90mVUagCDbbZVheQJCeLZYdmkS9pi/Xdg6QNVbDbNGyrN6y/kyQ=="
       },
       {
         "role": "roamingNetworkOperator",
         "signer": "OCC",
-        "signedAt": "2026-11-27T01:28:04.525Z",
+        "signedAt": "2026-12-20T20:11:49.147Z",
+        "changeSetSignatures": [
+          "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d"
+        ],
         "algorithm": "ES256",
-        "keyId": "4f347606fb618e05d307e546e9085a6c09df07198021cecfb2d7d0c8a4c65332",
-        "value": "Hr3Dh2mHnlO540sPB0TR08cH7ip837j14hgXOSJ4VLx1MTP+xlHzTm97jwZ9UWOulMrQkV0FtESe5sfcnsLmNg=="
+        "keyId": "bfc59544780c82e7729b5f50124a5f6e2902d2ae07613cc5292d77df260a4463",
+        "value": "i5+EtjhcicX4xTIn2JK8B89oyTgNzYPbWH5KgDL42oEcWWNg6PVnKhbpJu/a03+lXQoeVsrT8ff17sTW2rEoRw=="
       },
       {
         "role": "roamingNetworkOperator",
         "signer": "OCC",
-        "signedAt": "2026-11-27T01:28:04.528Z",
+        "signedAt": "2026-12-20T20:11:49.151Z",
+        "changeSetSignatures": [
+          "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d"
+        ],
         "algorithm": "ES256",
-        "keyId": "f1fa1047ee0f54e59adda74d12e94b32fce17e71c874c5f0ae198620e467cfca",
-        "value": "b1ENlIxgwTruGZCXrZSeUYElV0LhL+XhVynK2Mk3f8KL52biI1ogXwYG9tKiTsMsfWEan1Yxj38WegCb4dvR4g=="
+        "keyId": "428cc72c8e07bf3e9ceb6dc49ec0e2730c8e993c2458506e8553bf7d039ce2c1",
+        "value": "bGQm9O4z48JYViYVQVizJkgVTeZrcyMGBcwJL5swZw3E77VgqNoPe6D3ywcpjnqemq1Fo/qPFyhRggqyXizS4w=="
       }
     ]
   },
   {
-    "@id": "41e55591b2f0c1ea01c7192be2d588effe3986cd90b2c86ee14a4c26cf6d433a",
+    "@id": "23d367ac94b47ec0d24366e0b96d76ee6816bc4ff8bd6fb5fd20722d4bf66f6e",
     "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/commit/v3",
     "roamingNetworkId": "QA",
     "revision": 15,
@@ -273,36 +291,36 @@
         "json",
         "sha256",
         "hex",
-        "231c4bf6c284809fd532a4c396f628f98c2102049ecfe72ccef50890af62719f"
+        "eeeb5d893c7900a78bdf88ea0ef30ec9874f5f9ff8ef0879470758e8b410f520"
       ],
       [
         "cbor",
         "sha256",
         "hex",
-        "83ac296b81d88bb01a0810844ae75770284ba15a0da0901e45fea39bb7883edf"
+        "201e283345d07a9c94c244c2bc28297c190c193dc534c711c133e532ac0aa920"
       ],
       [
         "effectiveTree",
         "sha256",
         "hex",
-        "954594ea7a3c1d3e75eb94daaa6d69e23c7644b0a6f44a0938f103651cee87fe"
+        "76806dfc33fdaf521366ebe10c570ac0e9243d0d03734fcd1f40aca6dc3f44f7"
       ]
     ],
     "parentIds": [
-      "9d5ed2b60ced1cc6f5e89c343e04fa16af03d0a94459b491c40b4a0861384d27"
+      "b59e62b12971cab18e583f21283ffbb50128d102670eb34f51b272aa225d1666"
     ],
     "changeSet": {
-      "@id": "d173d42e518614c61448226663b8255c2771dad38cba75d156d14358aa1e20a3",
+      "@id": "96537dc0f2e4bcb1074b96b242cde4ea6d532062bc5d74ef9847f018ce2da08e",
       "roamingNetworkId": "QA",
-      "createdAt": "2026-11-27T01:28:04.679Z",
+      "createdAt": "2026-12-20T20:11:49.294Z",
       "description": {
         "en": "The AC charging tariff: 0.52 €/kWh"
       },
       "signatures": [
         {
           "algorithm": "ES256",
-          "keyId": "8f852d4b3d6604a06ad8a0e5238558f8be60bb39af716c1223ecee2e2a91f64f",
-          "value": "S2H281Qz0p802/8tEDGdi6sIY4iSN3bFEAIC5f9ShOd8FdC71m+4EbmiU5LNIGnq1w5P0mPjYXp8xZhH9CvICg=="
+          "keyId": "8e930bd43328afcd58632038bfa8e09efef9da99dc6cd32d0117450cfcc5ad11",
+          "value": "ExqulvGG6OcX2l4bvoWzrMfBMGxwdzOkc9jwEBrodNMRIGN/VEoDYwi75cX4hlPekkvCBPDy7GCoQTW1DoXUkw=="
         }
       ],
       "changes": [
@@ -340,13 +358,13 @@
           "json",
           "sha256",
           "hex",
-          "8030740285b355449bc597f020199c505c1f586a697fef22806fed04af6f188a"
+          "c9e3ee92aa85cc0bffdd16e542f6b01c3fa9b6cbbe21ec1ecb7d7aafe5257eac"
         ],
         [
           "cbor",
           "sha256",
           "hex",
-          "3a246b79fe693da7d06e02dfd188d9d6482987ee026d57b9284c3bea9400497f"
+          "5243e3ae894e391916342a203e04da9f40995953646b837e17e242c93d1c5daa"
         ]
       ],
       "afterETags": [
@@ -354,13 +372,13 @@
           "json",
           "sha256",
           "hex",
-          "231c4bf6c284809fd532a4c396f628f98c2102049ecfe72ccef50890af62719f"
+          "eeeb5d893c7900a78bdf88ea0ef30ec9874f5f9ff8ef0879470758e8b410f520"
         ],
         [
           "cbor",
           "sha256",
           "hex",
-          "83ac296b81d88bb01a0810844ae75770284ba15a0da0901e45fea39bb7883edf"
+          "201e283345d07a9c94c244c2bc28297c190c193dc534c711c133e532ac0aa920"
         ]
       ]
     },
@@ -368,26 +386,35 @@
       {
         "role": "roamingNetworkOperator",
         "signer": "OCC",
-        "signedAt": "2026-11-27T01:28:04.722Z",
+        "signedAt": "2026-12-20T20:11:49.326Z",
+        "changeSetSignatures": [
+          "8e930bd43328afcd58632038bfa8e09efef9da99dc6cd32d0117450cfcc5ad11"
+        ],
         "algorithm": "ES256",
-        "keyId": "2d73b59e5fbf318cdd41cc5d3eb4756ba9e43b1d889883240b42b02368c25d8b",
-        "value": "LjUxJ89VmGCMHu5zvzPnZOHMms7MNCsm6CpPl4cEjJpNJ85diXL7FP32z1j7Pc3oH7fd0UHisYGIQOh+9g1UWg=="
+        "keyId": "ea440cefa80e5024eb6fcf5d4b602b148b3268cc0712273b23d4b4a265369338",
+        "value": "SJ8IL0FoLzqcp5R2BOrMa9yKvfwr6+Thb2EHEsqNLT4jIewlh3T8Zc/GE/wISjpVp2cID+mzMtMvdLxPPcvK0A=="
       },
       {
         "role": "roamingNetworkOperator",
         "signer": "OCC",
-        "signedAt": "2026-11-27T01:28:04.728Z",
+        "signedAt": "2026-12-20T20:11:49.330Z",
+        "changeSetSignatures": [
+          "8e930bd43328afcd58632038bfa8e09efef9da99dc6cd32d0117450cfcc5ad11"
+        ],
         "algorithm": "ES256",
-        "keyId": "4f347606fb618e05d307e546e9085a6c09df07198021cecfb2d7d0c8a4c65332",
-        "value": "ECW4SbU/OFYthjSmqdpRydLvmGtqe28C673V1z7PyFkKI0yOAYZDQkHSXFM8iCQ1bih/jwn9ZtL4jnva4WBihA=="
+        "keyId": "bfc59544780c82e7729b5f50124a5f6e2902d2ae07613cc5292d77df260a4463",
+        "value": "6qTXvP5aJ8wNxUIBwCmc0FM2Mrz/c1lRUZlhADz/smp5PkttMY0IWycDsgM9VHQPXEONNKQ9StU4fghgRcdcYQ=="
       },
       {
         "role": "roamingNetworkOperator",
         "signer": "OCC",
-        "signedAt": "2026-11-27T01:28:04.733Z",
+        "signedAt": "2026-12-20T20:11:49.334Z",
+        "changeSetSignatures": [
+          "8e930bd43328afcd58632038bfa8e09efef9da99dc6cd32d0117450cfcc5ad11"
+        ],
         "algorithm": "ES256",
-        "keyId": "f1fa1047ee0f54e59adda74d12e94b32fce17e71c874c5f0ae198620e467cfca",
-        "value": "3U9xo5Fun7J5N4WlPjxOVzy0x40QTWwrt9gFLs9kVoDPJ2XVDuZ7K7hfWZTixk8J6C7t4O+31lUMLsSKnF9L8w=="
+        "keyId": "428cc72c8e07bf3e9ceb6dc49ec0e2730c8e993c2458506e8553bf7d039ce2c1",
+        "value": "lqsdS2+LV8VigGo52Hij3tA4+KQ0PZun1yTdzLWP7eJZkWpzUviAjOEF+WnZwJi+98iepMTbULljHgoGsVZMiw=="
       }
     ]
   }

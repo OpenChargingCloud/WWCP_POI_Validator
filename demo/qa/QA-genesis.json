@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-11-27T01:27:56.093Z",
+  "timestamp": "2026-12-20T20:11:41.777Z",
   "commit": {
-    "@id": "72bc5352d5ca91c893b549ffa72e802a0a667a9cbfb9604fb022e513f059386a",
+    "@id": "1e10845f234607068d9683af96dd1e9589c08241333ed3fcd0c32254352ba63f",
     "roamingNetworkId": "QA",
     "revision": 0,
     "eTags": [
@@ -9,29 +9,29 @@
         "json",
         "sha256",
         "hex",
-        "4fb78b6663beab8a9c2328a36a1ca40e9b7b222b9947141ca6c9c4ca09836184"
+        "5cd9d60a6d0f605f784b6600818a09040ff7fc958d9a5eb87b35b0e4e9ca32e5"
       ],
       [
         "cbor",
         "sha256",
         "hex",
-        "76da28acdf719a79f0c65903b9b4f39b02fe729acc86aca071d75603633eed67"
+        "e95916c25818602e890f104bfed162406671e37ae90a9ddbd0f3df98c85b9f7a"
       ],
       [
         "effectiveTree",
         "sha256",
         "hex",
-        "b85aeadccfb9180516ad2a738c238c26ba0f7044f0aa93c08983b1fa6b0736af"
+        "a8e096c981816520697713b275cbf8139e2d74e8167fa2af05bfd10de3511d53"
       ]
     ],
     "signatures": [
       {
         "role": "roamingNetworkOperator",
         "signer": "OCC",
-        "signedAt": "2026-11-27T01:27:55.945Z",
+        "signedAt": "2026-12-20T20:11:41.660Z",
         "algorithm": "ES256",
-        "keyId": "2d73b59e5fbf318cdd41cc5d3eb4756ba9e43b1d889883240b42b02368c25d8b",
-        "value": "Imr+FvNjW/ot6qmI7b/j+wDCK74ZOF/seoFaWXn+lvKXQWM0qNVeIfZ5jcn9UCJ+BlDltEPQVNYMnwN1ba1NUA=="
+        "keyId": "ea440cefa80e5024eb6fcf5d4b602b148b3268cc0712273b23d4b4a265369338",
+        "value": "kpwt284muzqdQ6Ndg6TTim2Ot4nooUqCqTZn0ZVlwkR4G0sWkXjzDwueFpV7uU3yXTmojJTIPAXjylEyWB7Ltw=="
       }
     ]
   },
@@ -54,19 +54,19 @@
         "roamingNetworkOperatorId": "OCC",
         "identityKeys": [
           {
-            "@id": "b3aa34da7c8e19898d65048eca430cb26af47a25dcd5fbc96f5fa02d8723b03e",
-            "key": "pAECIAMhWEIA8dN1yfqMa82WHd4ZUhL5pkjiO8UYZXwCV4LvHnkdV4c7EtEWrND82vkEJVPLuVAas5rw7133c7n610jToFvrWKAiWEIBPnpTeEETMRvpO5Foy6lY3ibGOcfScjWBikgtBce507UaV1opNFSeiF29dnXSV8vY1U6vmHVoaaoNMeap3mHwPuc=",
+            "@id": "b608783736c9d658676c53e0dc7fdbce6a78db62aee0cdc1012d733d9e03da59",
+            "key": "pAECIAMhWEIAogNayvpvAYp5i8Y/Y5DZ+B77bN+HWHYHBO/pXhWIwdZMxowohIdbsL/NssEIuyEOzAV7iEYFE3ctfaiiYKTfzgkiWEIAVjvETL/hB5br0ulXZDEqZF1nenPqgXmnPo7sKg8xgPyfWn8Ds941XkTW1bs6b/kPgLDZ6zpgfQYS6gd7qG/IBBY=",
             "holder": "AlphaOrg"
           }
         ],
         "minConsensus": 1,
-        "signedAt": "2026-11-27T01:27:55.401Z",
-        "validUntil": "2027-11-27T01:27:55.401Z",
+        "signedAt": "2026-12-20T20:11:41.198Z",
+        "validUntil": "2027-12-20T20:11:41.198Z",
         "signatures": [
           {
             "algorithm": "ES512",
-            "keyId": "b3aa34da7c8e19898d65048eca430cb26af47a25dcd5fbc96f5fa02d8723b03e",
-            "value": "APy0Lof0gcq17MkbcEKlieqsx2bmgCCeWYbfhMO+H2k8KcxC5lmoq/G0+oAZusMIW3jKda1HUP0RkbkQZypJxpLkAGokArQz3Y/iA1IFZBjJTNPGwmktr3bxE6zd8ZP/UlcYwvSlpUmL3i2G10jag/CFt1WTWcv9RXB/5jYoZ22NwVp7"
+            "keyId": "b608783736c9d658676c53e0dc7fdbce6a78db62aee0cdc1012d733d9e03da59",
+            "value": "AFqdy2Qy+NaTwLy9hMRaupDDAIXx9Js/WnHw9MHNHhr9nwFDEGlRgPQ3NSxxaVvQkzPZbWP0FzbSwb/DHVynB0R4AYc2OGhpquqon9+V7yh3Cq2/IP47q8tGxTX/vFOIc2vDl+WxWuAqVOPgcz6+tUnt1Ievet6B7OvtGo9Lmtz/8lcf"
           }
         ]
       },
@@ -74,53 +74,53 @@
         {
           "roamingNetworkOperatorId": "OCC",
           "signingKey": {
-            "@id": "2d73b59e5fbf318cdd41cc5d3eb4756ba9e43b1d889883240b42b02368c25d8b",
-            "key": "pAECIAEhWCAQDV3ZmtUmuO59mOSh3qRmZBVWh6bJ74ESSMDPXrLliSJYILYwAlW/NJfPg8T67xOf8Ajq5kqTRN146T7NCm2f1X5p",
-            "notAfter": "2027-11-27T01:27:55.401Z",
+            "@id": "ea440cefa80e5024eb6fcf5d4b602b148b3268cc0712273b23d4b4a265369338",
+            "key": "pAECIAEhWCDQZiKC/ZtvVHVyfP+wTzJuwobw+Jz85t/ICKdrqTfkcSJYIEvogckkRKv6m60XhDjdxDNDlSaprzU1YInMZ8P58AIR",
+            "notAfter": "2027-12-20T20:11:41.198Z",
             "holder": "AlphaOrg",
             "usages": [
               "party"
             ]
           },
-          "signedAt": "2026-11-27T01:27:55.401Z",
+          "signedAt": "2026-12-20T20:11:41.198Z",
           "algorithm": "ES512",
-          "keyId": "b3aa34da7c8e19898d65048eca430cb26af47a25dcd5fbc96f5fa02d8723b03e",
-          "value": "AHvw9It3VsQPofKWMQkgEGmV7e0gr9DNO6g5yqd4cNINwUAkn/6BBKFDwCQPV06mQi8+XWCg16g8Mwa0mQVIPPgEAQqD/5oSvI6DSSI3ynopbCG2+GjsmM1Asyv2EjHO8N3eWJ0Y916/D17FpEz2ZPnHaJWYYM/29ZRQROkr2WjBRjA+"
+          "keyId": "b608783736c9d658676c53e0dc7fdbce6a78db62aee0cdc1012d733d9e03da59",
+          "value": "AZ3eQQsvUSDTA+hWhaY27WJ4Azyuq1iYlsyKxeCy+ryTSAMQMQG7696H/cC7hB9qp6kxaHlhP0Mb22u5wBwTjcWwAH9IqbKTtVUuZ+tXucBgSvwlZVsEvOSQRgr8Dp1lSB2rbcw35sQaT0qfbj/bH3q/9Y70KcMxVmFwK6xbxP7Y10u0"
         }
       ],
       "identityKeys": [
         {
-          "@id": "b3aa34da7c8e19898d65048eca430cb26af47a25dcd5fbc96f5fa02d8723b03e",
-          "key": "pAECIAMhWEIA8dN1yfqMa82WHd4ZUhL5pkjiO8UYZXwCV4LvHnkdV4c7EtEWrND82vkEJVPLuVAas5rw7133c7n610jToFvrWKAiWEIBPnpTeEETMRvpO5Foy6lY3ibGOcfScjWBikgtBce507UaV1opNFSeiF29dnXSV8vY1U6vmHVoaaoNMeap3mHwPuc=",
+          "@id": "b608783736c9d658676c53e0dc7fdbce6a78db62aee0cdc1012d733d9e03da59",
+          "key": "pAECIAMhWEIAogNayvpvAYp5i8Y/Y5DZ+B77bN+HWHYHBO/pXhWIwdZMxowohIdbsL/NssEIuyEOzAV7iEYFE3ctfaiiYKTfzgkiWEIAVjvETL/hB5br0ulXZDEqZF1nenPqgXmnPo7sKg8xgPyfWn8Ds941XkTW1bs6b/kPgLDZ6zpgfQYS6gd7qG/IBBY=",
           "holder": "AlphaOrg"
         }
       ],
-      "created": "2026-11-27T01:27:55.718Z",
-      "lastChange": "2026-11-27T01:27:55.718Z"
+      "created": "2026-12-20T20:11:41.494Z",
+      "lastChange": "2026-12-20T20:11:41.494Z"
     },
     "urls": [
       "https://alpha.example/RNs/QA"
     ],
-    "created": "2026-11-27T01:27:55.768Z",
-    "lastChange": "2026-11-27T01:27:55.768Z",
+    "created": "2026-12-20T20:11:41.520Z",
+    "lastChange": "2026-12-20T20:11:41.520Z",
     "eTags": [
       [
         "json",
         "sha256",
         "base64",
-        "T7eLZmO+q4qcIyijahykDpt7IiuZRxQcpsnEygmDYYQ="
+        "XNnWCm0PYF94S2YAgYoJBA/3/JWNml64ezWw5OnKMuU="
       ],
       [
         "cbor",
         "sha256",
         "base64",
-        "dtoorN9xmnnwxlkDubTzmwL+cprMhqygcddWA2M+7Wc="
+        "6VkWwlgYYC6JDxBL/tFiQGZx43rpCp3b0PPfmMhbn3o="
       ],
       [
         "effectiveTree",
         "sha256",
         "base64",
-        "uFrq3M+5GAUWrSpzjCOMJroPcETwqpPAiYOx+msHNq8="
+        "qOCWyYGBZSBpdxOydcv4E54tdOgWf6KvBb/RDeNRHVM="
       ]
     ]
   }

@@ -35,7 +35,7 @@ test('EV Taler, A16: the station and step 1 verify, step 2 and the settlement st
     // Two steps of 5 kWh each: the first recalculated, the second starts at a signed meter value and is read only.
     assert.deepEqual(session.steps.map(step => [ step.ok, step.terms.orderId, step.terms.step.covers.toString(), step.terms.amount.toFixed(2), step.verified?.amountCheck ]),
                      [ [ true, '2026.309-01GEF1', '0 to 5 kWh', '3.95', 'exact' ], [ undefined, '2026.309-02GEF1', '5 to 10 kWh', '2.95', undefined ] ]);
-    assert.equal(session.steps[0].verified.priceStatement.digest, '23199b6f67f325f95b572a1eff86fdfcef5ce43675df9edaa306749b3223ea9b');
+    assert.equal(session.steps[0].verified.priceStatement.digest, '16eb4f1f43e3822974101bba9480da6bc3031050f97470a692aa716aa76c036f');
     assert.notEqual(session.steps[1].terms.step.startMeterValue, undefined);
 
     // The settlement statement as it says itself, not verified: 8.214 kWh, 4.85 of 6.90 paid, 2.05 refunded.

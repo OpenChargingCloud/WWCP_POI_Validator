@@ -63,9 +63,9 @@
     "role": "Managing director"
   },
   "signature": {
-    "signedAt": "2026-11-27T01:28:10.461Z",
+    "signedAt": "2026-12-20T20:11:55.222Z",
     "algorithm": "ES256",
-    "keyId": "66223f59d54079aedc364c217e0a63820e591c6cb9f08db86fede161f3f22731",
-    "value": "eQx8v///BVvhy/TGoMEVL8knlGmIUcY3uibHr73dItXLwky/k4C5PMFXAv63+MT5JxzgSwoHs7hvNle2m2HMRA=="
+    "keyId": "5154efdc5c238b82a6a3823aad8860e1e1d63a44756c92a1a781576c9e3d1416",
+    "value": "PjoaLYYYatY5163eFW/1BWsozbzOG7r+wz6m/L/r8Axj54jjJQQ7rTaGctLFcb40WWFXT1GxLPwVXF85SIrsWA=="
   }
 }

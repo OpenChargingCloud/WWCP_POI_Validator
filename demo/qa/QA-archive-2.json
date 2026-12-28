@@ -2,34 +2,34 @@
   "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/archiveSegment/v1",
   "info": {
     "number": 2,
-    "rootId": "39310f0ff8c5ac545a20e6def38924a298622961c3dbf5b4bc00d3e2b8418b41",
-    "endId": "468a5283885151ebe9dea32254667a7d7d7debd9fcf20705f4b55a14509f967f",
+    "rootId": "baf7c6f7aff9ea59a372a47380a22f582c7036200966ac9e1758670c5cdecac0",
+    "endId": "03c98f97c7100b5869e05157f63f345e72a2e8bb31cb7cb08b26f8536c52ab45",
     "fromRevision": 9,
     "toRevision": 11,
     "size": 2,
-    "archivedAt": "2026-11-27T01:28:03.193Z",
+    "archivedAt": "2026-12-20T20:11:47.963Z",
     "commitIds": [
-      "0c8003fe4935fad1ece4ff6af35717cff6b7b21b3a986bb4fab993d6194b4995",
-      "468a5283885151ebe9dea32254667a7d7d7debd9fcf20705f4b55a14509f967f"
+      "c0784b6d681e16c50647e650ffabb23a97ad0f29f5356bb2e09a586c7b34d354",
+      "03c98f97c7100b5869e05157f63f345e72a2e8bb31cb7cb08b26f8536c52ab45"
     ]
   },
   "base": {
     "commit": {
-      "@id": "39310f0ff8c5ac545a20e6def38924a298622961c3dbf5b4bc00d3e2b8418b41",
+      "@id": "baf7c6f7aff9ea59a372a47380a22f582c7036200966ac9e1758670c5cdecac0",
       "changeSet": {
-        "@id": "77e13dbee84667a163b1b8a040bcf73821b4f77658af4edf09034b5c2362117c",
+        "@id": "3657baf4e76178d018020d942fd77c4fe045c8c1e468d1382945ad10fd612ac1",
         "afterETags": [
           [
             "json",
             "sha256",
             "hex",
-            "efaf2cf8975c2f588c500db3b1da15a334de96aeba820f20fdf72a8fd14e73cc"
+            "ed6196dbc5513e7d178fc85f327db642906e532cdae8be0ae70e4351014141f2"
           ],
           [
             "cbor",
             "sha256",
             "hex",
-            "45778b3cfaaf914bfa03e3479fd19a4dcfe77fa1ef88ab4359ce7cdee608c8f7"
+            "430e9512dae9be3e8cd5ad50c87248e0da0f451cd72d6fbe3ff9252091c00c6c"
           ]
         ],
         "beforeETags": [
@@ -37,13 +37,13 @@
             "json",
             "sha256",
             "hex",
-            "f0b65076f5c0ed18b68cc9c639e6ed3dfab27c207d77e1081f552ece249531c5"
+            "304f3cdfbf38164c00976ff75022c0dda6767f7600d56862ed62e37cadd89676"
           ],
           [
             "cbor",
             "sha256",
             "hex",
-            "ed6eb2cfbcb06a202adda543ed5719f899be9ce10bd4b16e049dc4b1ef7a0344"
+            "1dfb28dba70e372ee93eef66a0d4fb2107e096e4ff0987d6fa4fd83586a73d99"
           ]
         ],
         "changes": [
@@ -59,7 +59,7 @@
                 "DE*GEF*E3*1",
                 "DE*GEF*E3*2"
               ],
-              "created": "2026-11-27T01:27:58.547Z",
+              "created": "2026-12-20T20:11:43.788Z",
               "name": {
                 "en": "DC EVSEs"
               }
@@ -77,14 +77,14 @@
                 "DE*GEF*E4*1",
                 "DE*GEF*E4*2"
               ],
-              "created": "2026-11-27T01:27:58.570Z",
+              "created": "2026-12-20T20:11:43.797Z",
               "name": {
                 "en": "AC EVSEs"
               }
             }
           }
         ],
-        "createdAt": "2026-11-27T01:27:58.570Z",
+        "createdAt": "2026-12-20T20:11:43.798Z",
         "description": {
           "en": "The DC and the AC EVSEs"
         },
@@ -92,8 +92,8 @@
         "signatures": [
           {
             "algorithm": "ES256",
-            "keyId": "690bdd270b354baf5d069312a2a301913e9dd74d5521b9dfecf91694824c4ae9",
-            "value": "cTU+/8GtGCP5uwybRzq+HY3tu6a0WdDW7LYdL7YEvlgYh1D0YHGA+OktHvLq2CpJlD4w5ZQNMoMxq6LJSnXcEg=="
+            "keyId": "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d",
+            "value": "7vfxrPKXGy+J4NMiDm9KRMxOaYAtSpNReS2TGrIR7jMryNO5khNVFVh26VfKBLdc74+9pyPN7BtEsJgO7QycaQ=="
           }
         ]
       },
@@ -102,53 +102,152 @@
           "json",
           "sha256",
           "hex",
-          "efaf2cf8975c2f588c500db3b1da15a334de96aeba820f20fdf72a8fd14e73cc"
+          "ed6196dbc5513e7d178fc85f327db642906e532cdae8be0ae70e4351014141f2"
         ],
         [
           "cbor",
           "sha256",
           "hex",
-          "45778b3cfaaf914bfa03e3479fd19a4dcfe77fa1ef88ab4359ce7cdee608c8f7"
+          "430e9512dae9be3e8cd5ad50c87248e0da0f451cd72d6fbe3ff9252091c00c6c"
         ],
         [
           "effectiveTree",
           "sha256",
           "hex",
-          "108217d2a43a62f943eae66c36d9faf4ed82b089f2989593faf3118b562cd5b8"
+          "73a864250623d27741d48d6096ebd9faf4268dba06b2cb6dcec2bcccb31bd5db"
         ]
       ],
       "parentIds": [
-        "8c40fb8f8d6bc8d3460bf5a78ae081763e8340a8f81e04c82cef80424984d1d3"
+        "b55985684b063277d475a9fc49c0516ae747016ef98f1d8f0bcd0af0e5695cf0"
       ],
       "revision": 9,
       "roamingNetworkId": "QA",
       "signatures": [
         {
           "algorithm": "ES256",
-          "keyId": "2d73b59e5fbf318cdd41cc5d3eb4756ba9e43b1d889883240b42b02368c25d8b",
+          "changeSetSignatures": [
+            "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d"
+          ],
+          "keyId": "ea440cefa80e5024eb6fcf5d4b602b148b3268cc0712273b23d4b4a265369338",
           "role": "roamingNetworkOperator",
-          "signedAt": "2026-11-27T01:27:58.608Z",
+          "signedAt": "2026-12-20T20:11:43.826Z",
           "signer": "OCC",
-          "value": "8HcAnQYdg0Er3CaqrZ3kAIyDAS+sHLHuulcq8cjDUS/LtuUKjkqHEthyTTtDkL7KSdm/8+CEYMNEB/LQzzT8mw=="
+          "value": "zcGh4no2gqCoxwvdMu3zkRb4tQcJw4l9CENQn6NYI56otaqck4dlsP42RhKAagRXTGCQQLlC62mXzuNBO1kOPA=="
         },
         {
           "algorithm": "ES256",
-          "keyId": "4f347606fb618e05d307e546e9085a6c09df07198021cecfb2d7d0c8a4c65332",
+          "changeSetSignatures": [
+            "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d"
+          ],
+          "keyId": "bfc59544780c82e7729b5f50124a5f6e2902d2ae07613cc5292d77df260a4463",
           "role": "roamingNetworkOperator",
-          "signedAt": "2026-11-27T01:27:58.611Z",
+          "signedAt": "2026-12-20T20:11:43.828Z",
           "signer": "OCC",
-          "value": "MdfzDlIr8ctErDeJatd3zVMK5DFXeJHnEdjtjk+cvkXcaBEs8Ki1jxvMAzs0oFE6ffH5WEeV30msvRacHfuR/Q=="
+          "value": "nsB2B2OOxlfJUrUkHx9MwP5ehDG7Fa9+lSSnVr4Fy+9foqnMVoEsvgD4RH2g6jGuGxplLfFGXeUPdY1tkiY14g=="
         },
         {
           "algorithm": "ES256",
-          "keyId": "f1fa1047ee0f54e59adda74d12e94b32fce17e71c874c5f0ae198620e467cfca",
+          "changeSetSignatures": [
+            "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d"
+          ],
+          "keyId": "428cc72c8e07bf3e9ceb6dc49ec0e2730c8e993c2458506e8553bf7d039ce2c1",
           "role": "roamingNetworkOperator",
-          "signedAt": "2026-11-27T01:27:58.614Z",
+          "signedAt": "2026-12-20T20:11:43.831Z",
           "signer": "OCC",
-          "value": "6d68aS9hhESCY04c7aYoKzg9UialHog+s9v4OZ4k6gGv9e/C2ZnjJeR32VEmE4R6xq0ccxiZkW4J2L63aMaQPQ=="
+          "value": "E50f+/WN3vXEDvC3Upfje/FA+B+ypcUVjDgF8o2KkR4vb0uouilFtZp2R+sTDvvm2tHa2vaUlc2a+BWw5RhUbg=="
         }
       ]
     },
+    "keyStatements": [
+      {
+        "identityKeys": [
+          {
+            "@id": "b608783736c9d658676c53e0dc7fdbce6a78db62aee0cdc1012d733d9e03da59",
+            "holder": "AlphaOrg",
+            "key": "pAECIAMhWEIAogNayvpvAYp5i8Y/Y5DZ+B77bN+HWHYHBO/pXhWIwdZMxowohIdbsL/NssEIuyEOzAV7iEYFE3ctfaiiYKTfzgkiWEIAVjvETL/hB5br0ulXZDEqZF1nenPqgXmnPo7sKg8xgPyfWn8Ds941XkTW1bs6b/kPgLDZ6zpgfQYS6gd7qG/IBBY="
+          }
+        ],
+        "minConsensus": 1,
+        "roamingNetworkId": "QA",
+        "roamingNetworkOperatorId": "OCC",
+        "signatures": [
+          {
+            "algorithm": "ES512",
+            "keyId": "b608783736c9d658676c53e0dc7fdbce6a78db62aee0cdc1012d733d9e03da59",
+            "value": "AFqdy2Qy+NaTwLy9hMRaupDDAIXx9Js/WnHw9MHNHhr9nwFDEGlRgPQ3NSxxaVvQkzPZbWP0FzbSwb/DHVynB0R4AYc2OGhpquqon9+V7yh3Cq2/IP47q8tGxTX/vFOIc2vDl+WxWuAqVOPgcz6+tUnt1Ievet6B7OvtGo9Lmtz/8lcf"
+          }
+        ],
+        "signedAt": "2026-12-20T20:11:41.198Z",
+        "validUntil": "2027-12-20T20:11:41.198Z"
+      },
+      {
+        "identityKeys": [
+          {
+            "@id": "03fe806d895c98939143abec50d909d16f3523962ca9f4e58f9f7912606fb797",
+            "holder": "BetaOrg",
+            "key": "owEBIAchWDlFTsucZ0qh9c/0bE7FSRAs703YZQK/ACLInbA9lH7KphUuT0/b1n4lv1GV+O+9xsU+a1CZXffNQgA="
+          },
+          {
+            "@id": "b608783736c9d658676c53e0dc7fdbce6a78db62aee0cdc1012d733d9e03da59",
+            "holder": "AlphaOrg",
+            "key": "pAECIAMhWEIAogNayvpvAYp5i8Y/Y5DZ+B77bN+HWHYHBO/pXhWIwdZMxowohIdbsL/NssEIuyEOzAV7iEYFE3ctfaiiYKTfzgkiWEIAVjvETL/hB5br0ulXZDEqZF1nenPqgXmnPo7sKg8xgPyfWn8Ds941XkTW1bs6b/kPgLDZ6zpgfQYS6gd7qG/IBBY="
+          }
+        ],
+        "minConsensus": 2,
+        "roamingNetworkId": "QA",
+        "roamingNetworkOperatorId": "OCC",
+        "signatures": [
+          {
+            "algorithm": "ES512",
+            "keyId": "b608783736c9d658676c53e0dc7fdbce6a78db62aee0cdc1012d733d9e03da59",
+            "value": "AbK9GBtymQRv/8t37/P93wBfg6E93jBntkvHGkW4+H0zsXOAtiaxihFvxLEeq7kKwtFB1w0Jf7J6GuuUmuRjLfEAAeybqJJ9ojqUTsuK5RuBapfDOh06kANpWt3OKB3ff2weKPWgxxGu3wHBwbWyKE/1mWdE8a0624CHJcvQkl3icZGC"
+          },
+          {
+            "algorithm": "Ed448",
+            "keyId": "03fe806d895c98939143abec50d909d16f3523962ca9f4e58f9f7912606fb797",
+            "value": "ARfWQy8vWTD6fD8VU9AbDp5c2OGaYdTzcAnanelhde2Tu24qmmZVmMAxu++DGXGthAShTSDmn8EACVI7JpG0SQpG5p/0lsJ2io5SHyEhViV4PyQ+8maG8kFfsGIY8uZyS1Ep65H6ZRLH0dKKnvkWZQIA"
+          }
+        ],
+        "signedAt": "2026-12-20T20:11:41.817Z",
+        "validUntil": "2027-12-20T20:11:41.198Z"
+      },
+      {
+        "identityKeys": [
+          {
+            "@id": "03fe806d895c98939143abec50d909d16f3523962ca9f4e58f9f7912606fb797",
+            "holder": "BetaOrg",
+            "key": "owEBIAchWDlFTsucZ0qh9c/0bE7FSRAs703YZQK/ACLInbA9lH7KphUuT0/b1n4lv1GV+O+9xsU+a1CZXffNQgA="
+          },
+          {
+            "@id": "329654d0872668360dbcbb718ffcb0b8378255b9020cda69bb0e5971da6be269",
+            "holder": "GammaOrg",
+            "key": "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"
+          },
+          {
+            "@id": "b608783736c9d658676c53e0dc7fdbce6a78db62aee0cdc1012d733d9e03da59",
+            "holder": "AlphaOrg",
+            "key": "pAECIAMhWEIAogNayvpvAYp5i8Y/Y5DZ+B77bN+HWHYHBO/pXhWIwdZMxowohIdbsL/NssEIuyEOzAV7iEYFE3ctfaiiYKTfzgkiWEIAVjvETL/hB5br0ulXZDEqZF1nenPqgXmnPo7sKg8xgPyfWn8Ds941XkTW1bs6b/kPgLDZ6zpgfQYS6gd7qG/IBBY="
+          }
+        ],
+        "minConsensus": 2,
+        "roamingNetworkId": "QA",
+        "roamingNetworkOperatorId": "OCC",
+        "signatures": [
+          {
+            "algorithm": "ES512",
+            "keyId": "b608783736c9d658676c53e0dc7fdbce6a78db62aee0cdc1012d733d9e03da59",
+            "value": "AIx6JdwVtM2JdEooq30RFpzJQWshGboXH5W5Uy18gMM52nC8qZhoLiQzJFKkj/DADBOnakQ60gdi4nxX9wH/pO6PAZOYY7bFU/7hfVp0kNTnDoqEhSYQCnpgRI7650TvnDUlZYGhLeBqXRuufDkMDhmHOAuL5F3bkJsZh6it+iUg2GRc"
+          },
+          {
+            "algorithm": "Ed448",
+            "keyId": "03fe806d895c98939143abec50d909d16f3523962ca9f4e58f9f7912606fb797",
+            "value": "JLWn7aVKKRzo4oOSMR9PXW6JDC2fGtllF+9yPWStT3rldQdXW3UGgvyAQ1hGU/H7zaszv+1pVYAAecC53kXeuUbr0i7h/MR4SL3Q0nUZ4guvSmB4wPSsYJL7ratdfsFEKL8R2YmKh94w952NVLdV/QYA"
+          }
+        ],
+        "signedAt": "2026-12-20T20:11:42.079Z",
+        "validUntil": "2027-12-20T20:11:41.198Z"
+      }
+    ],
     "roamingNetwork": {
       "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/v1",
       "@id": "QA",
@@ -201,31 +300,31 @@
               "numberOfEVSEs": 2
             }
           ],
-          "created": "2026-11-27T01:27:57.116Z",
+          "created": "2026-12-20T20:11:42.775Z",
           "homepage": "https://stations.graphdefined.example",
           "identityKeys": [
             {
-              "@id": "72586fcab2fce039e819f1addc89e54e8b2404fdc78bfc0465d87e682536da91",
-              "key": "pAECIAMhWEIB/7t5n9N4qhu/DXoBphVgSF7hhbvl1mFY2FZwIUtlL6uydgZQvs7dNa9rcwT6bapOK3pOa2uX9bVrVzgKggkXu+oiWEIB/zeXoDmn7Wa1ql+DDJ9FLGoLgOTXPo3jTyhHrfkIAcao75s3VUHVmD/iS1dpqVvV9hMmiKDZ+wLb13B8cSKLMOs="
+              "@id": "3be692223f6133dd8da964bebe05df51b0106a5c996f61f35f1ce098d686f928",
+              "key": "pAECIAMhWEIBeZIjJo6H5+obqve4k7z7rjS67wVCV+tsTt5dZ1UwQPKxPckbirmWN73JVMPgc7lhPGUU/B3u5Q39cIN96ETy0V0iWEIBlQCqaFkTvdhsQ+/TM8ntLpGMUCv97I10DZdonSCPq9d1Hlvi4feaLCpZKQLAsovcoLKxt67JXCTIn/ZOOHH8vg8="
             }
           ],
-          "lastChange": "2026-11-27T01:27:57.537Z",
+          "lastChange": "2026-12-20T20:11:43.092Z",
           "name": {
             "en": "GraphDefined Charging Stations"
           },
           "signingKeys": [
             {
-              "@id": "95893923e67951431e3710e31ca301aac0c0ce6f456d88dd3276816719e8f36a",
-              "key": "pAECIAEhWCDCHXj2VAZ0jEuDuzRbK/lk5+5/sBpXGOxooXNraWjTjiJYIOIHVhijZ4ea9DDkdue7cEHuzyhMEE9UfPvp8bXAo536",
-              "notAfter": "2027-11-27T01:27:56.782Z",
+              "@id": "6bd0ad94b30c1c186953638725f8706883000aa319935244e86f81e030e0019c",
+              "key": "pAECIAEhWCBvaKzR51wILpriSufF9TvgaUmo8s8ARZRr/zKIHdpZJCJYIGvgAHj8pYY14++HyXVvbZKbs2vXlMj8sX7MiBXcjh9b",
+              "notAfter": "2027-12-20T20:11:42.424Z",
               "usages": [
                 "models"
               ]
             },
             {
-              "@id": "ae4eea88717b4d09e40cfbab74d7a7b469cf8e4ee8b9d21a8ce2a444c6791676",
-              "key": "pAECIAEhWCDbzRkdlAMpFgn0YZF8acYqIzYbZ1kJNQKcyXhojF72aCJYIGAAq0gFZWHpWDxjtMVSgVo6EFrCKYsfJsBgUKdFcYm0",
-              "notAfter": "2027-11-27T01:27:56.782Z",
+              "@id": "e7827d248652d8930a096a81f178a0b1e0c2255551999c97d1857e1703eb25b2",
+              "key": "pAECIAEhWCDuDe+9aGd7jb9Jk5p0uq8BrzBQk40xF09RAOvjripJVSJYINnO31Wv85vVCTcLpOPvHrmQph15bGHRYPfrrY2Wkls8",
+              "notAfter": "2027-12-20T20:11:42.424Z",
               "usages": [
                 "party"
               ]
@@ -245,8 +344,8 @@
                 "DE*GEF*E4*1",
                 "DE*GEF*E4*2"
               ],
-              "created": "2026-11-27T01:27:58.570Z",
-              "lastChange": "2026-11-27T01:27:58.570Z",
+              "created": "2026-12-20T20:11:43.797Z",
+              "lastChange": "2026-12-20T20:11:43.798Z",
               "name": {
                 "en": "AC EVSEs"
               }
@@ -259,8 +358,8 @@
                 "DE*GEF*E3*1",
                 "DE*GEF*E3*2"
               ],
-              "created": "2026-11-27T01:27:58.547Z",
-              "lastChange": "2026-11-27T01:27:58.570Z",
+              "created": "2026-12-20T20:11:43.788Z",
+              "lastChange": "2026-12-20T20:11:43.798Z",
               "name": {
                 "en": "DC EVSEs"
               }
@@ -276,8 +375,8 @@
                   "type": "IEC_62196_T2"
                 }
               ],
-              "created": "2026-11-27T01:27:57.781Z",
-              "lastChange": "2026-11-27T01:27:57.785Z",
+              "created": "2026-12-20T20:11:43.294Z",
+              "lastChange": "2026-12-20T20:11:43.296Z",
               "name": {
                 "en": "AC EVSE"
               }
@@ -291,8 +390,8 @@
                   "type": "IEC_62196_T2_COMBO"
                 }
               ],
-              "created": "2026-11-27T01:27:57.772Z",
-              "lastChange": "2026-11-27T01:27:57.785Z",
+              "created": "2026-12-20T20:11:43.289Z",
+              "lastChange": "2026-12-20T20:11:43.296Z",
               "name": {
                 "en": "DC EVSE"
               }
@@ -307,18 +406,18 @@
                   "EVSEs": [
                     {
                       "@id": "DE*GEF*E1*1",
-                      "created": "2026-11-27T01:27:58.323Z",
+                      "created": "2026-12-20T20:11:43.644Z",
                       "currentTypes": [
                         "DC"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M1*1",
-                        "created": "2026-11-27T01:27:58.322Z",
-                        "lastChange": "2026-11-27T01:27:58.322Z",
+                        "created": "2026-12-20T20:11:43.643Z",
+                        "lastChange": "2026-12-20T20:11:43.643Z",
                         "publicKeys": [
                           {
-                            "@id": "facb8d6f52d7d1fd8c063f4ad73d121611ea93152af706c46ccf09203a4e73f8",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE/0pZTnSutechJQ5sjhaQ3nofMxuP7IZvGaJ9Gc2FhaT9NcBskgJJBUqa1SD8QLH8K8vEjQqsBOxGyzgWAhlMxQ=="
+                            "@id": "06f65dbaca9719f66e703a95b092b1624e0f7025fcd7898de2f8f14ed92b775d",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEl/p7yJ8vHRF+6cWB9aDrjiMu9RgA/jS+b+vwhax/FrM/v/i4mWMStYz1cVaZh/M3xeyaN+yyx6i2ogh1j52Oqg=="
                           }
                         ],
                         "serialNumber": "DCM-2026-001-1",
@@ -326,7 +425,7 @@
                           "DE*GEF*EMT_DC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.323Z",
+                      "lastChange": "2026-12-20T20:11:43.644Z",
                       "maxPower": 150000,
                       "templateIds": [
                         "DE*GEF*ET_DC"
@@ -334,18 +433,18 @@
                     },
                     {
                       "@id": "DE*GEF*E1*2",
-                      "created": "2026-11-27T01:27:58.324Z",
+                      "created": "2026-12-20T20:11:43.645Z",
                       "currentTypes": [
                         "DC"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M1*2",
-                        "created": "2026-11-27T01:27:58.324Z",
-                        "lastChange": "2026-11-27T01:27:58.324Z",
+                        "created": "2026-12-20T20:11:43.644Z",
+                        "lastChange": "2026-12-20T20:11:43.644Z",
                         "publicKeys": [
                           {
-                            "@id": "922cb7dae98c587b296e1decbead7e61f0866c58d12eb7d1a18e0dcc55b26db0",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0XurIJ9hVzy/X5FN2Bu70uldlwhdgcF/ZltJ1H9UPDfqv4BBNisK+hQgl0UPhIBTUTSCJ08FEnn57LagoRQ38g=="
+                            "@id": "806d76a5b33698fbd235152b5d0a535a942f2c6c21b2669993e951198b02e5d3",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEzdIh/QEWzhoLsVfBkME+69uI/EZiyGGlL2LsHsgXm+fWKaZwREll1LdUJLqIY+QWqOCw51rTgcdpcqFfjRbF2g=="
                           }
                         ],
                         "serialNumber": "DCM-2026-001-2",
@@ -353,15 +452,15 @@
                           "DE*GEF*EMT_DC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.324Z",
+                      "lastChange": "2026-12-20T20:11:43.645Z",
                       "maxPower": 150000,
                       "templateIds": [
                         "DE*GEF*ET_DC"
                       ]
                     }
                   ],
-                  "created": "2026-11-27T01:27:58.324Z",
-                  "lastChange": "2026-11-27T01:27:58.324Z",
+                  "created": "2026-12-20T20:11:43.645Z",
+                  "lastChange": "2026-12-20T20:11:43.645Z",
                   "templateIds": [
                     "DE*GEF*ST_DC"
                   ]
@@ -371,18 +470,18 @@
                   "EVSEs": [
                     {
                       "@id": "DE*GEF*E2*1",
-                      "created": "2026-11-27T01:27:58.325Z",
+                      "created": "2026-12-20T20:11:43.646Z",
                       "currentTypes": [
                         "AC_ThreePhases"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M2*1",
-                        "created": "2026-11-27T01:27:58.325Z",
-                        "lastChange": "2026-11-27T01:27:58.325Z",
+                        "created": "2026-12-20T20:11:43.646Z",
+                        "lastChange": "2026-12-20T20:11:43.646Z",
                         "publicKeys": [
                           {
-                            "@id": "66840bb247411a1085e855b4ae07bf8c4c11b3e184f401468087b5d42f68793d",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEE6UckZF5XESXOSwWwrTpO8TZCuZnlwzRUFm9nIZwRxFOaY0nk6ERgnS27B/KionXC1MRajwuTsY4E60SIajXAw=="
+                            "@id": "16bae1c5c050d05864dab9639b02ff723f6399f29c78fd7aeb39241b8f22d2b8",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEwQVw5spLQdZh5ER4ob4v11oRRqbcc3o28h8T7NrYeQUKFn/aXeCE3dNsyne7rPehzqZafIw+kxPb9uCfsy14hA=="
                           }
                         ],
                         "serialNumber": "ACM-2026-002-1",
@@ -390,7 +489,7 @@
                           "DE*GEF*EMT_AC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.325Z",
+                      "lastChange": "2026-12-20T20:11:43.646Z",
                       "maxPower": 22000,
                       "templateIds": [
                         "DE*GEF*ET_AC"
@@ -398,18 +497,18 @@
                     },
                     {
                       "@id": "DE*GEF*E2*2",
-                      "created": "2026-11-27T01:27:58.326Z",
+                      "created": "2026-12-20T20:11:43.647Z",
                       "currentTypes": [
                         "AC_ThreePhases"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M2*2",
-                        "created": "2026-11-27T01:27:58.326Z",
-                        "lastChange": "2026-11-27T01:27:58.326Z",
+                        "created": "2026-12-20T20:11:43.647Z",
+                        "lastChange": "2026-12-20T20:11:43.647Z",
                         "publicKeys": [
                           {
-                            "@id": "388a49ac3803124b388f91cf8a51e5adeedb902a544d97703d44d9864a0ad9ac",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAEcrDhxo98q8Su+RYEb1hWHRjmepgwKZYADZx8z8EEKSRIR4ZwoBR1ncOBPLhGhPy42vjtJeuA/mJBUEP+/ADQ=="
+                            "@id": "517870798a4516884396923b70bb436623f2e28c755ee2554ad1f6c643654201",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE2Nx3HEOgAz8oiC9U10w0xj5W0uMJEMzm2HegywtxwysRDiUvi2n8+C3z5jDviDq/QpmBSjBL58tzFm6euBvENA=="
                           }
                         ],
                         "serialNumber": "ACM-2026-002-2",
@@ -417,26 +516,26 @@
                           "DE*GEF*EMT_AC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.326Z",
+                      "lastChange": "2026-12-20T20:11:43.647Z",
                       "maxPower": 22000,
                       "templateIds": [
                         "DE*GEF*ET_AC"
                       ]
                     }
                   ],
-                  "created": "2026-11-27T01:27:58.326Z",
-                  "lastChange": "2026-11-27T01:27:58.326Z",
+                  "created": "2026-12-20T20:11:43.647Z",
+                  "lastChange": "2026-12-20T20:11:43.647Z",
                   "templateIds": [
                     "DE*GEF*ST_AC"
                   ]
                 }
               ],
-              "created": "2026-11-27T01:27:58.326Z",
+              "created": "2026-12-20T20:11:43.647Z",
               "geoLocation": {
                 "lat": 50.9271,
                 "lng": 11.5892
               },
-              "lastChange": "2026-11-27T01:27:58.327Z",
+              "lastChange": "2026-12-20T20:11:43.647Z",
               "name": {
                 "en": "Jena Paradies"
               }
@@ -449,18 +548,18 @@
                   "EVSEs": [
                     {
                       "@id": "DE*GEF*E3*1",
-                      "created": "2026-11-27T01:27:58.392Z",
+                      "created": "2026-12-20T20:11:43.695Z",
                       "currentTypes": [
                         "DC"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M3*1",
-                        "created": "2026-11-27T01:27:58.392Z",
-                        "lastChange": "2026-11-27T01:27:58.392Z",
+                        "created": "2026-12-20T20:11:43.695Z",
+                        "lastChange": "2026-12-20T20:11:43.695Z",
                         "publicKeys": [
                           {
-                            "@id": "50e1e6323bd0390f7ce265f41d88fcfd75be608b0377416f5e106349967efada",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEW1W2oIhmelbAeooS3ZBg4qZR9UalHM4YtiRWSPDnncIteF25ZSZvr1zS8Nb0BQ0P/+b/+MfSZVlIF4Oy6h95ug=="
+                            "@id": "f1bc625ad67cec3c81751df60bd9858a623c99c4274854ea1ba93987b39065c1",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEkJLEe+pBV05f4RKybD9GeApHnWgTgkbQH6+zxSoacwwbYnUA4Bs7Rs3RSki3lsaQOU0DH2x2U82BUdAfkSbQHg=="
                           }
                         ],
                         "serialNumber": "DCM-2026-003-1",
@@ -468,7 +567,7 @@
                           "DE*GEF*EMT_DC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.392Z",
+                      "lastChange": "2026-12-20T20:11:43.695Z",
                       "maxPower": 150000,
                       "templateIds": [
                         "DE*GEF*ET_DC"
@@ -476,18 +575,18 @@
                     },
                     {
                       "@id": "DE*GEF*E3*2",
-                      "created": "2026-11-27T01:27:58.394Z",
+                      "created": "2026-12-20T20:11:43.696Z",
                       "currentTypes": [
                         "DC"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M3*2",
-                        "created": "2026-11-27T01:27:58.394Z",
-                        "lastChange": "2026-11-27T01:27:58.394Z",
+                        "created": "2026-12-20T20:11:43.696Z",
+                        "lastChange": "2026-12-20T20:11:43.696Z",
                         "publicKeys": [
                           {
-                            "@id": "680814604fe14f84adf974845fef3fe4d8ae1478abb44fb1fd3eb33643a22a48",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWU529zMn/s6aJlf9d7ZrHbkKaQZOBA1rn4Wf1ATYtbOsrYRX8KTMAyAo1gIDQi9r4lzpIDF5CZGP3AIGJV1PUA=="
+                            "@id": "369591e246ad24b8bb31f5fcf44e06d1315eb912b3f4d6d60b82295965929ce8",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMMRpMiE637VMmTZXgk6TSRhc7arbEczoRUWx2xza7i4b8rMtqRytsDTGb/OcBxOxC/jSLLQ78LXfoNGzn+ZqxA=="
                           }
                         ],
                         "serialNumber": "DCM-2026-003-2",
@@ -495,15 +594,15 @@
                           "DE*GEF*EMT_DC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.394Z",
+                      "lastChange": "2026-12-20T20:11:43.696Z",
                       "maxPower": 150000,
                       "templateIds": [
                         "DE*GEF*ET_DC"
                       ]
                     }
                   ],
-                  "created": "2026-11-27T01:27:58.394Z",
-                  "lastChange": "2026-11-27T01:27:58.394Z",
+                  "created": "2026-12-20T20:11:43.696Z",
+                  "lastChange": "2026-12-20T20:11:43.696Z",
                   "templateIds": [
                     "DE*GEF*ST_DC"
                   ]
@@ -513,18 +612,18 @@
                   "EVSEs": [
                     {
                       "@id": "DE*GEF*E4*1",
-                      "created": "2026-11-27T01:27:58.395Z",
+                      "created": "2026-12-20T20:11:43.697Z",
                       "currentTypes": [
                         "AC_ThreePhases"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M4*1",
-                        "created": "2026-11-27T01:27:58.395Z",
-                        "lastChange": "2026-11-27T01:27:58.395Z",
+                        "created": "2026-12-20T20:11:43.697Z",
+                        "lastChange": "2026-12-20T20:11:43.697Z",
                         "publicKeys": [
                           {
-                            "@id": "c2e9f21880da757b95927c1f28d9cc89a54bf4258c53cedd0d59bc8e1de852c8",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEblSOXfKUhwRenszci532Y2QMK7Wk5FHxmtABxYUSdUVOofPan1mHi2DmIV+pJeHvjezkkGXRcoPoh7jNfDcIJA=="
+                            "@id": "9e38d5fa451c661b4c9e9b84f72fe3457adee1dd445568a6e54eec29abfce6d0",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE4rDJPFm9oAlbiIHDHmAIN2cEe2HO2BQ6Lp8atb+ZJuqKj4h+Li+d4NCKjHoHxt/xkC9IgbIiDRJNwbryrMb56Q=="
                           }
                         ],
                         "serialNumber": "ACM-2026-004-1",
@@ -532,7 +631,7 @@
                           "DE*GEF*EMT_AC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.395Z",
+                      "lastChange": "2026-12-20T20:11:43.697Z",
                       "maxPower": 22000,
                       "templateIds": [
                         "DE*GEF*ET_AC"
@@ -540,18 +639,18 @@
                     },
                     {
                       "@id": "DE*GEF*E4*2",
-                      "created": "2026-11-27T01:27:58.397Z",
+                      "created": "2026-12-20T20:11:43.698Z",
                       "currentTypes": [
                         "AC_ThreePhases"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M4*2",
-                        "created": "2026-11-27T01:27:58.397Z",
-                        "lastChange": "2026-11-27T01:27:58.397Z",
+                        "created": "2026-12-20T20:11:43.698Z",
+                        "lastChange": "2026-12-20T20:11:43.698Z",
                         "publicKeys": [
                           {
-                            "@id": "71c49d8dd843dee8cf6cbbdd0e9c9baee1a25119f04e33420b388c2e4d70c4f4",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE07HArNB822gS2UW3uF+IPlFvTqBJWuxV3vNdtFTnv0cgjcdbY99WDnEE2Up1VZxHbTC4GWcvmwthvdmQSHzBfA=="
+                            "@id": "665a25de25514579ace9d0e576dcc0cb47202c4253d5d6a3cd96c9c508d5289e",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEdIuB1OW+nnjV7xxY61lMVp/QOoSsidxOfkhU93HqrDgXGCLQqWEjmhZ8ukE7al5IXDHrelDy5SXpeBEDlk0ClA=="
                           }
                         ],
                         "serialNumber": "ACM-2026-004-2",
@@ -559,26 +658,26 @@
                           "DE*GEF*EMT_AC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.397Z",
+                      "lastChange": "2026-12-20T20:11:43.698Z",
                       "maxPower": 22000,
                       "templateIds": [
                         "DE*GEF*ET_AC"
                       ]
                     }
                   ],
-                  "created": "2026-11-27T01:27:58.397Z",
-                  "lastChange": "2026-11-27T01:27:58.397Z",
+                  "created": "2026-12-20T20:11:43.698Z",
+                  "lastChange": "2026-12-20T20:11:43.698Z",
                   "templateIds": [
                     "DE*GEF*ST_AC"
                   ]
                 }
               ],
-              "created": "2026-11-27T01:27:58.397Z",
+              "created": "2026-12-20T20:11:43.698Z",
               "geoLocation": {
                 "lat": 50.9447,
                 "lng": 11.5867
               },
-              "lastChange": "2026-11-27T01:27:58.397Z",
+              "lastChange": "2026-12-20T20:11:43.698Z",
               "name": {
                 "en": "Jena Nord"
               }
@@ -591,8 +690,8 @@
                 "DE*GEF*S2",
                 "DE*GEF*S4"
               ],
-              "created": "2026-11-27T01:27:58.486Z",
-              "lastChange": "2026-11-27T01:27:58.486Z",
+              "created": "2026-12-20T20:11:43.747Z",
+              "lastChange": "2026-12-20T20:11:43.747Z",
               "name": {
                 "en": "AC charging stations"
               }
@@ -603,8 +702,8 @@
                 "DE*GEF*S1",
                 "DE*GEF*S3"
               ],
-              "created": "2026-11-27T01:27:58.460Z",
-              "lastChange": "2026-11-27T01:27:58.486Z",
+              "created": "2026-12-20T20:11:43.739Z",
+              "lastChange": "2026-12-20T20:11:43.747Z",
               "name": {
                 "en": "DC charging stations"
               }
@@ -613,10 +712,10 @@
           "chargingStationTemplates": [
             {
               "@id": "DE*GEF*ST_AC",
-              "created": "2026-11-27T01:27:57.765Z",
+              "created": "2026-12-20T20:11:43.285Z",
               "firmwareVersion": "1.8.2",
               "hardwareRevision": "1.0",
-              "lastChange": "2026-11-27T01:27:57.785Z",
+              "lastChange": "2026-12-20T20:11:43.296Z",
               "manufacturerId": "GraphDefined",
               "maxPower": 44000,
               "modelId": "GD-AC44",
@@ -626,10 +725,10 @@
             },
             {
               "@id": "DE*GEF*ST_DC",
-              "created": "2026-11-27T01:27:57.751Z",
+              "created": "2026-12-20T20:11:43.276Z",
               "firmwareVersion": "2.5.0",
               "hardwareRevision": "1.0",
-              "lastChange": "2026-11-27T01:27:57.785Z",
+              "lastChange": "2026-12-20T20:11:43.296Z",
               "manufacturerId": "GraphDefined",
               "maxPower": 300000,
               "modelId": "GD-DC300",
@@ -638,17 +737,17 @@
               }
             }
           ],
-          "created": "2026-11-27T01:27:56.907Z",
+          "created": "2026-12-20T20:11:42.549Z",
           "description": {
             "en": "GraphDefined the first Charging Station Operator on the Open Charging Cloud"
           },
           "energyMeterTemplates": [
             {
               "@id": "DE*GEF*EMT_AC",
-              "created": "2026-11-27T01:27:57.785Z",
+              "created": "2026-12-20T20:11:43.296Z",
               "firmwareVersion": "1.0.7",
               "hardwareRevision": "1.4",
-              "lastChange": "2026-11-27T01:27:57.785Z",
+              "lastChange": "2026-12-20T20:11:43.296Z",
               "manufacturerId": "SAALE",
               "modelId": "SM-3",
               "name": {
@@ -661,10 +760,10 @@
             },
             {
               "@id": "DE*GEF*EMT_DC",
-              "created": "2026-11-27T01:27:57.782Z",
+              "created": "2026-12-20T20:11:43.295Z",
               "firmwareVersion": "3.2",
               "hardwareRevision": "2.1",
-              "lastChange": "2026-11-27T01:27:57.785Z",
+              "lastChange": "2026-12-20T20:11:43.296Z",
               "manufacturerId": "KERNBERG",
               "modelId": "KDM-500",
               "name": {
@@ -678,48 +777,48 @@
           ],
           "identityKeys": [
             {
-              "@id": "106588866249714ff55aa4b0262ac7d972258a4f96f0eb8729ffb3bf44e580b9",
-              "key": "pAECIAMhWEIAtbdwfJEPUYAhdUD28E9tENFowdh4j3gChiAD7k5PwQIT7LJJc38bOReu4c9heWBWv1irhLX/1tsn2TPN2JNMef0iWEIBgcvsqGS59jFVNUk7Xa+nF8GzdjZ+xscQIUYWKaAgby4xkpBwaxK3oKYo3E0+pbxpUgRJ47EAYcGqDnlvp70ye2w="
+              "@id": "42e057551fb623f7469c657b4a29388af72810183f6e331102b40258d31a137d",
+              "key": "pAECIAMhWEIAdL0NqY2lkawhmYKxJB13RD6L6oPLu7I+tKDmXdBrVP85nyZt+pmsz0YUzonBgF2c3UKNM03p5H0vaQ/rCh8AuGEiWEIBqW60PfUng6dtfgaxTgpwSGilBH7gbhrohrqsJ2OuoylPHgGMa2pmfj9ODTNMIi0WJ8EdaovkNVAK3zwcn09h9wM="
             },
             {
-              "@id": "a58e1ad3144328966646710f328374981043154db662f448ae412ce8c884442b",
-              "key": "owEBIAchWDlpfqB2K2hmNISrNymZyKxkj2pesRuiZZWl/JapSIZaqytE53ChdFTQt+KCWZHhmDZ1eUtJOHNZgYA="
+              "@id": "a5de7e3a88a8bd662bfff89bb42648ef3cb1c2f8d2facfd16f77064f49c98514",
+              "key": "owEBIAchWDm3CxftHnJxy9csXUGTCI6vp28PloQ+ee2juLOI7MyRYcImeyNFGC5SLtJuTWJOdsqPykeilr+w54A="
             }
           ],
-          "lastChange": "2026-11-27T01:27:58.570Z",
+          "lastChange": "2026-12-20T20:11:43.798Z",
           "name": {
             "en": "GraphDefined Charging Solutions"
           },
           "signingKeys": [
             {
-              "@id": "04c133f07f28bbae4d6e151a1bc35e95d0c919de2f22888a3ea44f4bdfea7795",
-              "key": "pAECIAEhWCABV4aReQSq6uyr0hjxKUlzRdyGuSTfpz6DpO94cYZUsyJYIGl4C2WgrszABZrz0idOT/RsbvgIEA7+FSO8RCoCpLuG",
-              "notAfter": "2027-11-27T01:27:56.782Z",
+              "@id": "0f0eb146ab64aa75ef7246c24309e59d64fd9236d1ba4c7d2d4066231b4309d0",
+              "key": "pAECIAEhWCC1S+f+39DygTk8HYldHazqjNTzIuNltPOaOCK1g2eRriJYIF4xcNfDN3r24b3gfFVvqe5q8YkcfE/PY/d1G2C1tYfm",
+              "notAfter": "2027-12-20T20:11:42.424Z",
               "usages": [
                 "party"
               ]
             },
             {
-              "@id": "690bdd270b354baf5d069312a2a301913e9dd74d5521b9dfecf91694824c4ae9",
-              "key": "pAECIAEhWCBEEsYrke7hHuZJEoIL20gw4n0Sxlj1S3cFXaL2mcQdUyJYIKDq4L4zYJ3dMizgzC/wF4DmkB3mxI51wSoMh0EZZ6Wc",
-              "notAfter": "2027-11-27T01:27:56.782Z",
-              "usages": [
-                "infrastructure"
-              ]
-            },
-            {
-              "@id": "8f852d4b3d6604a06ad8a0e5238558f8be60bb39af716c1223ecee2e2a91f64f",
-              "key": "pAECIAEhWCB9/R2CKfGTRlpUqL15GYfYArIyqTawfLuS/NNexiLF5CJYIBxxiYjzYHiLrGS7N7sJOaweG59xAWOeCJ0OyA9iirjG",
-              "notAfter": "2027-11-27T01:27:56.782Z",
+              "@id": "8e930bd43328afcd58632038bfa8e09efef9da99dc6cd32d0117450cfcc5ad11",
+              "key": "pAECIAEhWCAYLGsALkY8pBhDQPj5bIMGIIYhJQPMTRGVeYOeszHs1CJYIJFrcYuROwimgM+masIRsrvrcHa+VqpA5BeuebB60KRH",
+              "notAfter": "2027-12-20T20:11:42.424Z",
               "usages": [
                 "priceStatements",
                 "tariffs"
+              ]
+            },
+            {
+              "@id": "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d",
+              "key": "pAECIAEhWCAjUJJSTUJpF/SWIlfByScB3ROM+cgypVJM5D2sbXVydyJYIKBabh1hNM/94TceEilTJQcQSgmlvqRi6eovghxcBWDx",
+              "notAfter": "2027-12-20T20:11:42.424Z",
+              "usages": [
+                "infrastructure"
               ]
             }
           ]
         }
       ],
-      "created": "2026-11-27T01:27:55.768Z",
+      "created": "2026-12-20T20:11:41.520Z",
       "description": {
         "en": "The roaming network of the examples"
       },
@@ -728,25 +827,25 @@
           "json",
           "sha256",
           "base64",
-          "768s+JdcL1iMUA2zsdoVozTelq66gg8g/fcqj9FOc8w="
+          "7WGW28VRPn0Xj8hfMn22QpBuUyza6L4K5w5DUQFBQfI="
         ],
         [
           "cbor",
           "sha256",
           "base64",
-          "RXeLPPqvkUv6A+NHn9GaTc/nf6HviKtDWc583uYIyPc="
+          "Qw6VEtrpvj6M1a1QyHJI4NoPRRzXLW++P/klIJHADGw="
         ],
         [
           "effectiveTree",
           "sha256",
           "base64",
-          "EIIX0qQ6YvlD6uZsNtn69O2CsInymJWT+vMRi1Ys1bg="
+          "c6hkJQYj0ndB1I1gluvZ+vQmjboGssttzsK8zLMb1ds="
         ]
       ],
       "energyMeterManufacturers": [
         {
           "@id": "KERNBERG",
-          "created": "2026-11-27T01:27:57.240Z",
+          "created": "2026-12-20T20:11:42.854Z",
           "description": {
             "en": "Calibrated DC energy meters"
           },
@@ -779,36 +878,36 @@
           "homepage": "https://kernberg-metering.example",
           "identityKeys": [
             {
-              "@id": "757ab876349b066da3036677c99ed3a77dbc95cde803a1362fe3f821a0da1481",
-              "key": "pAECIAMhWEIA21AuG5S5kmHlphFJeA8Sz7CnlC6zmDJEd3GZp+wx8AmWxFh73FyjtgJ+E6hglI6PSs6b2ZwyQ+d6pprfCwazC4IiWEIBbMc8FdLo7VsgSeDU8cccO8MhqmAzmZb4xiQ+CLj1FoGlaDlPt23/8W8ofkdg3dGSKxtC/yBhWzOO357WcyDot1M="
+              "@id": "7b128d809be8137f9bdb71f505830da276b79aa0b23dc038247ac74246e898d2",
+              "key": "pAECIAMhWEIB5Bn4W0m/LjHkLHpXvBPXG93M2cEZIRyv8Y9KeGcLsmO2MklDqZAfCVDg7/ItvpTnJa+uRCHtwM8ywQtYJy+wvooiWEIBj1BmtXzJuWPqyZ1zLO2giuyOcfCbfochyRiGCaPXkbzRg3Z+7xb7+vQ+tX0enSiFF4JbPKy3wu2hHKkRTEMyRMY="
             }
           ],
-          "lastChange": "2026-11-27T01:27:57.537Z",
+          "lastChange": "2026-12-20T20:11:43.092Z",
           "name": {
             "en": "Kernberg DC Metering"
           },
           "signingKeys": [
             {
-              "@id": "6c03cf52d86d7dce698c5f286e2831bd1bfeb11cedd2cc9b9f25ec9238a296f5",
-              "key": "pAECIAEhWCA+ZXlOZY3A4RfSIad25hcXLoZh5dQj71Q1V//6W53VwiJYIAvNQ644wBbcc03xoGn4x4t2Cl0kWz9Yn26ZM6TkiMaq",
-              "notAfter": "2027-11-27T01:27:56.782Z",
+              "@id": "b1a6d27f0e477d48b3532c4c6e1c04db7122e5be0fc353f4de4967a87d118d0a",
+              "key": "pAECIAEhWCBDHs1a7Y5rgOb8GxqLs27JbEUzdjWr4PKMUGsU1GGPQSJYIJINM+vr9s24u4jczWQlGuZNJUlVykAqmgpR5r3ZJIBa",
+              "notAfter": "2027-12-20T20:11:42.424Z",
               "usages": [
-                "models"
+                "party"
               ]
             },
             {
-              "@id": "d74282fc83b1d397cb02ee157a0be683b3f06c551088c89e2a150219c61ac801",
-              "key": "pAECIAEhWCDss5l9kz+Y/af5pGww6LM/dS+lLGIzfYdIltOfT724BSJYIFDWeofLymgiQl/BjvXPIMtcFESGktPm5bSzT9lGf2Re",
-              "notAfter": "2027-11-27T01:27:56.782Z",
+              "@id": "e1e292a667e3d521227a0505a72a470e9ba3d428dbae372b82ac606313d6b4e1",
+              "key": "pAECIAEhWCDjuujX9m3YKi3/k5WaQeid4dS3Rh6stody7Z1zHqFBDSJYID/nbSODsMLAIxfjD5mFc2jQx9BT8VyzLG4lKSO+JK9O",
+              "notAfter": "2027-12-20T20:11:42.424Z",
               "usages": [
-                "party"
+                "models"
               ]
             }
           ]
         },
         {
           "@id": "SAALE",
-          "created": "2026-11-27T01:27:57.180Z",
+          "created": "2026-12-20T20:11:42.816Z",
           "description": {
             "en": "Calibrated AC energy meters"
           },
@@ -840,27 +939,27 @@
           "homepage": "https://saale-metering.example",
           "identityKeys": [
             {
-              "@id": "b463ea11137c3795e61d57ad751be3bec290a08bc3f5caf7934a8191f12042f7",
-              "key": "pAECIAMhWEIBpWSRxBO5yKxo3/uXSWLrpU9ZpQtPbxuSKQlmAhu0U3fFSwzvyFTj9sHKbDXIF8UDom6Kgqe15t4XRFWtsDw7aYciWEIB2QmX9YOz+9BfdUIjxSeyfsWo8eNs2FJYAsBoXWvXUJwSDY1xRtCOCrU9dUO4zBxT//Tb/um3os9RQ6InlOndUFc="
+              "@id": "edb7939f6f606a67bcee8a180f27fe41dfbe4be81320e1dac9d3f87dcc9f955c",
+              "key": "pAECIAMhWEIAOFDa/LHEklimu4PePYR36hAVQjs2DYJ4ajPL9mLGIJL3krLtAbJ6Wr5d9oTM6597V6g9cOqKwwUUMXhbmX7PPm8iWEIAEWSgCzCpZPZZLi8ELPBiUTPYf22GXjyT9K/duWJDCWRs8o0zyFQX7mN1bdtOJq6mE0u5xaq8F0VYu7NsgPXOdfg="
             }
           ],
-          "lastChange": "2026-11-27T01:27:57.537Z",
+          "lastChange": "2026-12-20T20:11:43.092Z",
           "name": {
             "en": "Saale Metering"
           },
           "signingKeys": [
             {
-              "@id": "115c66679a114b9464e9e55fff6a5acc6434fe2eb7a58f6e1a5128404a55b948",
-              "key": "pAECIAEhWCBfpuT5Zu3eezp9d//swbQ3uzYo6BwdIz/HeUdJKyeg5SJYIJtbD53BO+aSETlandjaXMnLjfRLNhyBzQ/LRaziGZz7",
-              "notAfter": "2027-11-27T01:27:56.782Z",
+              "@id": "10d944115cd0284e176125c2c7f5beff4add2df54ed174867cb5146bcae75a2b",
+              "key": "pAECIAEhWCBZjjYCTel0/hLgGrETn2ACArUpPATXwf/FbNXE8F2FuiJYIBqsdDxwdzcojMlJydxhhAeCcYBOyIq8SajYnqSDRyFc",
+              "notAfter": "2027-12-20T20:11:42.424Z",
               "usages": [
                 "party"
               ]
             },
             {
-              "@id": "66223f59d54079aedc364c217e0a63820e591c6cb9f08db86fede161f3f22731",
-              "key": "pAECIAEhWCA+9q7wI4+/gPlRqUZU2608Syl1XCB2+zp7rQXFmPvc7iJYIBjecSr22x1Wbj6ZeliWKpYfsnOPY11fI1yCYKU/1r9P",
-              "notAfter": "2027-11-27T01:27:56.782Z",
+              "@id": "5154efdc5c238b82a6a3823aad8860e1e1d63a44756c92a1a781576c9e3d1416",
+              "key": "pAECIAEhWCCNbIlgFz5Sj4LUeax7Rbp/5NxpDCsrC5GfAt0YecSwaCJYIBxZJUnHCOuZ6MZRhsYSlBvjAyKODZUPmWwRIJfLeBlN",
+              "notAfter": "2027-12-20T20:11:42.424Z",
               "usages": [
                 "models"
               ]
@@ -868,46 +967,46 @@
           ]
         }
       ],
-      "lastChange": "2026-11-27T01:27:58.570Z",
+      "lastChange": "2026-12-20T20:11:43.798Z",
       "name": {
         "en": "Quality Assurance"
       },
       "operator": {
         "@id": "OCC",
-        "created": "2026-11-27T01:27:55.718Z",
+        "created": "2026-12-20T20:11:41.494Z",
         "identityKeys": [
           {
-            "@id": "77d575fd06802c9ad99675298937ab82134e0ae414b412e538f548cafee4918b",
-            "holder": "GammaOrg",
-            "key": "owEHAzgwIFkHoMz4sMI9GAAu3n2ydBrftlQhcD2fRU3dzO/0oBc3nt3smVaTqd78cRKg+zuHUbvh7rAE15Afi1+SBDiTtL4SUnNGUhDFufFDUsyX/P/TRbT038/UUMqVeYtVDkiN7i2dO3vOPvOXOSCeWogaNn4vGP2pqsnQLyHwbp26R8swY/7wZU+3WPObs6sYUmgIjd0ijiVmELqjN6QMrAwMPnnjPohcyRZJMRoWcCKJ1epYq4x7SnIRS5AjjCD/qmG05ucTQpy2fYXM7xu0Zbp8+gsIDtVk+fru7zMznEAJMrGACwxv4SexAoWrlNoniM5A8uF5SRYzYo1xe+YD5PThx02ylYDYEfU76p89sF6nU/x2mu6P+LKPTbl6oyH9gRmR8TPt2EmsxUpHBPVJvWfOLvA7ciuanXW0dTAiEiFDelWvZGTqRMi10RoyQEVdfSKlT3aDRJesgvTnDcuJ/41zzNPUErM9nJYo3OGKbsexOaWwSNMpoFDR6xcHRNPsfnua18Uu8Sq3nJa64pIRr6+noSDjz5EC+dMeFHS8uPfChr4JIPttUu//Wx1ajN1rSgbrFsb1rxSEOjqCwaNJ+AHtMZk9x8E/LpR9Ft0LzBXSSdIboAuqzyrRSV2jomzNJOPWUB+grdp32qVBCGGkWPkHJYV3XTLTQXIfbYGHrK6bCzJdoBgpWYZbnuXjT9k6TqnvFIX9ZVnqDhqcPf5Zxtbaz7oAsRrfCIb4cfX2MasjHnOQLslY6Tx6EdFqN+F/a1wCHSWbQO0yvkB7yq6YdF9PeAIMa4dbhCeUweMeQeYjxoPu/qQRsu9vYHfjbeVjbvsg/XbLHksAK+n6OkBBH3zt6IRAztIuqHomGTuFBJP1rrIGxomVtNl/B61qjvc48nFLUWTDO/EVRuyjkc4EqlZKtby7qz6ZOPWR8mvNeHwcYZCJpKELFVh2V/mL/04PUOfS0VD60FmA1y41cj+O1lDFOYJ9S6joHdRZYrlWM+LV+hkdH6bnZSnhLgT3bt5tqGkUl0Y6OHKnS102m0CmQJzfuU+seDaA4ONaGrvevinfLiZMGQI3A7mmYTrxca+L3S+8IufV7umH1swsdU+QtymB3E9sOVrlSHG4w+JUF4rqj9Bd15gHI5xO08kf05KPU4n2gSBhqmapmxEps/UxqseU9uU2mVFh0HbeGzQXAy1Nfaz3vNw/g5Emv4ROzNYwfm/4XuyxoSnhGMVLOVku16wddKbMyweESKnFd5A8uGsp//05YGpcv4ZNGxoQo1kLFkeTBOLfUlPUPXg0+En7Rk34at19zQbHvePq+HGYjjlknPIePJwyFxwHKYfFg3q2njtqPcnpMlB7wrjBREKsVWpQ+shPiZUArzuwZEXrknWhYsWfYUxhf3OxJid8M5zHgwoywIpPG4UYtOWmAh//IxxKlV9a6t1RRrtIxQkQGqzlbDytnQnq3T5PJ3mEq80ndNDohZqhVIs7MQEc/h4yB6RKWQZtEIT/8L/XqaN4p6ryi5fBJ3k9lT4RylTKkZmSv2hjdcuhFT+0CDhZgNv2NrnyIGbHn9tvb4a+PxwoKUNtd0pJYUMd6xfG7h7OP8FJIoconBd559HP3s6a69Sp4m1HFKOixsfYn1RoF5dFdX+C6AtMGUwoM9IguFGCPPpwnpuQIO3TwZFWCtRbLJXEMEM3jGG+g1uPVeku9uDdSeUnCNOT0R0zbuwGsjRUI3WIoYu9RFFz+EczURq+Wh0KmUOZKjeC7KFhL12EIC5ysVYb/TcNLo6cbDGBE30ZoWc5rKe3Md9Dco6bBh6HB+rzDeXaHGCKpYH+GaYEP+KvL00i5iSm4W4Cz1KjzmRnJ8cB3q268o4taBq2AfJCfpIkObUeUU6OGTWHS6rzZINwIvy7/0Sc88OtoPcsLEcxKalw/doW1D0v/ODia6jIVAgK5n/V2f25dsdAPbJMs4Oo6NvM1SwpqF77q67mOwsLNdqu0TPjjdZEtqN7TR4vFcYYcBZ0v8PmtEjpnOijvSJix6Iu3ccFXAwSTecM1RVrIZhvwB5qQ4cJNG8/hnKvVWBWXvaNONX4Hh9G1cdD0Be5Ksbd/v6BpF57WtWFqN6DrKopNOf4nId4d9a9peNjSlsvkcrlGt5TZPbxbpd7NiC5F1Y4glEx5rDPzGG6p59TyV5ERUk1I4SKkrgMKIaH76oRLU3VM4ZYLD4EsHUHn8FdiZHTe9mz98etcnpIBrMP9y3Uh9SSMxXR53sx+Qm2LgvZ8Hmam3/R4bB/bi+OQtMSomk5FE631IMyEJgYaYA0iQYtrxEyN8U21LB61xYpTi5z4le6rRdrz5VXLHm1jkqEY5n66HpLCVRUZFuKI/i9pU/WwdQ9jsFXzHG2rmH8YWkOz0UP/e6ui128DesG85YhQwP1fdzHH5oUMV30HDmv503ep6yYVxlCwL9JXQjUeU5ZLXFHy32ppPPoWq7htw2ilvI3+1PDPxhRYGJQLo7XYG5PbMaBZoo4QLrJYUiRmBKCwRjTgDq0Up1H7Ml9r0mn+uH2FcC0V1NpJjHmN3V7kXMr+5ZIcyW977enrxFO9nFZ446YYI26RkhH9R/HdyFVV4u3UHtQDwy/"
-          },
-          {
-            "@id": "9515fe259d12cb55846c8e6ff1f01a826dfbe7f780838dc6e9d9839b223a06de",
+            "@id": "03fe806d895c98939143abec50d909d16f3523962ca9f4e58f9f7912606fb797",
             "holder": "BetaOrg",
-            "key": "owEBIAchWDlb0TW2WeAPffQvLbpoM8Nir2bRJqKIeh79NBJk/gOxHzXJqFoW4UFz8IXvz+6N0poNTc1HaZ9AaAA="
+            "key": "owEBIAchWDlFTsucZ0qh9c/0bE7FSRAs703YZQK/ACLInbA9lH7KphUuT0/b1n4lv1GV+O+9xsU+a1CZXffNQgA="
           },
           {
-            "@id": "b3aa34da7c8e19898d65048eca430cb26af47a25dcd5fbc96f5fa02d8723b03e",
+            "@id": "329654d0872668360dbcbb718ffcb0b8378255b9020cda69bb0e5971da6be269",
+            "holder": "GammaOrg",
+            "key": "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"
+          },
+          {
+            "@id": "b608783736c9d658676c53e0dc7fdbce6a78db62aee0cdc1012d733d9e03da59",
             "holder": "AlphaOrg",
-            "key": "pAECIAMhWEIA8dN1yfqMa82WHd4ZUhL5pkjiO8UYZXwCV4LvHnkdV4c7EtEWrND82vkEJVPLuVAas5rw7133c7n610jToFvrWKAiWEIBPnpTeEETMRvpO5Foy6lY3ibGOcfScjWBikgtBce507UaV1opNFSeiF29dnXSV8vY1U6vmHVoaaoNMeap3mHwPuc="
+            "key": "pAECIAMhWEIAogNayvpvAYp5i8Y/Y5DZ+B77bN+HWHYHBO/pXhWIwdZMxowohIdbsL/NssEIuyEOzAV7iEYFE3ctfaiiYKTfzgkiWEIAVjvETL/hB5br0ulXZDEqZF1nenPqgXmnPo7sKg8xgPyfWn8Ds941XkTW1bs6b/kPgLDZ6zpgfQYS6gd7qG/IBBY="
           }
         ],
         "keyStatement": {
           "identityKeys": [
             {
-              "@id": "77d575fd06802c9ad99675298937ab82134e0ae414b412e538f548cafee4918b",
-              "holder": "GammaOrg",
-              "key": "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"
-            },
-            {
-              "@id": "9515fe259d12cb55846c8e6ff1f01a826dfbe7f780838dc6e9d9839b223a06de",
+              "@id": "03fe806d895c98939143abec50d909d16f3523962ca9f4e58f9f7912606fb797",
               "holder": "BetaOrg",
-              "key": "owEBIAchWDlb0TW2WeAPffQvLbpoM8Nir2bRJqKIeh79NBJk/gOxHzXJqFoW4UFz8IXvz+6N0poNTc1HaZ9AaAA="
+              "key": "owEBIAchWDlFTsucZ0qh9c/0bE7FSRAs703YZQK/ACLInbA9lH7KphUuT0/b1n4lv1GV+O+9xsU+a1CZXffNQgA="
             },
             {
-              "@id": "b3aa34da7c8e19898d65048eca430cb26af47a25dcd5fbc96f5fa02d8723b03e",
+              "@id": "329654d0872668360dbcbb718ffcb0b8378255b9020cda69bb0e5971da6be269",
+              "holder": "GammaOrg",
+              "key": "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"
+            },
+            {
+              "@id": "b608783736c9d658676c53e0dc7fdbce6a78db62aee0cdc1012d733d9e03da59",
               "holder": "AlphaOrg",
-              "key": "pAECIAMhWEIA8dN1yfqMa82WHd4ZUhL5pkjiO8UYZXwCV4LvHnkdV4c7EtEWrND82vkEJVPLuVAas5rw7133c7n610jToFvrWKAiWEIBPnpTeEETMRvpO5Foy6lY3ibGOcfScjWBikgtBce507UaV1opNFSeiF29dnXSV8vY1U6vmHVoaaoNMeap3mHwPuc="
+              "key": "pAECIAMhWEIAogNayvpvAYp5i8Y/Y5DZ+B77bN+HWHYHBO/pXhWIwdZMxowohIdbsL/NssEIuyEOzAV7iEYFE3ctfaiiYKTfzgkiWEIAVjvETL/hB5br0ulXZDEqZF1nenPqgXmnPo7sKg8xgPyfWn8Ds941XkTW1bs6b/kPgLDZ6zpgfQYS6gd7qG/IBBY="
             }
           ],
           "minConsensus": 2,
@@ -916,71 +1015,71 @@
           "signatures": [
             {
               "algorithm": "ES512",
-              "keyId": "b3aa34da7c8e19898d65048eca430cb26af47a25dcd5fbc96f5fa02d8723b03e",
-              "value": "AQYomshH84oigLJjYshYBbUYpQ9qOGxz4OSD/0iUuSPt5jA4LLXyALMZzD7mUnApQkHYqG/IhHRvAzaA8xnWbkgkATk5ibgbUp0d/OcZjRxGvIu8e7msjMIuPLO0XjE1TxxqBP6QQ/rQBTEyUcMGSF+wT0SpHK9bf5qtIcOLFmnP6aF6"
+              "keyId": "b608783736c9d658676c53e0dc7fdbce6a78db62aee0cdc1012d733d9e03da59",
+              "value": "AIx6JdwVtM2JdEooq30RFpzJQWshGboXH5W5Uy18gMM52nC8qZhoLiQzJFKkj/DADBOnakQ60gdi4nxX9wH/pO6PAZOYY7bFU/7hfVp0kNTnDoqEhSYQCnpgRI7650TvnDUlZYGhLeBqXRuufDkMDhmHOAuL5F3bkJsZh6it+iUg2GRc"
             },
             {
               "algorithm": "Ed448",
-              "keyId": "9515fe259d12cb55846c8e6ff1f01a826dfbe7f780838dc6e9d9839b223a06de",
-              "value": "V7Kw59Tfz3UBMWRuHX9K3o4BHMgwai2SyuF77tva2Y1TZfdkdBSmISCoeM8+WdGDrMtJD0LSTUQA1oWt7Ks8d4PUYM967VK7i5yPJvTJWjXDJpf5YQOWFAAZXPfpf07Cz0giBczHI68oOLchism9JgQA"
+              "keyId": "03fe806d895c98939143abec50d909d16f3523962ca9f4e58f9f7912606fb797",
+              "value": "JLWn7aVKKRzo4oOSMR9PXW6JDC2fGtllF+9yPWStT3rldQdXW3UGgvyAQ1hGU/H7zaszv+1pVYAAecC53kXeuUbr0i7h/MR4SL3Q0nUZ4guvSmB4wPSsYJL7ratdfsFEKL8R2YmKh94w952NVLdV/QYA"
             }
           ],
-          "signedAt": "2026-11-27T01:27:56.425Z",
-          "validUntil": "2027-11-27T01:27:55.401Z"
+          "signedAt": "2026-12-20T20:11:42.079Z",
+          "validUntil": "2027-12-20T20:11:41.198Z"
         },
-        "lastChange": "2026-11-27T01:27:56.468Z",
+        "lastChange": "2026-12-20T20:11:42.116Z",
         "minConsensus": 2,
         "name": {
           "en": "Open Charging Cloud"
         },
         "signingKeyCertificates": [
           {
-            "algorithm": "ES512",
-            "keyId": "b3aa34da7c8e19898d65048eca430cb26af47a25dcd5fbc96f5fa02d8723b03e",
+            "algorithm": "ML-DSA-65",
+            "keyId": "329654d0872668360dbcbb718ffcb0b8378255b9020cda69bb0e5971da6be269",
             "roamingNetworkOperatorId": "OCC",
-            "signedAt": "2026-11-27T01:27:55.401Z",
+            "signedAt": "2026-12-20T20:11:42.101Z",
             "signingKey": {
-              "@id": "2d73b59e5fbf318cdd41cc5d3eb4756ba9e43b1d889883240b42b02368c25d8b",
-              "holder": "AlphaOrg",
-              "key": "pAECIAEhWCAQDV3ZmtUmuO59mOSh3qRmZBVWh6bJ74ESSMDPXrLliSJYILYwAlW/NJfPg8T67xOf8Ajq5kqTRN146T7NCm2f1X5p",
-              "notAfter": "2027-11-27T01:27:55.401Z",
+              "@id": "428cc72c8e07bf3e9ceb6dc49ec0e2730c8e993c2458506e8553bf7d039ce2c1",
+              "holder": "GammaOrg",
+              "key": "pAECIAEhWCCFEBlni5a25Ar1DWhBfjmodcXGuX7c/yR1aCe8RlTYyiJYIDR6gzpAVbEMmglr426pgen1NtW3PXhA1EUuG0QMzmN6",
+              "notAfter": "2027-12-20T20:11:41.198Z",
               "usages": [
                 "party"
               ]
             },
-            "value": "AHvw9It3VsQPofKWMQkgEGmV7e0gr9DNO6g5yqd4cNINwUAkn/6BBKFDwCQPV06mQi8+XWCg16g8Mwa0mQVIPPgEAQqD/5oSvI6DSSI3ynopbCG2+GjsmM1Asyv2EjHO8N3eWJ0Y916/D17FpEz2ZPnHaJWYYM/29ZRQROkr2WjBRjA+"
+            "value": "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"
           },
           {
             "algorithm": "Ed448",
-            "keyId": "9515fe259d12cb55846c8e6ff1f01a826dfbe7f780838dc6e9d9839b223a06de",
+            "keyId": "03fe806d895c98939143abec50d909d16f3523962ca9f4e58f9f7912606fb797",
             "roamingNetworkOperatorId": "OCC",
-            "signedAt": "2026-11-27T01:27:56.160Z",
+            "signedAt": "2026-12-20T20:11:41.848Z",
             "signingKey": {
-              "@id": "4f347606fb618e05d307e546e9085a6c09df07198021cecfb2d7d0c8a4c65332",
+              "@id": "bfc59544780c82e7729b5f50124a5f6e2902d2ae07613cc5292d77df260a4463",
               "holder": "BetaOrg",
-              "key": "pAECIAEhWCBTGRexFSGpPCYLaqSABGhlESoyIrCwbpvHIIXbq/S6tyJYIGiPlFW9huGuusLrbANxNkwuXyZBb1bKC9tcDHM/V4A6",
-              "notAfter": "2027-11-27T01:27:55.401Z",
+              "key": "pAECIAEhWCAHYLjucWgS9wl+z0g06CS2QM0+0MpIqwLLNKaJpQwRryJYIGDZkHcb0XAR4KmuljMD+RGsyZO3oXL1DwVxRuOWWY1y",
+              "notAfter": "2027-12-20T20:11:41.198Z",
               "usages": [
                 "party"
               ]
             },
-            "value": "zDQ/VGGN4IPd4dLwJ//CGXNlvtb/NfwRPdYEM6ZH0AenGjvKbQFAoWxVYcoRZlKcTUdDO1Tk+ysAwBVN+DDyUtnkuLbWrGaY0mOF3cxZ9FNtuEu2SGThV5IWSWaP6BfwGRRijVMh//ADAaNjgRrXbD8A"
+            "value": "KUn/NRHvmzf4+/h+GSb8dIES08JdxX1GrKSVgQLKwAuSQT/c3eBbCkCKd9FAXTuPQTRWQ7kzILwA9mULD1Rh2at00bdf6sp8LGOItIfiin8bznVb+EbG9ENSUzUz1SFgHWGutBz3q/LWZKtpSybaszcA"
           },
           {
-            "algorithm": "ML-DSA-65",
-            "keyId": "77d575fd06802c9ad99675298937ab82134e0ae414b412e538f548cafee4918b",
+            "algorithm": "ES512",
+            "keyId": "b608783736c9d658676c53e0dc7fdbce6a78db62aee0cdc1012d733d9e03da59",
             "roamingNetworkOperatorId": "OCC",
-            "signedAt": "2026-11-27T01:27:56.448Z",
+            "signedAt": "2026-12-20T20:11:41.198Z",
             "signingKey": {
-              "@id": "f1fa1047ee0f54e59adda74d12e94b32fce17e71c874c5f0ae198620e467cfca",
-              "holder": "GammaOrg",
-              "key": "pAECIAEhWCCEzE+DMx60Rybk/1QMNSd9R+/zU/uQKBEQooqblRLLLiJYILKEdvQ3MU9fvkNt6Mu1TntsT5k/j2gANrw7OoaElA6l",
-              "notAfter": "2027-11-27T01:27:55.401Z",
+              "@id": "ea440cefa80e5024eb6fcf5d4b602b148b3268cc0712273b23d4b4a265369338",
+              "holder": "AlphaOrg",
+              "key": "pAECIAEhWCDQZiKC/ZtvVHVyfP+wTzJuwobw+Jz85t/ICKdrqTfkcSJYIEvogckkRKv6m60XhDjdxDNDlSaprzU1YInMZ8P58AIR",
+              "notAfter": "2027-12-20T20:11:41.198Z",
               "usages": [
                 "party"
               ]
             },
-            "value": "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"
+            "value": "AZ3eQQsvUSDTA+hWhaY27WJ4Azyuq1iYlsyKxeCy+ryTSAMQMQG7696H/cC7hB9qp6kxaHlhP0Mb22u5wBwTjcWwAH9IqbKTtVUuZ+tXucBgSvwlZVsEvOSQRgr8Dp1lSB2rbcw35sQaT0qfbj/bH3q/9Y70KcMxVmFwK6xbxP7Y10u0"
           }
         ]
       },
@@ -990,11 +1089,11 @@
         "https://gamma.example/RNs/QA"
       ]
     },
-    "timestamp": "2026-11-27T01:28:03.192Z"
+    "timestamp": "2026-12-20T20:11:47.962Z"
   },
   "commits": [
     {
-      "@id": "0c8003fe4935fad1ece4ff6af35717cff6b7b21b3a986bb4fab993d6194b4995",
+      "@id": "c0784b6d681e16c50647e650ffabb23a97ad0f29f5356bb2e09a586c7b34d354",
       "roamingNetworkId": "QA",
       "revision": 10,
       "eTags": [
@@ -1002,36 +1101,36 @@
           "json",
           "sha256",
           "hex",
-          "c6109a3a0d44b4b3961e4875d575efb0593cc45d276282cd8afd2aef6b6efd1b"
+          "a6e5fe59edd1776070e81c4430ad8ea4ccd396c78a7ccf55a9c987aeb8d39215"
         ],
         [
           "cbor",
           "sha256",
           "hex",
-          "f0af3e456e4cdc48207b1519fc26025c748dc76d47abf94d7613a6960e06b721"
+          "f9e478d9f35bda55c8ad596b9aca6a945caa940f83d523054cd4e258dd5e97f1"
         ],
         [
           "effectiveTree",
           "sha256",
           "hex",
-          "f32c9875dd516a2ad32d2a4e69816971a0367351eef810ffd9a92fa31547fd33"
+          "b39b491f4c71118f89d4de61d40e178b1896c07b603dcf15e63a44edbb4a3a16"
         ]
       ],
       "parentIds": [
-        "39310f0ff8c5ac545a20e6def38924a298622961c3dbf5b4bc00d3e2b8418b41"
+        "baf7c6f7aff9ea59a372a47380a22f582c7036200966ac9e1758670c5cdecac0"
       ],
       "changeSet": {
-        "@id": "5708712bf08edcdd00d2393b83c40f6e07d61b47c460617d892270cb1641f3fe",
+        "@id": "4c6a2ccecaf9e6c2ac103f411f0bb82dd7c14e5eec2b98c0bb871ff001eb7c9b",
         "roamingNetworkId": "QA",
-        "createdAt": "2026-11-27T01:27:58.773Z",
+        "createdAt": "2026-12-20T20:11:43.962Z",
         "description": {
           "en": "Jena Lobeda, a DC and an AC station"
         },
         "signatures": [
           {
             "algorithm": "ES256",
-            "keyId": "690bdd270b354baf5d069312a2a301913e9dd74d5521b9dfecf91694824c4ae9",
-            "value": "8U9ui5yemdhuIqa1VsO+5J/GxnaghCcSN/dpgQ11tBQW+UPNqmnw2K5TTaGcW+DLlR8c+Do0TBbShBakUOgszQ=="
+            "keyId": "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d",
+            "value": "XsRIzVMezcHOoci8BtJIxaB6z2BQMl3iVH715aJ2Rk0Xg59Vcz6Oe1Lne5VuXts/ACK5x2d9I5ZCzqmxQI+nMg=="
           }
         ],
         "changes": [
@@ -1049,18 +1148,18 @@
                   "EVSEs": [
                     {
                       "@id": "DE*GEF*E5*1",
-                      "created": "2026-11-27T01:27:58.769Z",
+                      "created": "2026-12-20T20:11:43.958Z",
                       "currentTypes": [
                         "DC"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M5*1",
-                        "created": "2026-11-27T01:27:58.768Z",
-                        "lastChange": "2026-11-27T01:27:58.768Z",
+                        "created": "2026-12-20T20:11:43.958Z",
+                        "lastChange": "2026-12-20T20:11:43.958Z",
                         "publicKeys": [
                           {
-                            "@id": "7feee718201f7e97f41f841e227cf409f26a3ba75874fd5c7e393fff47a8fc66",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAED0ZX3iRxSCFwmrxZ9XvpcJj0Pb/k+d40HwCrhEGTQdzRalXnMlmM6JzH/9Qcj6KoIIcib7q4W0T6FrTYai7rzw=="
+                            "@id": "85504129d21e41410523c6662c50861ba0a77fbfbee3f92bb4011b2127f26be2",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVVpXGtla0/dgJkxihZ3Z5RePABf/I6J/OGDDx2MmG1vrKFtqFlXmab8i8GwSCgMKlwa3C4EpCKw79dPPwzWWLw=="
                           }
                         ],
                         "serialNumber": "DCM-2026-005-1",
@@ -1068,7 +1167,7 @@
                           "DE*GEF*EMT_DC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.769Z",
+                      "lastChange": "2026-12-20T20:11:43.958Z",
                       "maxPower": 150000,
                       "templateIds": [
                         "DE*GEF*ET_DC"
@@ -1076,18 +1175,18 @@
                     },
                     {
                       "@id": "DE*GEF*E5*2",
-                      "created": "2026-11-27T01:27:58.770Z",
+                      "created": "2026-12-20T20:11:43.960Z",
                       "currentTypes": [
                         "DC"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M5*2",
-                        "created": "2026-11-27T01:27:58.770Z",
-                        "lastChange": "2026-11-27T01:27:58.770Z",
+                        "created": "2026-12-20T20:11:43.960Z",
+                        "lastChange": "2026-12-20T20:11:43.960Z",
                         "publicKeys": [
                           {
-                            "@id": "e5d061b88cb34d7e3b523b369b164183421ca6e03e1cabd5cf50b9202ecbf622",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAENU4op3GwcNk5u7ZUeosub/XOwQmNR762jnVrBZeCYYcJ2ZztApus2E6pv2AYGAUgiZdnm2KerxxHmmjwsbW7mQ=="
+                            "@id": "2862be3d378c4a9bc8d0a35938c66bf09d8354e851f0278a76a8d93504165555",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbBXMHOyR7+xHa7c7lpECADAO7ffQKldRAwvsq4X9hT/FuCf1LN2m/ldPuTy2cTUoMU/ykp5ao8gHFcfJO8+apg=="
                           }
                         ],
                         "serialNumber": "DCM-2026-005-2",
@@ -1095,15 +1194,15 @@
                           "DE*GEF*EMT_DC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.770Z",
+                      "lastChange": "2026-12-20T20:11:43.960Z",
                       "maxPower": 150000,
                       "templateIds": [
                         "DE*GEF*ET_DC"
                       ]
                     }
                   ],
-                  "created": "2026-11-27T01:27:58.770Z",
-                  "lastChange": "2026-11-27T01:27:58.770Z",
+                  "created": "2026-12-20T20:11:43.960Z",
+                  "lastChange": "2026-12-20T20:11:43.960Z",
                   "templateIds": [
                     "DE*GEF*ST_DC"
                   ]
@@ -1113,18 +1212,18 @@
                   "EVSEs": [
                     {
                       "@id": "DE*GEF*E6*1",
-                      "created": "2026-11-27T01:27:58.771Z",
+                      "created": "2026-12-20T20:11:43.961Z",
                       "currentTypes": [
                         "AC_ThreePhases"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M6*1",
-                        "created": "2026-11-27T01:27:58.771Z",
-                        "lastChange": "2026-11-27T01:27:58.771Z",
+                        "created": "2026-12-20T20:11:43.961Z",
+                        "lastChange": "2026-12-20T20:11:43.961Z",
                         "publicKeys": [
                           {
-                            "@id": "6e8425038d96bc51b83bf5d551d23ad1d6a4711ca1d266986fb392dd32f0854c",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEOXmwPkqt8nsbe1QTmLN/hwDlNopmBO5wDQKXmsMZ6DpBsri4+5sMKQw08fTsrzeUl+QY6XUVY3lnvnNYwXNpwQ=="
+                            "@id": "7bc563efb2024ace0cf96dda4f2c6a4f4c9a489f249dfeb4ccf0321bbedd9d77",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE1172Zh9VWpChehl7H/Q84Q/BqNPVsIj2Zxvoiml/ckT5XYeHAGZR0KYYHjQ17Uhd3fxs2goetcGY99RaJHREKA=="
                           }
                         ],
                         "serialNumber": "ACM-2026-006-1",
@@ -1132,7 +1231,7 @@
                           "DE*GEF*EMT_AC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.771Z",
+                      "lastChange": "2026-12-20T20:11:43.961Z",
                       "maxPower": 22000,
                       "templateIds": [
                         "DE*GEF*ET_AC"
@@ -1140,18 +1239,18 @@
                     },
                     {
                       "@id": "DE*GEF*E6*2",
-                      "created": "2026-11-27T01:27:58.772Z",
+                      "created": "2026-12-20T20:11:43.962Z",
                       "currentTypes": [
                         "AC_ThreePhases"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M6*2",
-                        "created": "2026-11-27T01:27:58.772Z",
-                        "lastChange": "2026-11-27T01:27:58.772Z",
+                        "created": "2026-12-20T20:11:43.962Z",
+                        "lastChange": "2026-12-20T20:11:43.962Z",
                         "publicKeys": [
                           {
-                            "@id": "3802c8e6bb3890fb5822985121d0f13c6df4845cad6010f188d2ca0f1a18c3ee",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWlCtOqK0y3ZPbc4ARQ+dod46rQDZ2/f5P12lRQHFHqTGjOpSAwcyfMSdmiWF20zIXswrhdlWmWvMxDZW2ZCD9w=="
+                            "@id": "0a305a7ed2f290f957128968255f96b1205bc951b3996ab94f9639dd0ec37568",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMxZPNQKYQXjfGvtmGsuyZDwHRxiFl7+YknuQW0HAiIUFUkcKuqL3yNabW0knYki90wi188ycf+N/eJ5AsWC04A=="
                           }
                         ],
                         "serialNumber": "ACM-2026-006-2",
@@ -1159,21 +1258,21 @@
                           "DE*GEF*EMT_AC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.772Z",
+                      "lastChange": "2026-12-20T20:11:43.962Z",
                       "maxPower": 22000,
                       "templateIds": [
                         "DE*GEF*ET_AC"
                       ]
                     }
                   ],
-                  "created": "2026-11-27T01:27:58.772Z",
-                  "lastChange": "2026-11-27T01:27:58.772Z",
+                  "created": "2026-12-20T20:11:43.962Z",
+                  "lastChange": "2026-12-20T20:11:43.962Z",
                   "templateIds": [
                     "DE*GEF*ST_AC"
                   ]
                 }
               ],
-              "created": "2026-11-27T01:27:58.772Z",
+              "created": "2026-12-20T20:11:43.962Z",
               "geoLocation": {
                 "lat": 50.8858,
                 "lng": 11.6157
@@ -1189,13 +1288,13 @@
             "json",
             "sha256",
             "hex",
-            "efaf2cf8975c2f588c500db3b1da15a334de96aeba820f20fdf72a8fd14e73cc"
+            "ed6196dbc5513e7d178fc85f327db642906e532cdae8be0ae70e4351014141f2"
           ],
           [
             "cbor",
             "sha256",
             "hex",
-            "45778b3cfaaf914bfa03e3479fd19a4dcfe77fa1ef88ab4359ce7cdee608c8f7"
+            "430e9512dae9be3e8cd5ad50c87248e0da0f451cd72d6fbe3ff9252091c00c6c"
           ]
         ],
         "afterETags": [
@@ -1203,13 +1302,13 @@
             "json",
             "sha256",
             "hex",
-            "c6109a3a0d44b4b3961e4875d575efb0593cc45d276282cd8afd2aef6b6efd1b"
+            "a6e5fe59edd1776070e81c4430ad8ea4ccd396c78a7ccf55a9c987aeb8d39215"
           ],
           [
             "cbor",
             "sha256",
             "hex",
-            "f0af3e456e4cdc48207b1519fc26025c748dc76d47abf94d7613a6960e06b721"
+            "f9e478d9f35bda55c8ad596b9aca6a945caa940f83d523054cd4e258dd5e97f1"
           ]
         ]
       },
@@ -1217,31 +1316,40 @@
         {
           "role": "roamingNetworkOperator",
           "signer": "OCC",
-          "signedAt": "2026-11-27T01:27:58.805Z",
+          "signedAt": "2026-12-20T20:11:43.982Z",
+          "changeSetSignatures": [
+            "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d"
+          ],
           "algorithm": "ES256",
-          "keyId": "2d73b59e5fbf318cdd41cc5d3eb4756ba9e43b1d889883240b42b02368c25d8b",
-          "value": "ARw3skUP2ydy3liThtfgePyO31+0/CyKR7peGhe6Qc3UgBLfADyi/8yMSUHUMIKBEYW/QmSmwrs7iaBDlSzqUQ=="
+          "keyId": "ea440cefa80e5024eb6fcf5d4b602b148b3268cc0712273b23d4b4a265369338",
+          "value": "wwclJuMFZ6B3h3aNBBxkpCMUyphLcSq2sBFl5SMjuIxO09/H8ED+4GeU4+q6kKJrqPXm7bcqD2rF4TJbRaNEfQ=="
         },
         {
           "role": "roamingNetworkOperator",
           "signer": "OCC",
-          "signedAt": "2026-11-27T01:27:58.809Z",
+          "signedAt": "2026-12-20T20:11:43.985Z",
+          "changeSetSignatures": [
+            "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d"
+          ],
           "algorithm": "ES256",
-          "keyId": "4f347606fb618e05d307e546e9085a6c09df07198021cecfb2d7d0c8a4c65332",
-          "value": "61DlbHAgcio2dV8aqCFjsFS/womkn6JuAdv+6T6oYGMiDrtXTMdDEyrbibxavSuhOHYetuvxI3BLq19rZu7P5w=="
+          "keyId": "bfc59544780c82e7729b5f50124a5f6e2902d2ae07613cc5292d77df260a4463",
+          "value": "cxp5TMB7bKoY0q3QhszlMRgmabEu+gkW7ebizbZbHPX4OOtvlhOwRW7YCeXyF8yObhP9MODV+Y65P7jK5zfU2w=="
         },
         {
           "role": "roamingNetworkOperator",
           "signer": "OCC",
-          "signedAt": "2026-11-27T01:27:58.813Z",
+          "signedAt": "2026-12-20T20:11:43.987Z",
+          "changeSetSignatures": [
+            "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d"
+          ],
           "algorithm": "ES256",
-          "keyId": "f1fa1047ee0f54e59adda74d12e94b32fce17e71c874c5f0ae198620e467cfca",
-          "value": "Fd3aVUFp65oc/7Tvn1Xe5iSxuB1NJIW8JXWT5xqyXZUUnzSunZZpvW0t/zrdjToR7jY/OHqBhc7QWadxe5/4/Q=="
+          "keyId": "428cc72c8e07bf3e9ceb6dc49ec0e2730c8e993c2458506e8553bf7d039ce2c1",
+          "value": "0m/hSHzVicjzaIr0uwR2C6kV4RpgQDaZT7vFN34JknS7aPUfkEcWBLhi4X7uBKOWGJiNkbULJc1aqiMzWUHiJA=="
         }
       ]
     },
     {
-      "@id": "468a5283885151ebe9dea32254667a7d7d7debd9fcf20705f4b55a14509f967f",
+      "@id": "03c98f97c7100b5869e05157f63f345e72a2e8bb31cb7cb08b26f8536c52ab45",
       "roamingNetworkId": "QA",
       "revision": 11,
       "eTags": [
@@ -1249,36 +1357,36 @@
           "json",
           "sha256",
           "hex",
-          "266080c89cdf0a8003174b4df39a20304c7b3791d4ad3a98dff5a6851c9cf46f"
+          "f65f12635f93650c6d9e3cc0088c834ec19ee8032d23779fde4f2d009847e2cc"
         ],
         [
           "cbor",
           "sha256",
           "hex",
-          "885664326fa0f4125cb701e9858b57d835c1d6a8989b6107e45417811bcfe3a1"
+          "7ef2824230c73f430fb6e7e60e665f5a7583d9d2a361b7c56cd69342a7f474fa"
         ],
         [
           "effectiveTree",
           "sha256",
           "hex",
-          "a7885ffaa7c7f3164d2ea506a52e2bfcc6614d2fcb47f1946ba28da1d911e964"
+          "05897addc7b41129a1a448fb86c2085a2b675d074592b9226ca46d32ca37ccd5"
         ]
       ],
       "parentIds": [
-        "0c8003fe4935fad1ece4ff6af35717cff6b7b21b3a986bb4fab993d6194b4995"
+        "c0784b6d681e16c50647e650ffabb23a97ad0f29f5356bb2e09a586c7b34d354"
       ],
       "changeSet": {
-        "@id": "7e382e875872ba53a23498645d882239338e118ebae349884731d0058bf27709",
+        "@id": "c04907e9bf094d36292b2d6f60ff50c74d44c7957d8019457c17ac8f0e8b044f",
         "roamingNetworkId": "QA",
-        "createdAt": "2026-11-27T01:27:58.826Z",
+        "createdAt": "2026-12-20T20:11:44.001Z",
         "description": {
           "en": "Jena Winzerla, a DC and an AC station"
         },
         "signatures": [
           {
             "algorithm": "ES256",
-            "keyId": "690bdd270b354baf5d069312a2a301913e9dd74d5521b9dfecf91694824c4ae9",
-            "value": "AMW1lhj72bgO3AYsU9dW6mkeJXAESAu4cSDucPZ7b8u5o908fVsJeSiUmJoLbgwEpn3MoOQU+2sMmuMPml0T3w=="
+            "keyId": "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d",
+            "value": "xunat7d0OvPr8SgGs82a4akMvx9NPaCP8cL/YJO/V67t9WL2XOM5jQh+a5hz9MH332JWQkiYpzWnluU9fghXSw=="
           }
         ],
         "changes": [
@@ -1296,18 +1404,18 @@
                   "EVSEs": [
                     {
                       "@id": "DE*GEF*E7*1",
-                      "created": "2026-11-27T01:27:58.822Z",
+                      "created": "2026-12-20T20:11:43.996Z",
                       "currentTypes": [
                         "DC"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M7*1",
-                        "created": "2026-11-27T01:27:58.822Z",
-                        "lastChange": "2026-11-27T01:27:58.822Z",
+                        "created": "2026-12-20T20:11:43.996Z",
+                        "lastChange": "2026-12-20T20:11:43.996Z",
                         "publicKeys": [
                           {
-                            "@id": "53123b5d09466cd0e0a753ecf3df1438a843c5f8f894819ec8d59beaefeda2d8",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8ub5Ak9ExomlSwOdSpnqMQzLHzYB5o9Xu97Y3qyEM16x0jXoELtkXBGl618m04MctEAVj00uB21sKJe0aEfC3A=="
+                            "@id": "af71e0028bb9fb1572b04bc6618d6724a54312eafeecd30b909d34cf12c07ec5",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEUhYfGLtKlTHPEZ4NR8nsUpeHHgUHmfyqHUeilTqOBHhhVaC/Hr3CPD8Yn2SS/NQA/BMfCO/ZxK4S22pRRRgkbw=="
                           }
                         ],
                         "serialNumber": "DCM-2026-007-1",
@@ -1315,7 +1423,7 @@
                           "DE*GEF*EMT_DC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.822Z",
+                      "lastChange": "2026-12-20T20:11:43.996Z",
                       "maxPower": 150000,
                       "templateIds": [
                         "DE*GEF*ET_DC"
@@ -1323,18 +1431,18 @@
                     },
                     {
                       "@id": "DE*GEF*E7*2",
-                      "created": "2026-11-27T01:27:58.823Z",
+                      "created": "2026-12-20T20:11:43.997Z",
                       "currentTypes": [
                         "DC"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M7*2",
-                        "created": "2026-11-27T01:27:58.823Z",
-                        "lastChange": "2026-11-27T01:27:58.823Z",
+                        "created": "2026-12-20T20:11:43.997Z",
+                        "lastChange": "2026-12-20T20:11:43.997Z",
                         "publicKeys": [
                           {
-                            "@id": "ad1e7b6ce01527bcdb54bfba243938ab4db32d0696dee72301c65bae880e1c45",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZcRDXY3cSQfXgmC/hKvKrDVQ6c/KW9/3Vb4qsH4X6byRW5NV/+Q+ILssjLbTt5vy2s98v1iKN5I8bNRLfN7bIA=="
+                            "@id": "b5c16a94b23ee6c5dbaec42567424a873ddf36e833cfadfb0310689488e2dff4",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEG0j5PjzJUruR5CT6zuZM3q4gTd3vuGw9eIcWKfyJ7Y8xWOW7WZjfJ++typGVj93DovIuBPhjzNC9nCt9YgqbEA=="
                           }
                         ],
                         "serialNumber": "DCM-2026-007-2",
@@ -1342,15 +1450,15 @@
                           "DE*GEF*EMT_DC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.823Z",
+                      "lastChange": "2026-12-20T20:11:43.997Z",
                       "maxPower": 150000,
                       "templateIds": [
                         "DE*GEF*ET_DC"
                       ]
                     }
                   ],
-                  "created": "2026-11-27T01:27:58.823Z",
-                  "lastChange": "2026-11-27T01:27:58.823Z",
+                  "created": "2026-12-20T20:11:43.997Z",
+                  "lastChange": "2026-12-20T20:11:43.997Z",
                   "templateIds": [
                     "DE*GEF*ST_DC"
                   ]
@@ -1360,18 +1468,18 @@
                   "EVSEs": [
                     {
                       "@id": "DE*GEF*E8*1",
-                      "created": "2026-11-27T01:27:58.824Z",
+                      "created": "2026-12-20T20:11:43.999Z",
                       "currentTypes": [
                         "AC_ThreePhases"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M8*1",
-                        "created": "2026-11-27T01:27:58.824Z",
-                        "lastChange": "2026-11-27T01:27:58.824Z",
+                        "created": "2026-12-20T20:11:43.999Z",
+                        "lastChange": "2026-12-20T20:11:43.999Z",
                         "publicKeys": [
                           {
-                            "@id": "650b891027e6fde5b5592e528b1ac096da9a7ce1e729d2596f900c028262a065",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE7fsSlaEDWAmvPa3fucXBnVIiqVRTG8yfjSlX5pphXj9zuJd4RSXeS1v1Wt9MNZaiZpSwn0IOeuQMPmW1ysahNA=="
+                            "@id": "d66557c1e4cb384216531832b891f61132d84b69eab8f89cb46f74c4616ec145",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAESRmj5Cr8oCt5/VKH2qE8wHIr4iutH4UA4ADBpcZ5Hqt+3l9LQpb9y73yTpjUt67cDmjXAiV+myo4q8GA0QAfIQ=="
                           }
                         ],
                         "serialNumber": "ACM-2026-008-1",
@@ -1379,7 +1487,7 @@
                           "DE*GEF*EMT_AC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.824Z",
+                      "lastChange": "2026-12-20T20:11:43.999Z",
                       "maxPower": 22000,
                       "templateIds": [
                         "DE*GEF*ET_AC"
@@ -1387,18 +1495,18 @@
                     },
                     {
                       "@id": "DE*GEF*E8*2",
-                      "created": "2026-11-27T01:27:58.825Z",
+                      "created": "2026-12-20T20:11:44.000Z",
                       "currentTypes": [
                         "AC_ThreePhases"
                       ],
                       "energyMeter": {
                         "@id": "DE*GEF*M8*2",
-                        "created": "2026-11-27T01:27:58.825Z",
-                        "lastChange": "2026-11-27T01:27:58.825Z",
+                        "created": "2026-12-20T20:11:44.000Z",
+                        "lastChange": "2026-12-20T20:11:44.000Z",
                         "publicKeys": [
                           {
-                            "@id": "1227eee1e659e6648abc3b8883c07780fc0c5e4c62b7cc6532244f428c23dca5",
-                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYamD13y8PEv07gOjOZPrmhOM8rFtcTCdoCFadvi+7cL4W8KEgQmW7tqTYy2mwLk1qZKjGt6Z+Wh/Vhkd8pfq4g=="
+                            "@id": "3ac1bd03da971936af2c5494eee38a78d47d382af3b6a895127e34334074d507",
+                            "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECSvLfyqQ5f/PVJD2cAQOYphAXwqirXpGDIUjiDm8MC008xmFyKyuhe49fynuUrN7sYftkld9r1B0XFrzEBcPzA=="
                           }
                         ],
                         "serialNumber": "ACM-2026-008-2",
@@ -1406,21 +1514,21 @@
                           "DE*GEF*EMT_AC"
                         ]
                       },
-                      "lastChange": "2026-11-27T01:27:58.825Z",
+                      "lastChange": "2026-12-20T20:11:44.000Z",
                       "maxPower": 22000,
                       "templateIds": [
                         "DE*GEF*ET_AC"
                       ]
                     }
                   ],
-                  "created": "2026-11-27T01:27:58.825Z",
-                  "lastChange": "2026-11-27T01:27:58.825Z",
+                  "created": "2026-12-20T20:11:44.000Z",
+                  "lastChange": "2026-12-20T20:11:44.000Z",
                   "templateIds": [
                     "DE*GEF*ST_AC"
                   ]
                 }
               ],
-              "created": "2026-11-27T01:27:58.825Z",
+              "created": "2026-12-20T20:11:44.001Z",
               "geoLocation": {
                 "lat": 50.9105,
                 "lng": 11.5555
@@ -1436,13 +1544,13 @@
             "json",
             "sha256",
             "hex",
-            "c6109a3a0d44b4b3961e4875d575efb0593cc45d276282cd8afd2aef6b6efd1b"
+            "a6e5fe59edd1776070e81c4430ad8ea4ccd396c78a7ccf55a9c987aeb8d39215"
           ],
           [
             "cbor",
             "sha256",
             "hex",
-            "f0af3e456e4cdc48207b1519fc26025c748dc76d47abf94d7613a6960e06b721"
+            "f9e478d9f35bda55c8ad596b9aca6a945caa940f83d523054cd4e258dd5e97f1"
           ]
         ],
         "afterETags": [
@@ -1450,13 +1558,13 @@
             "json",
             "sha256",
             "hex",
-            "266080c89cdf0a8003174b4df39a20304c7b3791d4ad3a98dff5a6851c9cf46f"
+            "f65f12635f93650c6d9e3cc0088c834ec19ee8032d23779fde4f2d009847e2cc"
           ],
           [
             "cbor",
             "sha256",
             "hex",
-            "885664326fa0f4125cb701e9858b57d835c1d6a8989b6107e45417811bcfe3a1"
+            "7ef2824230c73f430fb6e7e60e665f5a7583d9d2a361b7c56cd69342a7f474fa"
           ]
         ]
       },
@@ -1464,26 +1572,35 @@
         {
           "role": "roamingNetworkOperator",
           "signer": "OCC",
-          "signedAt": "2026-11-27T01:27:58.856Z",
+          "signedAt": "2026-12-20T20:11:44.022Z",
+          "changeSetSignatures": [
+            "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d"
+          ],
           "algorithm": "ES256",
-          "keyId": "2d73b59e5fbf318cdd41cc5d3eb4756ba9e43b1d889883240b42b02368c25d8b",
-          "value": "NS6TmaSGjQjxJd9DaBUlzV8/MCFwUM1mOMY+OqzU2GOmiDHJOhVYDQiofl6QzSVW/yOi4xRf1tQi+rNXQbOfmw=="
+          "keyId": "ea440cefa80e5024eb6fcf5d4b602b148b3268cc0712273b23d4b4a265369338",
+          "value": "49gr5MP5Z+z1SQFDuHypeXuq6lw2OBxRHKVGx1cAJI31P+AvTYuvLoNWFzxfXBORHNPanzGMmB/jEKppR3kN3w=="
         },
         {
           "role": "roamingNetworkOperator",
           "signer": "OCC",
-          "signedAt": "2026-11-27T01:27:58.858Z",
+          "signedAt": "2026-12-20T20:11:44.027Z",
+          "changeSetSignatures": [
+            "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d"
+          ],
           "algorithm": "ES256",
-          "keyId": "4f347606fb618e05d307e546e9085a6c09df07198021cecfb2d7d0c8a4c65332",
-          "value": "qr5mbWgYHzPVEc662Up06dObJsapiNCotdMuKDnLlrpknZxiiEKDOCwvLagiDa4fVdwFjHpZH0/O0pKtIceODQ=="
+          "keyId": "bfc59544780c82e7729b5f50124a5f6e2902d2ae07613cc5292d77df260a4463",
+          "value": "d2FvPTFWWktNSE1YimmM+8f20WSgduDpZn9Qw8ODeNI8BrK3bteMFIb5scS0MotVXCJbw5MqRy8AaUwIebtsYQ=="
         },
         {
           "role": "roamingNetworkOperator",
           "signer": "OCC",
-          "signedAt": "2026-11-27T01:27:58.862Z",
+          "signedAt": "2026-12-20T20:11:44.030Z",
+          "changeSetSignatures": [
+            "b3da2e83a904425eedda297fbda09ddf54330992c2321f8ae3c484cb6f7a8a5d"
+          ],
           "algorithm": "ES256",
-          "keyId": "f1fa1047ee0f54e59adda74d12e94b32fce17e71c874c5f0ae198620e467cfca",
-          "value": "oAjLU55P1LOwXixsrvxR0sejzG9S9truc3fKNOqLX1ekZKrXuXPLydzEZC/Uqz14B0S+zzeJem3PUfgc4Cg7DA=="
+          "keyId": "428cc72c8e07bf3e9ceb6dc49ec0e2730c8e993c2458506e8553bf7d039ce2c1",
+          "value": "LXQOTKAUUWv1RdNhVJylw/fQ3Md/9F3Uzb4EhK30MLDlZEiPFmZMgSdIHy7HlkQlVHDWRXKxA8V7rJDXqowDNw=="
         }
       ]
     }

@@ -22,16 +22,16 @@
         }
       ]
     },
-    "validFrom": "2026-11-27T01:28:05.882Z",
-    "validUntil": "2026-11-27T02:28:05.882Z",
+    "validFrom": "2026-12-20T20:11:50.489Z",
+    "validUntil": "2026-12-20T21:11:50.489Z",
     "sequence": 2,
-    "previous": "026ccab3c40976eff60dfff5095a03629eabca4b55d18d91b66dde7b7d1621d7",
-    "after": "957b3091b5a1ae37befaaf6f180889979fa885bce953fbfd2a0df05c2a8816d8",
+    "previous": "35a12e3e5f65f1789179f0472ff0350c3b75a5ff9164efcc820c3fb32dfd8a99",
+    "after": "d2d331fc74ea10633884f9dabbc9ccf3edcb89f206b6799a976c5433ddfd9758",
     "role": "chargingStationOperator",
     "signer": "DE*GEF",
-    "signedAt": "2026-11-27T01:28:05.882Z",
+    "signedAt": "2026-12-20T20:11:50.489Z",
     "algorithm": "ES256",
-    "keyId": "8f852d4b3d6604a06ad8a0e5238558f8be60bb39af716c1223ecee2e2a91f64f",
-    "value": "ooFiCIJkeRWdvW85sd31z+ax9XlbBA7wSUVO2XNfoP/AaKzy1k2GygW8qFX+fnFliPzxbI+DWwCTMvO2Co9yZg=="
+    "keyId": "8e930bd43328afcd58632038bfa8e09efef9da99dc6cd32d0117450cfcc5ad11",
+    "value": "BAz0maW+H/AQ23f2NhbICLoPHoVqyp/KJnsqKC2p7Z9nWn3oZ0swK2FxbFXOXkUUQ7BiAgCyYycf2w3PXXrjng=="
   }
 ]

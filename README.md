@@ -91,7 +91,7 @@ epochs and price statements fit together.
    anchor, a list of witnesses or a policy among them goes into the settings.
 3. **Demos**:
    - **QA**, the roaming network of the WWCP_POI examples A1 to A16, one recorded run (public data only), the one
-     WWCP_POI.TS vendors (`tests/vectors/csharp-c94c762` today): a roaming network operator whose three holders join one by one (one of
+     WWCP_POI.TS vendors (`tests/vectors/csharp-9634070` today): a roaming network operator whose three holders join one by one (one of
      one, two of two, two of three), the URLs of the copies of the network, one operator with 16 EVSEs,
      manufacturers and their models, transparency software and its certificates, a calibration laboratory, two epochs
      (ECDSA/SHA-256, then ML-DSA/SHA-512), witnesses, price statements, evidence, the QI-Digital papers of a meter, and
@@ -243,7 +243,7 @@ node "D:\Coding\OpenChargingCloud\WWCP_POI_Validator\tools\mock-poi-server.mjs" 
   its manifest; the run and the time it is checked as of are those of `WWCP_POI.TS/tests/at.ts` (`VECTORS_RUN`, `AT`),
   so that running it again after WWCP_POI.TS moved on to a new run follows it. Its package on npm carries no test
   vectors: they are read from a checkout of WWCP_POI.TS next to the validator, at the tag of the release the validator
-  takes (`v0.8.0` today), or from the path given as its argument:
+  takes (`v0.9.0` today), or from the path given as its argument:
 
   ```bash
   node "D:\Coding\OpenChargingCloud\WWCP_POI_Validator\tools\vendor-qa-demo.mjs"
@@ -294,6 +294,8 @@ npm --prefix "D:\Coding\OpenChargingCloud\WWCP_POI_Validator" test
 - `tests/branches.test.js`: the Saale-Unstrut demo: every branch taken, the merge as published, the tips merged by
   the history, the head the quorum backs before the longer branch of one holder, its versions keyed apart; that branch
   alone is the head and an error; a commit refused on it leaves the commits after it untaken and the rest as it is.
+- `tests/parties.test.js`: every party and child array WWCP_POI.TS knows is one the page names, with its keys and the
+  owner of its changes; the calibration laboratory and the certificates of the QA demo in the tree, each with its issuer.
 - `tests/authentication.test.js`: the authentication modes of a pool, each with what its type has, and the channels
   of its secure dynamic QR code.
 - `tests/evTaler.test.js`: of the session of example A16, the station and step 1 verify, with the trust anchor of the
@@ -323,7 +325,7 @@ committed, byte for byte; for the QA and the sessions demo with WWCP_POI.TS chec
 of its release:
 
 - **CI** (`ci.yml`), on every push and pull request: with the release of WWCP_POI.TS `package-lock.json` holds, on
-  Debian 13 with Node 22.18 and 26 (a container on GitHub's Ubuntu runner, as in the rest of this stack), and on
+  Debian 13 with Node 24.11.0, the oldest it runs on, and 26 (a container on GitHub's Ubuntu runner, as in the rest of this stack), and on
   Windows with Node 24.
 - **Nightly** (`nightly.yml`): the same once more, and with WWCP_POI.TS master, built and taken instead of the release. A
   red there means WWCP_POI.TS moved on and the validator has to follow before its next release: adapt it, make the demos

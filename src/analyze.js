@@ -37,7 +37,16 @@ import { plural, yieldToBrowser } from './dom.js';
 const message = (e) => e instanceof Error ? e.message : String(e);
 
 const PARTY_TYPES = new Set([ 'ChargingStationOperator', 'EMobilityProvider', 'GridOperator', 'ParkingOperator', 'ChargingStationManufacturer',
-                              'EnergyMeterManufacturer', 'TransparencySoftwareManufacturer', 'ConformityAssessmentBody' ]);
+                              'EnergyMeterManufacturer', 'TransparencySoftwareManufacturer', 'ConformityAssessmentBody', 'CalibrationLaboratory' ]);
+
+/**
+ * What of a party the roaming network operator states, which vets it, also once the party has keys (4.1): no body declares
+ * itself notified, no laboratory itself accredited.
+ */
+const VETTED_PROPERTIES = {
+    ConformityAssessmentBody:  [ 'notifiedBodyNumber', 'notifiedFor' ],
+    CalibrationLaboratory:     [ 'accreditations' ],
+};
 
 const TARIFF_TYPES = new Set([ 'ChargingTariff', 'ChargingTariffTemplate', 'ChargingTariffGroup', 'ChargingTariffOffer' ]);
 
@@ -45,7 +54,7 @@ const PARTY_CHILDREN = {
     ChargingStationModel:             { parentType: 'ChargingStationManufacturer',       usage: 'models' },
     EnergyMeterModel:                 { parentType: 'EnergyMeterManufacturer',           usage: 'models' },
     TransparencySoftware:             { parentType: 'TransparencySoftwareManufacturer',  usage: 'software' },
-    TransparencySoftwareCertificate:  { parentType: 'ConformityAssessmentBody',          usage: 'certificates' },
+    ConformityCertificate:            { parentType: 'ConformityAssessmentBody',          usage: 'certificates' },
 };
 
 
@@ -59,6 +68,9 @@ export function ownerOfChange(change, before) {
 
     if (change.entityType === 'RoamingNetworkOperator' || change.entityType === 'RoamingNetwork')
         return { type: 'RoamingNetworkOperator', id: before?.operator?.id, keys: [ 'identityKeys', 'minConsensus' ].includes(change.propertyName) ? 'identity keys' : 'signing keys', usage: 'party' };
+
+    if (VETTED_PROPERTIES[change.entityType]?.includes(change.propertyName))
+        return { type: 'RoamingNetworkOperator', id: before?.operator?.id, keys: 'signing keys', usage: 'party', note: 'vets it' };
 
     // The EV Taler merchant of a charging station operator and its web payment page by a key that may sign 'payments':
     // whoever changes them redirects the payments of every station (EVTaler.md 4.4, "Web payment page").
@@ -292,6 +304,7 @@ const PARTY_ARRAYS = {
     EnergyMeterManufacturer:           'energyMeterManufacturers',
     TransparencySoftwareManufacturer:  'transparencySoftwareManufacturers',
     ConformityAssessmentBody:          'conformityAssessmentBodies',
+    CalibrationLaboratory:             'calibrationLaboratories',
 };
 
 

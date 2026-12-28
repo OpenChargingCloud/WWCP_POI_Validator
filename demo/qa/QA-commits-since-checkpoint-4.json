@@ -1,6 +1,6 @@
 [
   {
-    "@id": "b3072d230b9baa8ca1278afd412c30a7beaa690c57c3f143c27830a14e22abc4",
+    "@id": "ec7a24d2746af89a1aa235503a54e21cc5cde2f660c3a4cf3769f9acf9b5091f",
     "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/commit/v3",
     "roamingNetworkId": "QA",
     "revision": 16,
@@ -9,36 +9,36 @@
         "json",
         "sha256",
         "hex",
-        "e3d1fea7223bbda6d4f7eeff475840efc9e402cda4d503e5723d60ddc10b0828"
+        "7dd58de5a42590d58621fdf21bf6b6b88d11cf247d975194d5c10b4bae013b1a"
       ],
       [
         "cbor",
         "sha256",
         "hex",
-        "c105a811a21516bc41492efaca12ab3521054543b4d2ded392d990ffaeb10594"
+        "34916f98f967e1d7d4bacef5495586b2d2570e89913e105c1703894c4c9d2de9"
       ],
       [
         "effectiveTree",
         "sha256",
         "hex",
-        "27ab53f037eb2efb5ff73e73aff97f53dbf59228370ada48395530192d271920"
+        "9c643de33f6617f4fb1722c6ec55c33ae32052850f22d36570aa467e763f6277"
       ]
     ],
     "parentIds": [
-      "41e55591b2f0c1ea01c7192be2d588effe3986cd90b2c86ee14a4c26cf6d433a"
+      "23d367ac94b47ec0d24366e0b96d76ee6816bc4ff8bd6fb5fd20722d4bf66f6e"
     ],
     "changeSet": {
-      "@id": "1afd3b00e9c3d3043e9e2d2a8d9ab53e1d5d686ef910e9f6fa3ccb670e78047b",
+      "@id": "eebb5a6a7d1908fd47b22183fcdca396766ce3c078d9bfa8b3f70f96adcda042",
       "roamingNetworkId": "QA",
-      "createdAt": "2026-11-27T01:28:05.968Z",
+      "createdAt": "2026-12-20T20:11:50.558Z",
       "description": {
         "en": "The DC charging tariff: 0.72 €/kWh"
       },
       "signatures": [
         {
           "algorithm": "ES256",
-          "keyId": "8f852d4b3d6604a06ad8a0e5238558f8be60bb39af716c1223ecee2e2a91f64f",
-          "value": "wDytuQrvvjZgoGEIr4rTggYTa6kWmwDTKA6QsUKqpShhLl8ENpcDmQE9avaiI7izqf6/BwLI6YZiik4nFqCh4A=="
+          "keyId": "8e930bd43328afcd58632038bfa8e09efef9da99dc6cd32d0117450cfcc5ad11",
+          "value": "RSnVF6knf4ZxWWdMl7R9uB+IsW1CpNE9x8SeaiPOrY5GoqLOJeTH5IqygVX7V/wwnG2iThvnw6+fZz2ThfT/7g=="
         }
       ],
       "changes": [
@@ -76,13 +76,13 @@
           "json",
           "sha256",
           "hex",
-          "231c4bf6c284809fd532a4c396f628f98c2102049ecfe72ccef50890af62719f"
+          "eeeb5d893c7900a78bdf88ea0ef30ec9874f5f9ff8ef0879470758e8b410f520"
         ],
         [
           "cbor",
           "sha256",
           "hex",
-          "83ac296b81d88bb01a0810844ae75770284ba15a0da0901e45fea39bb7883edf"
+          "201e283345d07a9c94c244c2bc28297c190c193dc534c711c133e532ac0aa920"
         ]
       ],
       "afterETags": [
@@ -90,13 +90,13 @@
           "json",
           "sha256",
           "hex",
-          "e3d1fea7223bbda6d4f7eeff475840efc9e402cda4d503e5723d60ddc10b0828"
+          "7dd58de5a42590d58621fdf21bf6b6b88d11cf247d975194d5c10b4bae013b1a"
         ],
         [
           "cbor",
           "sha256",
           "hex",
-          "c105a811a21516bc41492efaca12ab3521054543b4d2ded392d990ffaeb10594"
+          "34916f98f967e1d7d4bacef5495586b2d2570e89913e105c1703894c4c9d2de9"
         ]
       ]
     },
@@ -104,26 +104,35 @@
       {
         "role": "roamingNetworkOperator",
         "signer": "OCC",
-        "signedAt": "2026-11-27T01:28:05.998Z",
+        "signedAt": "2026-12-20T20:11:50.576Z",
+        "changeSetSignatures": [
+          "8e930bd43328afcd58632038bfa8e09efef9da99dc6cd32d0117450cfcc5ad11"
+        ],
         "algorithm": "ES256",
-        "keyId": "2d73b59e5fbf318cdd41cc5d3eb4756ba9e43b1d889883240b42b02368c25d8b",
-        "value": "v/odIlBreHxZIbMNvrIA3z1hAmvnZzjwv1sepKuSCfg9XtrsR/+hcM+siLHY5mp5/+j5pPsDDJMJ1OaV//hU9Q=="
+        "keyId": "ea440cefa80e5024eb6fcf5d4b602b148b3268cc0712273b23d4b4a265369338",
+        "value": "zti7ecKLWS//x4/PsOk9PbKbNa+voactR5M8sPpw99lMZcLbWWxWssOeHuVXAqFpYmkUB/EC3bfhw4VZr7Jj9A=="
       },
       {
         "role": "roamingNetworkOperator",
         "signer": "OCC",
-        "signedAt": "2026-11-27T01:28:06.003Z",
+        "signedAt": "2026-12-20T20:11:50.579Z",
+        "changeSetSignatures": [
+          "8e930bd43328afcd58632038bfa8e09efef9da99dc6cd32d0117450cfcc5ad11"
+        ],
         "algorithm": "ES256",
-        "keyId": "4f347606fb618e05d307e546e9085a6c09df07198021cecfb2d7d0c8a4c65332",
-        "value": "3nhiMzPRadRtil0/TfKaRQNJopH0j52ES3+sQmYyQ9Y/9kqwji0u7/dHnQpa5mk6uLDEWyuGLzN1c6l62ObL6Q=="
+        "keyId": "bfc59544780c82e7729b5f50124a5f6e2902d2ae07613cc5292d77df260a4463",
+        "value": "Zo+ZvHvpWdgUVQNgRRmwAyaHjreGI8V7hU1kb9dSZ94fJKg42LvGmLk0QCOAxBKtwWlOBzIBjBcd4YEjqagbDA=="
       },
       {
         "role": "roamingNetworkOperator",
         "signer": "OCC",
-        "signedAt": "2026-11-27T01:28:06.007Z",
+        "signedAt": "2026-12-20T20:11:50.582Z",
+        "changeSetSignatures": [
+          "8e930bd43328afcd58632038bfa8e09efef9da99dc6cd32d0117450cfcc5ad11"
+        ],
         "algorithm": "ES256",
-        "keyId": "f1fa1047ee0f54e59adda74d12e94b32fce17e71c874c5f0ae198620e467cfca",
-        "value": "TzHyBO3SFYRWLuARwkinvSNLStkTtgLdhY9MyLq9njUeZalBD5gTa1XUvNRYh/4Nhc+WVcHIHVSjVkO63lwnkA=="
+        "keyId": "428cc72c8e07bf3e9ceb6dc49ec0e2730c8e993c2458506e8553bf7d039ce2c1",
+        "value": "8rnkWlrxT9Q2/ZrBhQ0/owDWHEQtBMsoRhmH6+ZwkYv2/xjNE6PIAVPQcj3UZd45SMEYNvKdf9NtWbhCIinG4A=="
       }
     ]
   }

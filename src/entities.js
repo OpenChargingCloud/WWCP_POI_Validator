@@ -21,6 +21,7 @@ export const ARRAY_TYPES = {
     energyMeterManufacturers:           'EnergyMeterManufacturer',
     transparencySoftwareManufacturers:  'TransparencySoftwareManufacturer',
     conformityAssessmentBodies:         'ConformityAssessmentBody',
+    calibrationLaboratories:            'CalibrationLaboratory',
     chargingPools:                      'ChargingPool',
     chargingStations:                   'ChargingStation',
     EVSEs:                              'EVSE',
@@ -46,7 +47,7 @@ export const ARRAY_TYPES = {
     chargingStationModels:              'ChargingStationModel',
     energyMeterModels:                  'EnergyMeterModel',
     transparencySoftware:               'TransparencySoftware',
-    transparencySoftwareCertificates:   'TransparencySoftwareCertificate',
+    certificates:                       'ConformityCertificate',
 };
 
 /** How the arrays are shown in the tree: the infrastructure first, templates and groups after. */
@@ -59,6 +60,7 @@ export const ARRAY_LABELS = {
     energyMeterManufacturers:           'Energy meter manufacturers',
     transparencySoftwareManufacturers:  'Transparency software manufacturers',
     conformityAssessmentBodies:         'Conformity assessment bodies',
+    calibrationLaboratories:            'Calibration laboratories',
     chargingPools:                      'Charging pools',
     chargingStations:                   'Charging stations',
     EVSEs:                              'EVSEs',
@@ -84,7 +86,7 @@ export const ARRAY_LABELS = {
     chargingStationModels:              'Models',
     energyMeterModels:                  'Models',
     transparencySoftware:               'Releases',
-    transparencySoftwareCertificates:   'Certificates',
+    certificates:                       'Certificates',
 };
 
 const KIND_OF_TYPE = {

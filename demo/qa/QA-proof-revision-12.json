@@ -1,26 +1,26 @@
 {
   "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/checkpointProof/v1",
-  "checkpointId": "80ac68cb73be3bc3fd51bf7ba316adf090e2814b580f15ac061cd474a7762955",
+  "checkpointId": "990565225016afc84501d1b523b95698e66b6366a0d04743b7153a48839c77c7",
   "leaf": {
-    "commitId": "0d8a63a25b55674057b268767a293347c87b1c6568d28cb387ec0ef6315695e4",
+    "commitId": "03cca1e4876bbea9fc832fa0a6a183974778540ee3da47f2d2a5f1acfbccbb3b",
     "eTags": [
       [
         "json",
         "sha256",
         "hex",
-        "5f0f8b27165c4429a929a3f52f5931499ae44e8a2932e0c19e81f5db44f769f9"
+        "8c6a780e5e8f274ad469cb27f5de885e022cb70529cbac2b7212d01ac28b0e8f"
       ],
       [
         "cbor",
         "sha256",
         "hex",
-        "988f625e27cfd7d5de58aa9bb102dabe2c42783d24ee98c6765cd5a9e55e3217"
+        "98983c24fffee1ecfa12858a6f8f33b74efbafae77c4e44f6d0c90b8b3a1ec42"
       ],
       [
         "effectiveTree",
         "sha256",
         "hex",
-        "51b1cbdab8ca89b7862d8ff73235cf6733e7f881712c3af655d8dc5deb57b350"
+        "633aebc6f8958dfa8c8d80094ef5bf06ad31f84464746639defefaff2523b393"
       ]
     ],
     "revision": 12

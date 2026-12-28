@@ -18,6 +18,7 @@ export const PARTY_TYPES = {
     energyMeterManufacturers:           'EnergyMeterManufacturer',
     transparencySoftwareManufacturers:  'TransparencySoftwareManufacturer',
     conformityAssessmentBodies:         'ConformityAssessmentBody',
+    calibrationLaboratories:            'CalibrationLaboratory',
 };
 
 export const PARTY_LABELS = {
@@ -30,6 +31,7 @@ export const PARTY_LABELS = {
     EnergyMeterManufacturer:            'energy meter manufacturer',
     TransparencySoftwareManufacturer:   'transparency software manufacturer',
     ConformityAssessmentBody:           'conformity assessment body',
+    CalibrationLaboratory:              'calibration laboratory',
     Witness:                            'witness',
 };
 

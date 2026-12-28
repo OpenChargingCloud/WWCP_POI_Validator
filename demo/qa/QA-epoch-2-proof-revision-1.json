@@ -1,26 +1,26 @@
 {
   "@context": "https://open.charging.cloud/contexts/wwcp/roamingNetwork/checkpointProof/v1",
-  "checkpointId": "8f5497e70dceb683d2d6dce5d283d22eff42080d511056dfc7dd046dd2903e35c9ebaea93ad61801b88aa1ae423c1d4069ec0d23d4aa4291fab70a770d215fd6",
+  "checkpointId": "d46527137f51d0ed38a61358531a9c6e0c816d21444b1fa05b6fbafbb42d01c3af53995dd3a553f422edbb57b419d81b10c049d7b8169dc348047084d8fa90d6",
   "leaf": {
-    "commitId": "df7a04d854d1cd962d75278e0c6b526b99f9fca1036f95a4a89b812207907eeb938a56469909b6e0ee462644ac1b06a9e27eb586437fac5e3a0cf51fdb3139e6",
+    "commitId": "5893f83fbfe8db39fe31cf8abaddfd4f4c325a603d470a3a3f332fc6dcdbc4c0689f25dd7753861da21ff0a384dce86d295d0bcaa9d8edc5cfada0cc6005a73d",
     "eTags": [
       [
         "json",
         "sha256",
         "hex",
-        "89bc2983c6a15fe63e400b5b478ad511829eba7025fff574f1c49f761391f5e6"
+        "a8eef423d80e78b5a44b060b338e43693378ae4b80b95f20bcefb5a36108aa1e"
       ],
       [
         "cbor",
         "sha256",
         "hex",
-        "8b3ae8499453c146abc20f29fc90ca0003216527d46cea42a0e74047fbca2524"
+        "cea0989a9e02dcf5a2e63e4e91c22a1c5fcf76cb1ab44bcabf362deacf761e0a"
       ],
       [
         "effectiveTree",
         "sha256",
         "hex",
-        "97cf741037125e753f1e65b0dd8100a4fee6e74d6a25cbfbdd75e667d5132832"
+        "fd9c82c74e615bc51e5892f81eb0c85658a9209fe7112a4b76636262a018924c"
       ]
     ],
     "revision": 1
@@ -28,7 +28,7 @@
   "@index": 1,
   "@size": 3,
   "@auditPath": [
-    "945e8067b39cc7cebe47e601d4d255b1411cbb6778b5bf2b121f23508e76673e3394596095145844475439855fb6e38571068b144fcedf5551ff11760a9be85a",
-    "6472d21b4615fc0ad53f6afea4a5ecf61502fbed5ff1fef072543a4e2213a401c497beaa719083dca2ed6c77f794f007c1ffff663c387a26a37d30e9171634d3"
+    "b419e310194bf40b87aa3f686ad4ea72874ea78fd41db40b69f8a1c852d041b029836fb343fd167731f4476efab6156d911ab39f7b8b7c275c3ca7a08d850898",
+    "0359ce93990895f3406f6f028d42c8d5dc69f2d4c385644d76348fae7c52a9af0095435914fbe278ddfc6daf511c381cd8282bb04748b427e98cfa9775f8d2bf"
   ]
 }
