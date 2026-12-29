@@ -11,7 +11,7 @@ const poiVersion      = require('@open-charging-cloud/wwcp-poi/package.json').ve
 module.exports = {
 
     mode:    'production',
-    entry:   './src/main.js',
+    entry:   './src/index.js',
     target:  ['web', 'es2022'],
     devtool: false,
 

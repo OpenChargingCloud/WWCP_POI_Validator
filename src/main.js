@@ -14,8 +14,8 @@
 
 import { TrustAnchor }                                     from '@open-charging-cloud/wwcp-poi';
 
-import { analyze }                                         from './analyze.js';
 import { DocumentPool }                                    from './documents.js';
+import { AnalysisRunner, Superseded }                      from './runner.js';
 import { DEMOS, loadDemo, loadDemoManifest, loadFiles, loadFromServers } from './sources.js';
 import { $, button, clear, formatTime, h, shortId }        from './dom.js';
 
@@ -43,7 +43,6 @@ const state = {
     report:     undefined,
     manifest:   undefined,
     tab:        'primer',
-    running:    false,
     /** The identity keys of the trust anchor the user does not trust; every other one is trusted. */
     untrusted:  new Set(),
     /** What each view shows, kept while switching tabs. */
@@ -55,6 +54,12 @@ const state = {
         document:     undefined,
     },
 };
+
+
+// The analysis runs in a worker of this very script (index.js); where the browser gives none, e.g. a page opened as a file,
+// in the page.
+const scriptURL = document.querySelector('script[src$="validator.js"]')?.src;
+const runner    = new AnalysisRunner(() => scriptURL === undefined ? undefined : new Worker(scriptURL));
 
 
 //  ------------------------------------------------------------------
@@ -181,18 +186,22 @@ function renderTrustedKeys() {
 //  Running the analysis
 //  ------------------------------------------------------------------
 
+/** Ends the analysis under way, if there is one, and what the page shows of it. */
+function cancelRun() {
+    runner.cancel();
+    setProgress(undefined);
+    document.body.classList.remove('busy');
+}
+
+/** Checks the documents with the settings, instead of the analysis under way; false where another one took its place. */
 async function run() {
 
-    if (state.running)
-        return;
+    cancelRun();
 
     if (state.pool.size === 0 && $('trustAnchor').value.trim() === '') {
         setStatus('idle', 'Pick a demo, give a trust anchor, or drop documents.');
-        return;
+        return true;
     }
-
-    state.running = true;
-    document.body.classList.add('busy');
 
     let witnesses;
     let publicationPolicy;
@@ -202,9 +211,7 @@ async function run() {
     }
     catch (e) {
         setStatus('error', `The trusted witnesses are no JSON: ${e.message}`);
-        state.running = false;
-        document.body.classList.remove('busy');
-        return;
+        return true;
     }
 
     try {
@@ -212,20 +219,19 @@ async function run() {
     }
     catch (e) {
         setStatus('error', `The policy of the witnesses of price publications is no JSON: ${e.message}`);
-        state.running = false;
-        document.body.classList.remove('busy');
-        return;
+        return true;
     }
 
     const anchor = trustAnchorOf($('trustAnchor').value);
 
     const started = performance.now();
 
+    document.body.classList.add('busy');
+    setProgress(0.02);
+
     try {
 
-        setProgress(0.02);
-
-        const report = await analyze(state.pool, {
+        const report = await runner.run(state.pool, {
             trustAnchorText:    $('trustAnchor').value,
             at:                 verificationTime(),
             witnesses,
@@ -264,19 +270,22 @@ async function run() {
 
     }
     catch (e) {
+        // What the page shows now is of the analysis that took its place, or of none.
+        if (e instanceof Superseded)
+            return false;
         console.error(e);
         setStatus('error', `The analysis failed: ${e instanceof Error ? e.message : String(e)}`);
     }
-    finally {
-        setProgress(undefined);
-        state.running = false;
-        document.body.classList.remove('busy');
-    }
+
+    setProgress(undefined);
+    document.body.classList.remove('busy');
+    return true;
 
 }
 
 
 function reset() {
+    cancelRun();
     state.pool     = new DocumentPool();
     state.report   = undefined;
     state.manifest = undefined;
@@ -307,8 +316,16 @@ async function startDemo(manifest) {
     setStatus('working', `Loading the demo ${manifest.title} …`);
     setProgress(0.02);
 
-    await loadDemo(manifest, state.pool, (text, fraction) => { setStatus('working', text); setProgress(fraction); });
-    await run();
+    // The user may have picked something else meanwhile: then these documents are of a pool no longer shown.
+    const pool = state.pool;
+    await loadDemo(manifest, pool, (text, fraction) => {
+        if (state.pool === pool) {
+            setStatus('working', text);
+            setProgress(fraction);
+        }
+    });
+    if (state.pool === pool)
+        await run();
 
 }
 
@@ -325,15 +342,20 @@ async function startServers() {
     $('atMode').value = 'now';
     updateSettingsSummary();
 
+    const pool       = state.pool;
     const stationIds = $('stationIds').value.split(/[\s,;]+/).map(id => id.trim()).filter(Boolean);
 
     try {
         setProgress(0.02);
-        const { server } = await loadFromServers(text, state.pool, { stationIds, onProgress: (line) => setStatus('working', line) });
+        const { server } = await loadFromServers(text, pool, { stationIds, onProgress: (line) => { if (state.pool === pool) setStatus('working', line); } });
+        if (state.pool !== pool)
+            return;
         setStatus('working', `Loaded ${state.pool.size} documents from ${server} …`);
         await run();
     }
     catch (e) {
+        if (state.pool !== pool)
+            return;
         setProgress(undefined);
         setStatus('error', e instanceof Error ? e.message : String(e));
         if (state.pool.size > 0) {
@@ -349,7 +371,10 @@ async function addFiles(files) {
     if (files.length === 0)
         return;
 
-    const added = await loadFiles(files, state.pool);
+    const pool  = state.pool;
+    const added = await loadFiles(files, pool);
+    if (state.pool !== pool)
+        return;
 
     // A trust anchor, a list of witnesses or a policy of witnesses among them is configuration: it goes where the user would
     // have put it.
@@ -430,8 +455,8 @@ const actions = {
     },
     async replaceDocument(document, text) {
         state.pool.replaceText(document, text);
-        await run();
-        switchTab('overview');
+        if (await run())
+            switchTab('overview');
     },
     /** Takes the trust anchor a charging session brings into the settings: the user decides to, it never does by itself. */
     async useTrustAnchor(text) {

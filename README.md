@@ -192,6 +192,10 @@ HTTP, not opened as a file; for example:
 npx --yes http-server "D:\Coding\OpenChargingCloud\WWCP_POI_Validator\dist" -p 8138 -c-1
 ```
 
+The analysis runs in a worker, so that the page stays responsive meanwhile, and a new one takes the place of the one under
+way. `validator.js` is the script of both, the library is loaded once. A Content-Security-Policy has to allow it:
+`worker-src 'self'`. Where the browser gives no worker, e.g. for a page opened as a file, the page makes the analysis itself.
+
 The map loads its tiles from OpenStreetMap; nothing else leaves the browser.
 
 To try the validator with a WWCP_POI.TS not yet released, build a checkout of it and take that one instead, without
@@ -296,6 +300,9 @@ npm --prefix "D:\Coding\OpenChargingCloud\WWCP_POI_Validator" test
   alone is the head and an error; a commit refused on it leaves the commits after it untaken and the rest as it is.
 - `tests/parties.test.js`: every party and child array WWCP_POI.TS knows is one the page names, with its keys and the
   owner of its changes; the calibration laboratory and the certificates of the QA demo in the tree, each with its issuer.
+- `tests/transfer.test.js`: the report of every demo arrives from the worker as it was made, all its values and classes; a
+  red here for an object of a class unknown means `src/transfer.js` has to name it.
+- `tests/runner.test.js`: the analysis in a worker, a new run ending the one before, and in the page where there is none.
 - `tests/authentication.test.js`: the authentication modes of a pool, each with what its type has, and the channels
   of its secure dynamic QR code.
 - `tests/evTaler.test.js`: of the session of example A16, the station and step 1 verify, with the trust anchor of the
@@ -337,7 +344,11 @@ of its release:
 
 | File | |
 |---|---|
+| `src/index.js` | the script of the page and of its worker: each takes its own part |
 | `src/main.js` | the page: sources, settings, tabs |
+| `src/runner.js` | runs the analysis for the page: in the worker, one at a time, or in the page where there is none |
+| `src/worker.js` | the analysis in the worker |
+| `src/transfer.js` | the way of a report from the worker to the page, which keeps its classes |
 | `src/sources.js` | the demos, dropped files, and the servers of a trust anchor (POI_API) |
 | `src/documents.js` | what a document is, from its context or its shape; the pool of all documents |
 | `src/analyze.js` | the analysis with WWCP_POI.TS: trust, history, checkpoints, epochs, proofs, prices, evidence, archive |
