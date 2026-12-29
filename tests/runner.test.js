@@ -68,7 +68,7 @@ function demo(id) {
     return { pool, settings: settingsOf(manifest) };
 }
 
-const EMPTY = { level: 'info', commits: 0, checkpoints: 0, errors: 0, warnings: 0 };
+const EMPTY = { level: 'info', commits: 0, checkpoints: 0, errors: 0, warnings: 0, unchecked: 0 };
 
 
 test('In a worker: the report of the demo, its progress, and the worker kept for the next run', async (t) => {

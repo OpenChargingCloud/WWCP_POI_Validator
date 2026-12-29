@@ -20,7 +20,7 @@ test('QA: the roaming network of the WWCP_POI examples A1 to A16 verifies', asyn
 
     assert.deepEqual(summary.errors,   []);
     assert.deepEqual(summary.warnings, []);
-    assert.deepEqual(summary.verdict,  { level: 'ok', commits: 29, checkpoints: 8, errors: 0, warnings: 0 });
+    assert.deepEqual(summary.verdict,  { level: 'ok', commits: 29, checkpoints: 8, errors: 0, warnings: 0, unchecked: 0 });
     assert.equal(summary.anchor, 'pinned');
     assert.deepEqual(summary.head, { epoch: 2, revision: 11 });
 
@@ -107,7 +107,7 @@ test('QA: with the trust anchor of the ML-DSA keys of epoch 2, the history is an
     // As with the trust anchor of the genesis: everything verifies.
     assert.deepEqual(summary.errors,   []);
     assert.deepEqual(summary.warnings, []);
-    assert.deepEqual(summary.verdict,  { level: 'ok', commits: 29, checkpoints: 8, errors: 0, warnings: 0 });
+    assert.deepEqual(summary.verdict,  { level: 'ok', commits: 29, checkpoints: 8, errors: 0, warnings: 0, unchecked: 0 });
     assert.deepEqual(summary.proofs,   [ true, true, true, true, true ]);
     assert.ok(report.proofs.every(result => result.basis === 'pinned'));
 
@@ -144,7 +144,7 @@ test('QA: with the trust anchor of its genesis, of AlphaOrg alone, the history i
     // keys of epoch 2. Everything verifies, the proofs of today among it.
     assert.deepEqual(summary.errors,   []);
     assert.deepEqual(summary.warnings, []);
-    assert.deepEqual(summary.verdict,  { level: 'ok', commits: 29, checkpoints: 8, errors: 0, warnings: 0 });
+    assert.deepEqual(summary.verdict,  { level: 'ok', commits: 29, checkpoints: 8, errors: 0, warnings: 0, unchecked: 0 });
     assert.deepEqual(summary.proofs,   [ true, true, true, true, true ]);
 
     const followed = report.epochs[0].steps.filter(step => step.trustFollowed !== undefined).slice(0, 2);
@@ -174,7 +174,7 @@ test('Thuringia: the generated test network verifies', async () => {
 
     assert.deepEqual(summary.errors,   []);
     assert.deepEqual(summary.warnings, []);
-    assert.deepEqual(summary.verdict,  { level: 'ok', commits: 27, checkpoints: 4, errors: 0, warnings: 0 });
+    assert.deepEqual(summary.verdict,  { level: 'ok', commits: 27, checkpoints: 4, errors: 0, warnings: 0, unchecked: 0 });
     assert.equal(summary.anchor, 'pinned');
     assert.deepEqual(summary.head, { epoch: 1, revision: 27 });
     assert.deepEqual(summary.epochs, [ { number: 1, commits: 27, checkpoints: 4, notTaken: 0 } ]);

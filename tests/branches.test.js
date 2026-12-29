@@ -28,7 +28,7 @@ test('Branches: every branch is taken, and the head is the merge the quorum back
     const epoch   = report.epochs[0];
 
     assert.deepEqual(summary.errors, []);
-    assert.deepEqual(summary.verdict, { level: 'warn', commits: 13, checkpoints: 1, errors: 0, warnings: 1 });
+    assert.deepEqual(summary.verdict, { level: 'warn', commits: 13, checkpoints: 1, errors: 0, warnings: 1, unchecked: 0 });
     assert.deepEqual(summary.head, { epoch: 1, revision: 6 });
     assert.deepEqual(summary.epochs, [ { number: 1, commits: 13, checkpoints: 1, notTaken: 0 } ]);
 

@@ -88,7 +88,8 @@ epochs and price statements fit together.
 2. **Documents** dropped onto the page: snapshots, commits, checkpoints, archive segments, station proofs, price
    statements, attestations, evidence, charging sessions, QI-Digital documents, a list of trusted witnesses, a policy of
    the witnesses of price publications. What a document is follows from its JSON-LD context, or from its shape. A trust
-   anchor, a list of witnesses or a policy among them goes into the settings.
+   anchor, a list of witnesses or a policy among them goes into the settings. A document nothing was checked of — of a
+   kind the validator does not know or does not check, no JSON, or not loaded — is named in the verdict, with the reason.
 3. **Demos**:
    - **QA**, the roaming network of the WWCP_POI examples A1 to A16, one recorded run (public data only), the one
      WWCP_POI.TS vendors (`tests/vectors/csharp-9634070` today): a roaming network operator whose three holders join one by one (one of
@@ -315,6 +316,11 @@ npm --prefix "D:\Coding\OpenChargingCloud\WWCP_POI_Validator" test
   does it: a change set (its commit is refused, the commits after it are not taken), a signature of the operator, a
   witness signature removed, no trust anchor, a price statement among the current ones and in the list a checkpoint
   names.
+- `tests/attestations.test.js`: an attestation that does not hold is an error in the verdict; one of a commit the history
+  did not take, in another role or of a single entity is a warning, as not checked; one that only expired is neither.
+- `tests/unchecked.test.js`: a document the validator can not check is named and keeps the verdict from saying that
+  everything holds; charging station, offer and absence proofs told apart by what they give, the latter two not checked
+  yet.
 - `tests/servers.test.js`: *Load from its servers* against `tools/mock-poi-server.mjs`, the key statements it serves
   among it, and how it waits on 429.
 - `tests/keyStatements.test.js`: the key statements of the QA demo followed from each of its trust anchors; one the

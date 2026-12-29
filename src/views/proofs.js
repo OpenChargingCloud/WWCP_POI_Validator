@@ -506,7 +506,8 @@ function attestationTable(report) {
             h('td', 'small', attestation ? formatTime(attestation.signedAt) : '—'),
             h('td', 'small', attestation?.validUntil ? formatTime(attestation.validUntil) : '—'),
             h('td', null, result.validNow === true ? badge('valid', 'ok') : result.validNow === false ? badge('expired', 'warn') : '—'),
-            h('td', null, result.ok ? badge('signature valid, root matches', 'ok') : badge('refused', 'error', result.error), result.ok ? null : h('div', 'check-detail', result.error))));
+            h('td', null, result.ok ? badge('signature valid, root matches', 'ok') : result.unchecked ? badge('not checked', 'warn') : badge('refused', 'error', result.error),
+                          result.ok ? null : h('div', 'check-detail', result.unchecked ?? result.error))));
     }
     table.append(body);
     return h('div', null, table, h('p', 'note', 'An attestation states that a version is the one its signer has, at a point in time, by the root of its effective tree; it is fresh for minutes (8.5). A proof embeds those it was made for.'));

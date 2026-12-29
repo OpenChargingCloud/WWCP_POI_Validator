@@ -31,6 +31,7 @@ import { webPaymentPageOf } from './payments.js';
 import { authenticationModesOf, secureDynamicQRCodeOf } from './authentication.js';
 import { analyzeEVTalerEvidence } from './evTaler.js';
 import { observeVersions } from './journal.js';
+import { whyNotChecked } from './documents.js';
 import { plural, yieldToBrowser } from './dom.js';
 
 
@@ -480,6 +481,7 @@ export async function analyze(pool, settings, onProgress = () => {}) {
         qiDigital:         [],
         runtime:           [],
         looseCommits:      [],
+        unchecked:         [],
         issues,
     };
 
@@ -1438,6 +1440,18 @@ export async function analyze(pool, settings, onProgress = () => {}) {
     }
     report.followedAnchor = followedAnchor;
 
+    /** The trust in the operator of a version: from the trust anchor, or from the identity keys the history followed it to. */
+    const trustInVersion = (network) => {
+        try {
+            return OperatorTrust.of(anchor ?? trustOnFirstUse(network), network, at);
+        }
+        catch (e) {
+            if (followedAnchor === undefined)
+                throw e;
+            return OperatorTrust.of(followedAnchor, network, at);
+        }
+    };
+
     const proofAnchor = anchor ?? (report.head ? trustOnFirstUse(report.head.version.network) : undefined);
 
     // Whether the user trusts only some of the identity keys of the trust anchor: then proofs are checked as an app checks
@@ -1734,20 +1748,42 @@ export async function analyze(pool, settings, onProgress = () => {}) {
         }
     }
 
+    // Why nothing of a document could be checked, though the analysis takes documents of its kind.
+    const notCheckable = new Map();
+
+    // Attestations (8.5). One that does not hold is an error. One nothing here can tell of, as of a commit the history did
+    // not take, is neither: its `ok` stays undefined, and it is a warning.
     for (const document of pool.ofType('attestations', 'attestation')) {
-        const list = document.type === 'attestation' ? [ document.json ] : isArray(document.json) ? document.json : get(document.json, 'attestations');
+        const list    = document.type === 'attestation' ? [ document.json ] : isArray(document.json) ? document.json : get(document.json, 'attestations');
+        const results = [];
         for (const json of list) {
             const result = { document };
+            results.push(result);
             report.attestations.push(result);
             try {
                 const attestation = Attestation.parse(json);
                 result.attestation = attestation;
+                if (attestation.role !== 'roamingNetworkOperator' || attestation.subject !== undefined) {
+                    result.unchecked = attestation.subject !== undefined
+                                           ? `it attests the ${attestation.subject['entityType']} '${attestation.subject['entityId']}' only, not the version, and the validator checks attestations of versions`
+                                           : `it is one in the role '${attestation.role}', and the validator checks those of the roaming network operator`;
+                    continue;
+                }
                 const version = [ ...report.versions.values() ].find(item => item.commit.id === attestation.commitId);
                 result.version = version;
-                if (version === undefined)
-                    throw new Error(`It attests the commit '${attestation.commitId}', which the history did not take.`);
-                const versionTrust = (() => { try { return OperatorTrust.of(anchor ?? trustOnFirstUse(version.network), version.network, at); } catch { return followedAnchor ? OperatorTrust.of(followedAnchor, version.network, at) : undefined; } })();
-                const key = versionTrust?.signingKeyOf(attestation);
+                if (version === undefined) {
+                    result.unchecked = `it attests the commit '${attestation.commitId.slice(0, 12)}…' of revision ${attestation.revision}, which the history did not take`;
+                    continue;
+                }
+                let versionTrust;
+                try {
+                    versionTrust = trustInVersion(version.network);
+                }
+                catch (e) {
+                    result.unchecked = `the roaming network operator of its version is not trusted: ${message(e)}`;
+                    continue;
+                }
+                const key = versionTrust.signingKeyOf(attestation);
                 if (key === undefined)
                     throw new Error('Its key is no signing key a trusted identity key of its holder certifies.');
                 attestation.verifySignature(key);
@@ -1762,11 +1798,23 @@ export async function analyze(pool, settings, onProgress = () => {}) {
             catch (e) {
                 result.ok = false;
                 result.error = message(e);
+                const which = result.attestation === undefined ? '' : ` (revision ${result.attestation.revision}${result.attestation.signer ? `, by ${result.attestation.signer}` : ''})`;
+                issue('error', `An attestation of '${document.name}'${which} is refused: ${result.error}`, document);
             }
         }
+
+        const unchecked = results.filter(result => result.unchecked !== undefined);
+        const reasons   = [ ...new Set(unchecked.map(result => result.unchecked)) ].join('; ');
+        if (unchecked.length > 0 && unchecked.length === results.length)
+            notCheckable.set(document, reasons);
+        else if (unchecked.length > 0)
+            issue('warning', `${plural(unchecked.length, 'attestation')} of '${document.name}' ${unchecked.length === 1 ? 'was' : 'were'} not checked: ${reasons}.`, document);
     }
 
     analyzeQIDigital(pool, report, at, issue);
+
+    for (const result of report.qiDigital.filter(item => item.ok === undefined))
+        notCheckable.set(result.document, 'there is no version of a roaming network to check it against');
 
     // The archive (10.6): its segments a line, their commits those of the history.
     const segmentInfos = pool.ofType('archiveSegments').flatMap(document => document.json);
@@ -1799,6 +1847,15 @@ export async function analyze(pool, settings, onProgress = () => {}) {
         }
         catch (e) {
             issue('warning', `The runtime status of '${snapshot.document.name}' can not be read: ${message(e)}`, snapshot.document);
+        }
+    }
+
+    // What nothing above took: named in the verdict, which is one on the other documents only.
+    for (const document of pool.documents) {
+        const reason = whyNotChecked(document) ?? notCheckable.get(document);
+        if (reason !== undefined) {
+            report.unchecked.push({ document, reason });
+            issue('warning', `'${document.name}' was not checked: ${/[.!?…]$/.test(reason) ? reason : reason + '.'}`, document);
         }
     }
 
@@ -1921,7 +1978,10 @@ function analyzeQIDigital(pool, report, at, issue) {
 }
 
 
-/** The verdict of a report: what holds, in one line, and how good it is. */
+/**
+ * The verdict of a report: what holds, in one line, and how good it is. `unchecked` counts the documents nothing was
+ * checked of; each is one of the `warnings` as well, so that no verdict is 'ok' with one of them.
+ */
 function verdictOf(report) {
 
     const errors   = report.issues.filter(item => item.level === 'error').length;
@@ -1930,9 +1990,9 @@ function verdictOf(report) {
     const cps      = report.epochs.reduce((sum, epoch) => sum + epoch.steps.filter(step => step.type === 'checkpoint').length, 0);
 
     if (report.head === undefined && report.proofs.length === 0 && report.evidence.length === 0 && report.evTalerEvidence.length === 0 && report.sessions.length === 0 && report.transitions.length === 0 && report.keyStatementChains.length === 0)
-        return { level: errors > 0 ? 'error' : 'info', commits, checkpoints: cps, errors, warnings };
+        return { level: errors > 0 ? 'error' : 'info', commits, checkpoints: cps, errors, warnings, unchecked: report.unchecked.length };
 
-    return { level: errors > 0 ? 'error' : warnings > 0 ? 'warn' : 'ok', commits, checkpoints: cps, errors, warnings };
+    return { level: errors > 0 ? 'error' : warnings > 0 ? 'warn' : 'ok', commits, checkpoints: cps, errors, warnings, unchecked: report.unchecked.length };
 
 }
 

@@ -77,6 +77,7 @@ export function summaryOf(report) {
         attestations: report.attestations.map(result => result.ok),
         qiDigital:    report.qiDigital.map(result => result.ok),
         archive:      report.archive !== undefined,
+        unchecked:    report.unchecked.map(({ document, reason }) => [ document.name, reason ]),
         errors:       report.issues.filter(item => item.level === 'error').map(item => item.text),
         warnings:     report.issues.filter(item => item.level === 'warning').map(item => item.text),
     };

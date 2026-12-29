@@ -16,7 +16,6 @@ const CONTEXTS = new Map([
     [ ctx('commit/v3'),                   'commit' ],
     [ ctx('checkpoint/v1'),               'checkpoint' ],
     [ ctx('changeSet/v3'),                'changeSet' ],
-    [ ctx('proof/v1'),                    'stationProof' ],
     [ ctx('attestation/v1'),              'attestation' ],
     [ ctx('priceStatement/v1'),           'priceStatement' ],
     [ ctx('priceStatementProof/v1'),      'priceStatementProof' ],
@@ -51,6 +50,8 @@ export const TYPE_LABELS = {
     priceStatement:       'Price statement',
     priceStatements:      'Price statements',
     stationProof:         'Charging station proof',
+    offerProof:           'Proof of charging tariff offers',
+    absenceProof:         'Proof without a charging station, e.g. of absence',
     attestation:          'Attestation',
     attestations:         'Attestations',
     commitProof:          'Proof of a commit in a checkpoint',
@@ -63,6 +64,7 @@ export const TYPE_LABELS = {
     trustTransition:      'Trust transition',
     archiveSegment:       'Archive segment',
     archiveSegments:      'Archive segments (list)',
+    archiveSegmentInfo:   'Archive segment (its entry in the list)',
     epoch:                'Epoch',
     epochs:               'Epochs',
     keyStatement:         'Key statement',
@@ -71,14 +73,59 @@ export const TYPE_LABELS = {
     certificateOfConformity:  'QI-Digital: certificate of conformity',
     declarationOfConformity:  'QI-Digital: declaration of conformity',
     party:                'Party',
+    empty:                'Empty list',
     unknown:              'Unknown',
 };
+
+
+/** The entities a proof gives of a child array, complete or some of its leaves; undefined where it is pruned or not there. */
+function givenChildren(entity, childArray) {
+    const form = entity[childArray];
+    if (isArray(form))
+        return form.filter(isObject);
+    if (isObject(form) && isArray(form['@leaves']))
+        return form['@leaves'].map(leaf => isObject(leaf) ? leaf['@entity'] : undefined).filter(isObject);
+    return undefined;
+}
+
+/**
+ * What a proof proves (8.4). A charging station proof, an offer proof and an absence proof are all a `proof/v1`, and only
+ * what each gives tells them apart: an offer proof the charging tariff offers of the operator or an e-mobility provider,
+ * which a station proof prunes; a station proof one with its EVSEs complete, as `verifyChargingStation` looks for it. An
+ * offer proof of an operator without offers is a station proof as well, and is checked as one.
+ */
+function typeOfProof(json) {
+
+    const network = json['roamingNetwork'];
+
+    // Whatever it was meant to be: the library says what is wrong with it.
+    if (!isObject(network))
+        return 'stationProof';
+
+    const operators = givenChildren(network, 'chargingStationOperators') ?? [];
+
+    if (!operators.some(givesStation))
+        return 'absenceProof';
+
+    return givenChildren(network, 'eMobilityProviders') !== undefined || operators.some(operator => givenChildren(operator, 'chargingTariffOffers') !== undefined)
+               ? 'offerProof'
+               : 'stationProof';
+
+}
+
+/** Whether a proof gives a charging station of the given operator with its EVSEs complete. */
+const givesStation = (operator) =>
+    (givenChildren(operator, 'chargingPools') ?? []).some(pool =>
+        (givenChildren(pool, 'chargingStations') ?? []).some(station => isArray(station['EVSEs'])));
 
 
 /** The type of a single JSON object. */
 function typeOfObject(json) {
 
     const context = json['@context'];
+
+    if (context === ctx('proof/v1'))
+        return typeOfProof(json);
 
     if (typeof context === 'string' && CONTEXTS.has(context))
         return CONTEXTS.get(context);
@@ -110,7 +157,7 @@ function typeOfObject(json) {
         return 'evTalerEvidence';
 
     if ('hashAlgorithm' in json && 'roamingNetwork' in json)
-        return 'stationProof';
+        return typeOfProof(json);
 
     if ('checkpointId' in json && 'leaf' in json && '@auditPath' in json)
         return 'commitProof';
@@ -186,8 +233,9 @@ export function classify(json) {
 
     if (isArray(json)) {
 
+        // As a server ends its pages of commits: there is nothing in it to check.
         if (json.length === 0)
-            return 'unknown';
+            return 'empty';
 
         if (json.every(item => isObject(item) && 'witness' in item && 'key' in item))
             return 'witnesses';
@@ -250,6 +298,8 @@ export function summarize(type, json) {
             }
 
             case 'stationProof':
+            case 'offerProof':
+            case 'absenceProof':
                 return `revision ${json['revision']}, ${plural(json['attestations']?.length ?? 0, 'attestation')}, ${json['hashAlgorithm']}`;
 
             case 'attestations': {
@@ -329,6 +379,72 @@ export function summarize(type, json) {
     catch {
         return '';
     }
+
+}
+
+
+/**
+ * The text of the trust anchor a document holds, as the settings take it: its QR code or URL, or its JSON; undefined where
+ * it holds none the library reads.
+ */
+export function trustAnchorTextOf(document) {
+
+    if (document.type !== 'trustAnchor')
+        return undefined;
+
+    const text = typeof document.json === 'string'           ? document.json
+               : typeof document.json['qrCode'] === 'string' ? document.json['qrCode']
+               :                                               document.text.trim();
+
+    try {
+        if (text.startsWith('{'))
+            TrustAnchor.fromJSON(JSON.parse(text));
+        else
+            TrustAnchor.parse(text);
+        return text;
+    }
+    catch {
+        return undefined;
+    }
+
+}
+
+
+/** Kinds of documents the page knows, and does not check: why not, for people. */
+const NOT_CHECKED = {
+    offerProof:          'the validator does not check proofs of charging tariff offers yet',
+    absenceProof:        'it gives no charging station completely, and the validator does not check proofs of anything else, as of absence, yet',
+    roamingNetwork:      'it is a version of a roaming network without its commit, which nothing signs',
+    changeSet:           'a change set is checked with its commit, and this one came without',
+    party:               'a party is checked in the version of its roaming network, and this one came without',
+    epoch:               'nothing signs an epoch as a server states it: the epochs follow from the history',
+    epochs:              'nothing signs the epochs as a server states them: they follow from the history',
+    archiveSegmentInfo:  'the entries of an archive are checked as the list a server gives, and this one came alone',
+};
+
+/**
+ * Why nothing of a document was checked, in words that go on a sentence; undefined where the analysis takes it, or where it
+ * is one of the settings. Without this, a document the page can not check would hide behind the verdict on the others.
+ */
+export function whyNotChecked(document) {
+
+    if (document.type === 'failed')
+        return `it did not load: ${document.error}`;
+
+    if (document.error !== undefined)
+        return `it is no JSON: ${document.error}`;
+
+    if (document.type === 'unknown')
+        return 'the validator does not know this kind of document';
+
+    if (document.type === 'trustAnchor')
+        return trustAnchorTextOf(document) === undefined ? 'it holds no trust anchor WWCP_POI.TS reads' : undefined;
+
+    // The epochs a server was asked for tell the page what else to ask it for: nothing rests on them.
+    if (document.origin === 'http' && (document.type === 'epoch' || document.type === 'epochs'))
+        return undefined;
+
+    return NOT_CHECKED[document.type];
 
 }
 

@@ -34,6 +34,9 @@ export function renderDocuments(container, state, actions) {
     const pool     = state.pool;
     const selected = pool.documents.find(document => document.id === state.selection.document) ?? pool.documents[0];
 
+    // What the analysis could not check; a document that did not load or is no JSON has its badge already.
+    const reasons  = new Map((state.report?.unchecked ?? []).filter(item => item.document.error === undefined).map(item => [ item.document.id, item.reason ]));
+
     const table = h('table', 'grid documents');
     table.append(h('thead', null, h('tr', null, h('th', null, 'Document'), h('th', null, 'From'), h('th', null, 'Kind'), h('th', null, 'What'), h('th', 'num', 'Size'))));
     const body = h('tbody');
@@ -44,7 +47,8 @@ export function renderDocuments(container, state, actions) {
                           document.description ? h('div', 'muted small', document.description) : null,
                           document.url && document.origin === 'http' ? h('div', 'muted small url', document.url) : null),
             h('td', null, ORIGINS[document.origin] ?? document.origin),
-            h('td', null, document.error ? badge(document.type === 'failed' ? 'not loaded' : 'not JSON', 'error') : document.type === 'unknown' ? badge('unknown', 'warn') : document.label),
+            h('td', null, document.error ? badge(document.type === 'failed' ? 'not loaded' : 'not JSON', 'error') : document.type === 'unknown' ? badge('unknown', 'warn', reasons.get(document.id)) : document.label,
+                          reasons.has(document.id) && document.type !== 'unknown' ? h('div', null, badge('not checked', 'warn', reasons.get(document.id))) : null),
             h('td', 'small', document.error ?? document.summary),
             h('td', 'num nowrap', document.size ? formatBytes(document.size) : '—'));
         row.addEventListener('click', () => {

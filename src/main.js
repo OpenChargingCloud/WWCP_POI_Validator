@@ -14,10 +14,10 @@
 
 import { TrustAnchor }                                     from '@open-charging-cloud/wwcp-poi';
 
-import { DocumentPool }                                    from './documents.js';
+import { DocumentPool, trustAnchorTextOf }                 from './documents.js';
 import { AnalysisRunner, Superseded }                      from './runner.js';
 import { DEMOS, loadDemo, loadDemoManifest, loadFiles, loadFromServers } from './sources.js';
-import { $, button, clear, formatTime, h, shortId }        from './dom.js';
+import { $, button, clear, formatTime, h, plural, shortId } from './dom.js';
 
 import { renderOverview }   from './views/overview.js';
 import { renderTrust }      from './views/trust.js';
@@ -251,15 +251,17 @@ async function run() {
 
         const seconds = ((performance.now() - started) / 1000).toFixed(1);
         const verdict = report.verdict;
+        const left    = verdict.unchecked === 0 ? '' : ` ${plural(verdict.unchecked, 'document')} not checked.`;
+        const others  = verdict.warnings - verdict.unchecked;
 
         if (verdict.level === 'ok')
             setStatus('ok', `Verified in ${seconds} s: ${verdict.commits} commits, ${verdict.checkpoints} checkpoints, ${report.proofs.length} proofs — everything holds.`);
         else if (verdict.level === 'warn')
-            setStatus('warn', `Checked in ${seconds} s: ${verdict.commits} commits, ${verdict.checkpoints} checkpoints — ${verdict.warnings} warning${verdict.warnings === 1 ? '' : 's'}.`);
+            setStatus('warn', `Checked in ${seconds} s: ${verdict.commits} commits, ${verdict.checkpoints} checkpoints${others > 0 ? ` — ${plural(others, 'warning')}` : ''}.${left}`);
         else if (verdict.level === 'error')
-            setStatus('error', `Checked in ${seconds} s: ${verdict.errors} problem${verdict.errors === 1 ? '' : 's'} found — see the overview.`);
+            setStatus('error', `Checked in ${seconds} s: ${verdict.errors} problem${verdict.errors === 1 ? '' : 's'} found — see the overview.${left}`);
         else
-            setStatus('idle', `Read ${state.pool.size} documents: nothing to verify yet.`);
+            setStatus('idle', `Read ${state.pool.size} documents: nothing to verify yet.${left}`);
 
         enableTabs(true);
 
@@ -379,10 +381,9 @@ async function addFiles(files) {
     // A trust anchor, a list of witnesses or a policy of witnesses among them is configuration: it goes where the user would
     // have put it.
     for (const document of added) {
-        if (document.type === 'trustAnchor' && typeof document.json === 'string')
-            $('trustAnchor').value = document.json;
-        else if (document.type === 'trustAnchor' && document.json?.['qrCode'])
-            $('trustAnchor').value = String(document.json['qrCode']);
+        const anchorText = trustAnchorTextOf(document);
+        if (anchorText !== undefined)
+            $('trustAnchor').value = anchorText;
         else if (document.type === 'witnesses')
             $('witnesses').value = JSON.stringify(document.json, null, 2);
         else if (document.type === 'publicationPolicy')

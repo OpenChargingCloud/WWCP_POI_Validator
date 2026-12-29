@@ -22,6 +22,11 @@ function verdictBanner(report) {
                   : report.lateAnchor ? `from its trust anchor, anchored at checkpoint ${report.lateAnchor.sequence} of epoch ${report.lateAnchor.epoch}`
                   : 'from its trust anchor';
 
+    // What was not checked, in the verdict itself: whatever it says, it says of the other documents only.
+    const others    = verdict.warnings - verdict.unchecked;
+    const unchecked = report.unchecked.slice(0, 3).map(item => item.document.name).join(', ') + (verdict.unchecked > 3 ? ` and ${verdict.unchecked - 3} more` : '');
+    const left      = verdict.unchecked === 0 ? '' : ` Nothing was checked of ${plural(verdict.unchecked, 'document')}: ${unchecked}.`;
+
     let title;
     let text;
 
@@ -32,16 +37,16 @@ function verdictBanner(report) {
                     : 'Every document checked holds.';
     }
     else if (verdict.level === 'warn') {
-        title = `${name}: checked, with ${plural(verdict.warnings, 'warning')}`;
-        text  = 'What was checked holds, but read the warnings below: they say what could not be checked, or what is trusted less than it should be.';
+        title = `${name}: checked, ${[ others > 0 ? `with ${plural(others, 'warning')}` : null, left ? `except ${plural(verdict.unchecked, 'document')}` : null ].filter(Boolean).join(', ')}`;
+        text  = `What was checked holds, but read the warnings below: they say what could not be checked, or what is trusted less than it should be.${left}`;
     }
     else if (verdict.level === 'error') {
         title = `${name}: ${plural(verdict.errors, 'problem')} found`;
-        text  = 'Some documents do not verify. The problems are listed below; the views show where in the history they are.';
+        text  = 'Some documents do not verify. The problems are listed below; the views show where in the history they are.' + left;
     }
     else {
         title = 'Nothing to verify yet';
-        text  = 'The documents give no version of a roaming network to start from. Add a snapshot, or load from the servers of a trust anchor.';
+        text  = 'The documents give no version of a roaming network to start from. Add a snapshot, or load from the servers of a trust anchor.' + left;
     }
 
     return h('div', `verdict ${verdict.level}`, h('div', 'verdict-icon', verdict.level === 'ok' ? '✓' : verdict.level === 'error' ? '✗' : '!'),
@@ -186,8 +191,8 @@ function appCard(report, actions) {
         [ 'Sessions paid with EV Taler', report.evTalerEvidence.filter(item => item.ok !== undefined) ],
         [ 'Proofs of commits',         report.commitProofs ],
         [ 'Proofs of price statements', report.priceStatementProofs ],
-        [ 'Attestations',              report.attestations ],
-        [ 'QI-Digital papers',         report.qiDigital ],
+        [ 'Attestations',              report.attestations.filter(item => item.ok !== undefined) ],
+        [ 'QI-Digital papers',         report.qiDigital.filter(item => item.ok !== undefined) ],
         [ 'Charging sessions',         report.sessions ],
         [ 'Trust transitions',         report.transitions ],
         [ 'Key statements, one after the other', report.keyStatementChains.filter(item => item.ok !== undefined) ],
