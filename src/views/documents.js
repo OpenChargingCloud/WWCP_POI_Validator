@@ -4,7 +4,7 @@
  * refuses it.
  */
 
-import { badge, button, copyButton, formatBytes, h, jsonView, section } from '../dom.js';
+import { badge, button, clickableRow, copyButton, formatBytes, h, jsonView, section } from '../dom.js';
 
 
 const ORIGINS = { demo: 'demo', file: 'file', http: 'server', paste: 'pasted' };
@@ -24,6 +24,7 @@ function editor(document, actions, onCancel) {
         area,
         h('div', 'toolbar',
             button('Verify with this change', () => actions.replaceDocument(document, area.value), 'primary small'),
+            document.edited ? button('Revert to original', () => actions.revertDocument(document), 'small') : null,
             button('Cancel', onCancel, 'small')));
 
 }
@@ -51,7 +52,7 @@ export function renderDocuments(container, state, actions) {
                           reasons.has(document.id) && document.type !== 'unknown' ? h('div', null, badge('not checked', 'warn', reasons.get(document.id))) : null),
             h('td', 'small', document.error ?? document.summary),
             h('td', 'num nowrap', document.size ? formatBytes(document.size) : '—'));
-        row.addEventListener('click', () => {
+        clickableRow(row, () => {
             state.selection.document = document.id;
             container.replaceChildren();
             renderDocuments(container, state, actions);
@@ -73,9 +74,10 @@ export function renderDocuments(container, state, actions) {
         const content = h('div');
         const show    = () => content.replaceChildren(typeof selected.json === 'string' ? h('pre', 'json', selected.json) : jsonView(selected.json, { open: 2 }));
         const edit    = button('Edit and verify again', () => content.replaceChildren(editor(selected, actions, show)), 'small');
+        const revert  = selected.edited ? button('Revert to original', () => actions.revertDocument(selected), 'small') : null;
 
         const panel = section(selected.name,
-            h('div', 'toolbar', copyButton(() => selected.text, 'Copy as loaded'), typeof selected.json === 'string' ? null : edit),
+            h('div', 'toolbar', copyButton(() => selected.text, 'Copy as loaded'), typeof selected.json === 'string' ? null : edit, revert),
             content);
 
         panel.classList.add('document-json');

@@ -5,7 +5,7 @@
  * not proven is said as such: a session proves no more than its evidence does.
  */
 
-import { badge, button, facts, formatTime, h, jsonView, plural, section, shortId } from '../dom.js';
+import { badge, button, clickableRow, facts, formatTime, h, jsonView, plural, section, shortId } from '../dom.js';
 import { emptyState } from './common.js';
 
 
@@ -205,8 +205,7 @@ function summaryTable(sessions) {
                 cell(result.historical, part => h('span', null, ...part.verification.versions.map(version => statusBadge(version.publication)))),
                 cell(result.prices, part => statusBadge(part.verification.applicability)),
                 cell(result.prices, part => statusBadge(part.verification.publicationBeforeStart)));
-            row.addEventListener('click', () => document.getElementById(`session-${result.document.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-            return row;
+            return clickableRow(row, () => document.getElementById(`session-${result.document.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
         })));
 
 }

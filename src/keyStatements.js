@@ -10,8 +10,7 @@
 
 import { KeyStatement, canonicalJSON } from '@open-charging-cloud/wwcp-poi';
 
-
-const message = (e) => e instanceof Error ? e.message : String(e);
+import { message } from './util.js';
 
 
 /**

@@ -57,9 +57,18 @@ const state = {
 
 
 // The analysis runs in a worker of this very script (index.js); where the browser gives none, e.g. a page opened as a file,
-// in the page.
-const scriptURL = document.querySelector('script[src$="validator.js"]')?.src;
+// in the page. Match query strings and content-hashed filenames as well as the plain `validator.js`.
+const scriptURL = document.currentScript?.src
+                  ?? [ ...document.scripts ].find(script => /(?:^|\/)validator(?:\.[^/?#]+)?\.js(?:[?#]|$)/.test(script.src))?.src;
 const runner    = new AnalysisRunner(() => scriptURL === undefined ? undefined : new Worker(scriptURL));
+
+let serverAbort;
+let cleanupView;
+
+function teardownView() {
+    cleanupView?.();
+    cleanupView = undefined;
+}
 
 
 //  ------------------------------------------------------------------
@@ -99,7 +108,9 @@ function updateSettingsSummary() {
     const anchor    = trustAnchorOf($('trustAnchor').value);
     const trusted   = anchor === undefined ? '' : `, ${anchor.keys.filter(id => !state.untrusted.has(id)).length} of ${anchor.keys.length} identity keys trusted`;
     $('settingsSummary').textContent = `— as of ${at === undefined ? 'now' : formatTime(at)}, ${witnesses} trusted witness${witnesses === 1 ? '' : 'es'}, ${$('requiredWitnesses').value} required per checkpoint${trusted}`;
-    $('atCustom').hidden = $('atMode').value !== 'custom';
+    const custom = $('atMode').value === 'custom';
+    $('atCustom').hidden     = !custom;
+    $('atCustomUnit').hidden = !custom;
     $('atMode').querySelector('option[value="recorded"]').disabled = !state.manifest?.recordedAt;
 }
 
@@ -287,7 +298,10 @@ async function run() {
 
 
 function reset() {
+    serverAbort?.abort();
+    serverAbort = undefined;
     cancelRun();
+    teardownView();
     state.pool     = new DocumentPool();
     state.report   = undefined;
     state.manifest = undefined;
@@ -346,17 +360,22 @@ async function startServers() {
 
     const pool       = state.pool;
     const stationIds = $('stationIds').value.split(/[\s,;]+/).map(id => id.trim()).filter(Boolean);
+    const controller = serverAbort = new AbortController();
 
     try {
         setProgress(0.02);
-        const { server } = await loadFromServers(text, pool, { stationIds, onProgress: (line) => { if (state.pool === pool) setStatus('working', line); } });
-        if (state.pool !== pool)
+        const { server } = await loadFromServers(text, pool, {
+            stationIds,
+            signal:     controller.signal,
+            onProgress: (line) => { if (state.pool === pool) setStatus('working', line); },
+        });
+        if (controller.signal.aborted || state.pool !== pool)
             return;
         setStatus('working', `Loaded ${state.pool.size} documents from ${server} …`);
         await run();
     }
     catch (e) {
-        if (state.pool !== pool)
+        if (controller.signal.aborted || state.pool !== pool)
             return;
         setProgress(undefined);
         setStatus('error', e instanceof Error ? e.message : String(e));
@@ -364,6 +383,10 @@ async function startServers() {
             enableTabs(true);
             switchTab('documents');
         }
+    }
+    finally {
+        if (serverAbort === controller)
+            serverAbort = undefined;
     }
 
 }
@@ -382,8 +405,10 @@ async function addFiles(files) {
     // have put it.
     for (const document of added) {
         const anchorText = trustAnchorTextOf(document);
-        if (anchorText !== undefined)
+        if (anchorText !== undefined) {
             $('trustAnchor').value = anchorText;
+            state.untrusted.clear();
+        }
         else if (document.type === 'witnesses')
             $('witnesses').value = JSON.stringify(document.json, null, 2);
         else if (document.type === 'publicationPolicy')
@@ -410,11 +435,17 @@ function enableTabs(enabled) {
 function switchTab(name) {
     state.tab = name;
     for (const tab of $('tabs').querySelectorAll('button')) {
-        tab.classList.toggle('active', tab.dataset.tab === name);
-        tab.setAttribute('aria-selected', String(tab.dataset.tab === name));
+        const active = tab.dataset.tab === name;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
     }
     $('primer').hidden = name !== 'primer';
     $('view').hidden   = name === 'primer';
+    if (name === 'primer')
+        teardownView();
+    else
+        $('view').setAttribute('aria-labelledby', `tab-${name}`);
     render();
     // A new view starts at its top, below the tabs, wherever the one before was scrolled to.
     const top = $('tabs').getBoundingClientRect().top + window.scrollY;
@@ -425,8 +456,9 @@ function switchTab(name) {
 function render() {
     if (state.tab === 'primer' || state.report === undefined)
         return;
+    teardownView();
     const container = clear($('view'));
-    VIEWS[state.tab]?.(container, state, actions);
+    cleanupView = VIEWS[state.tab]?.(container, state, actions);
 }
 
 /** What the views may ask for: another tab, a step of the history, a version or an entity of the network. */
@@ -459,6 +491,10 @@ const actions = {
         if (await run())
             switchTab('overview');
     },
+    async revertDocument(document) {
+        state.pool.revertText(document);
+        await run();
+    },
     /** Takes the trust anchor a charging session brings into the settings: the user decides to, it never does by itself. */
     async useTrustAnchor(text) {
         $('trustAnchor').value = text;
@@ -479,8 +515,26 @@ async function init() {
     $('appVersion').textContent = __APP_VERSION__;
     $('poiVersion').textContent = __POI_VERSION__;
 
-    for (const tab of $('tabs').querySelectorAll('button'))
+    const tabButtons = [ ...$('tabs').querySelectorAll('button') ];
+    for (const tab of tabButtons)
         tab.addEventListener('click', () => { if (!tab.disabled) switchTab(tab.dataset.tab); });
+
+    $('tabs').addEventListener('keydown', (event) => {
+        const enabled = tabButtons.filter(tab => !tab.disabled);
+        const index   = enabled.indexOf(document.activeElement);
+        if (index < 0)
+            return;
+        const next = event.key === 'ArrowRight' ? enabled[(index + 1) % enabled.length]
+                   : event.key === 'ArrowLeft'  ? enabled[(index - 1 + enabled.length) % enabled.length]
+                   : event.key === 'Home'       ? enabled[0]
+                   : event.key === 'End'        ? enabled.at(-1)
+                   :                              undefined;
+        if (next === undefined)
+            return;
+        event.preventDefault();
+        next.focus();
+        switchTab(next.dataset.tab);
+    });
 
     $('loadServers').addEventListener('click', startServers);
     $('verifyButton').addEventListener('click', run);

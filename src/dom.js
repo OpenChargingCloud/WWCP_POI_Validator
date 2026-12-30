@@ -4,6 +4,10 @@
 
 import { canonicalJSON, isArray, isObject, Decimal } from '@open-charging-cloud/wwcp-poi';
 
+import { formatBytes, i18n, plural, safeHttpURL, yieldToBrowser } from './util.js';
+
+export { formatBytes, i18n, plural, safeHttpURL, yieldToBrowser };
+
 
 export const $ = (id) => document.getElementById(id);
 
@@ -48,16 +52,25 @@ export function button(label, onClick, className = 'ghost') {
     return element;
 }
 
-/** Yields to the browser, so that a long calculation keeps the page responsive and its progress visible. */
-export const yieldToBrowser = () => new Promise(resolve => setTimeout(resolve, 0));
+/** Makes a table row reachable by pointer and keyboard: Enter and Space activate it, unless focus is on an inner control. */
+export function clickableRow(row, onActivate) {
+    row.tabIndex = 0;
+    row.addEventListener('click', onActivate);
+    row.addEventListener('keydown', (event) => {
+        if (event.target !== row)
+            return;
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            onActivate(event);
+        }
+    });
+    return row;
+}
 
 
 //  ------------------------------------------------------------------
 //  Formatting
 //  ------------------------------------------------------------------
-
-export const plural = (count, singular, pluralForm = singular + 's') =>
-    `${count.toLocaleString('en')} ${count === 1 ? singular : pluralForm}`;
 
 /** A long identification as its first characters, the whole one as a tooltip. */
 export function shortId(id, length = 12) {
@@ -74,29 +87,6 @@ export function formatTime(value) {
     if (Number.isNaN(date.getTime()))
         return String(value);
     return date.toISOString().replace('T', ' ').replace(/\.000Z$/, 'Z').replace(/(\.\d{3})Z$/, '$1Z');
-}
-
-export function formatBytes(count) {
-    if (count < 1024)
-        return `${count} B`;
-    if (count < 1024 * 1024)
-        return `${(count / 1024).toFixed(1)} KB`;
-    return `${(count / 1024 / 1024).toFixed(2)} MB`;
-}
-
-/** The first text of an internationalized text object, e.g. `{ "en": "Jena Paradies" }`. */
-export function i18n(value) {
-    if (typeof value === 'string')
-        return value;
-    if (isObject(value)) {
-        const english = value['en'];
-        if (typeof english === 'string')
-            return english;
-        const first = Object.values(value).find(text => typeof text === 'string');
-        if (first !== undefined)
-            return first;
-    }
-    return undefined;
 }
 
 /** A JSON value of POI as plain text: decimals as written, objects as canonical JSON. */

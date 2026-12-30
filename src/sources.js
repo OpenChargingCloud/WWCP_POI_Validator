@@ -9,6 +9,8 @@
 
 import { TrustAnchor, isArray, isObject } from '@open-charging-cloud/wwcp-poi';
 
+import { message } from './util.js';
+
 
 /** The demos shipped with the page, below `demo/`. */
 export const DEMOS = [
@@ -47,7 +49,7 @@ export async function loadDemo(manifest, pool, onProgress) {
             file.document = pool.addText(file.path, text, 'demo', { url, description: file.description });
         }
         catch (e) {
-            pool.addFailure(file.path, 'demo', e instanceof Error ? e.message : String(e), { url });
+            pool.addFailure(file.path, 'demo', message(e), { url });
         }
         onProgress?.(`Loading the demo: ${++done} of ${manifest.files.length} documents …`, 0.3 * done / manifest.files.length);
     }));
@@ -106,10 +108,13 @@ function retryAfterOf(response, body) {
 /** Waits the given seconds, telling each one that is left. */
 async function waitSeconds(seconds, signal, onSecond) {
     for (let left = seconds; left > 0; left--) {
+        if (signal?.aborted)
+            throw signal.reason;
         onSecond(left);
         await new Promise((resolve, reject) => {
-            const timer = setTimeout(resolve, 1000);
-            signal?.addEventListener('abort', () => { clearTimeout(timer); reject(signal.reason); }, { once: true });
+            const onAbort = () => { clearTimeout(timer); reject(signal.reason); };
+            const timer   = setTimeout(() => { signal?.removeEventListener('abort', onAbort); resolve(); }, 1000);
+            signal?.addEventListener('abort', onAbort, { once: true });
         });
     }
 }
@@ -164,7 +169,7 @@ export async function loadFromServers(trustAnchorText, pool, { onProgress, signa
                     throw e;
                 pool.addFailure(label, 'http', e instanceof TypeError
                                                    ? `${e.message} — no answer, or the server does not allow this page to read it (CORS: Access-Control-Allow-Origin)`
-                                                   : e instanceof Error ? e.message : String(e), { url: target });
+                                                   : message(e), { url: target });
                 return undefined;
             }
 
@@ -235,18 +240,25 @@ export async function loadFromServers(trustAnchorText, pool, { onProgress, signa
             since = String(list.at(-1)['@id']);
         }
 
-        // The commits of closed epochs: parent by parent from the commit of their final checkpoint (11.5).
+        // The commits of closed epochs: from the commit of their final checkpoint back through every parent, merges included (11.5).
         for (const epoch of epochs.filter(item => Number(item['epoch']) !== currentNumber)) {
 
             const number = Number(epoch['epoch']);
             const final  = (checkpointsByEpoch.get(number) ?? []).find(item => item['final'] === true) ?? (checkpointsByEpoch.get(number) ?? []).at(-1);
-            let   id     = final?.['commitId'];
+            const queue  = typeof final?.['commitId'] === 'string' ? [ final['commitId'] ] : [];
+            const seen   = new Set(queue);
             let   count  = 0;
 
-            while (typeof id === 'string' && count < MAX_COMMITS) {
+            while (queue.length > 0 && count < MAX_COMMITS) {
+                const id       = queue.shift();
                 const document = await get(`/history/epochs/${number}/commits/${id}`, `commit ${id.slice(0, 12)}… of epoch ${number}`);
                 const parents  = isObject(document?.json) && isArray(document.json['parentIds']) ? document.json['parentIds'] : [];
-                id = parents[0];
+                for (const parentId of parents) {
+                    if (typeof parentId === 'string' && !seen.has(parentId)) {
+                        seen.add(parentId);
+                        queue.push(parentId);
+                    }
+                }
                 count++;
             }
 

@@ -61,7 +61,7 @@
                         <strong>Drop POI documents here</strong>, or click to choose them:
                         snapshots, commits, checkpoints, archive segments, station proofs, price statements, attestations,
                         the evidence of a charging session, a list of trusted witnesses …
-                        <input type="file" id="fileInput" multiple accept=".json,.txt,application/json,text/plain" hidden>
+                        <input type="file" id="fileInput" multiple accept=".json,.chargy,.txt,application/json,text/plain" hidden>
                     </label>
                     <div class="demos">
                         <span class="demos-label">Demos:</span>
@@ -82,7 +82,8 @@
                                 <option value="recorded">the time of the recording</option>
                                 <option value="custom">a time of my choice</option>
                             </select>
-                            <input id="atCustom" type="datetime-local" step="1">
+                            <input id="atCustom" type="datetime-local" step="1" aria-label="Verification time (UTC)">
+                            <span id="atCustomUnit" class="hint" hidden>UTC</span>
                         </div>
                         <p class="note">Key statements, attestations and price statements are valid for a time. Attestations of a recorded run were valid for 15 minutes back then.</p>
                     </div>
@@ -118,17 +119,17 @@
         </section>
 
         <nav class="tabs" id="tabs" role="tablist" aria-label="Views">
-            <button type="button" role="tab" data-tab="primer"   class="active">How it works</button>
-            <button type="button" role="tab" data-tab="overview" disabled>Overview</button>
-            <button type="button" role="tab" data-tab="trust"    disabled>Trust</button>
-            <button type="button" role="tab" data-tab="history"  disabled>History</button>
-            <button type="button" role="tab" data-tab="network"  disabled>Network</button>
-            <button type="button" role="tab" data-tab="proofs"   disabled>Proofs &amp; prices</button>
-            <button type="button" role="tab" data-tab="sessions" disabled>Sessions</button>
-            <button type="button" role="tab" data-tab="documents" disabled>Documents</button>
+            <button type="button" role="tab" id="tab-primer"    data-tab="primer"    aria-controls="primer" aria-selected="true"  class="active">How it works</button>
+            <button type="button" role="tab" id="tab-overview"  data-tab="overview"  aria-controls="view"   aria-selected="false" tabindex="-1" disabled>Overview</button>
+            <button type="button" role="tab" id="tab-trust"     data-tab="trust"     aria-controls="view"   aria-selected="false" tabindex="-1" disabled>Trust</button>
+            <button type="button" role="tab" id="tab-history"   data-tab="history"   aria-controls="view"   aria-selected="false" tabindex="-1" disabled>History</button>
+            <button type="button" role="tab" id="tab-network"   data-tab="network"   aria-controls="view"   aria-selected="false" tabindex="-1" disabled>Network</button>
+            <button type="button" role="tab" id="tab-proofs"    data-tab="proofs"    aria-controls="view"   aria-selected="false" tabindex="-1" disabled>Proofs &amp; prices</button>
+            <button type="button" role="tab" id="tab-sessions"  data-tab="sessions"  aria-controls="view"   aria-selected="false" tabindex="-1" disabled>Sessions</button>
+            <button type="button" role="tab" id="tab-documents" data-tab="documents" aria-controls="view"   aria-selected="false" tabindex="-1" disabled>Documents</button>
         </nav>
 
-        <section id="primer" class="primer">
+        <section id="primer" class="primer" role="tabpanel" aria-labelledby="tab-primer">
 
             <div class="panel">
                 <div class="panel-head"><h2>WWCP POI in five minutes</h2></div>
@@ -287,7 +288,7 @@
 
         </section>
 
-        <section id="view" class="view" hidden></section>
+        <section id="view" class="view" role="tabpanel" aria-labelledby="tab-overview" hidden></section>
 
     </main>
 

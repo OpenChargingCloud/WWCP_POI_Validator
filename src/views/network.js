@@ -8,7 +8,7 @@ import L from 'leaflet';
 
 import { etagToText, evTalerExchangesAt, evTalerMerchantOf, evTalerTariffOf, get, isArray, isObject, jsonETag } from '@open-charging-cloud/wwcp-poi';
 
-import { badge, button, facts, formatTime, h, i18n, jsonText, jsonView, plural, section, shortId } from '../dom.js';
+import { badge, button, clickableRow, facts, formatTime, h, i18n, jsonText, jsonView, plural, section, shortId } from '../dom.js';
 import { ARRAY_TYPES, entityAt, entityHistory, entityLabel, entityTree, merklePath, provenance } from '../entities.js';
 import { PARTY_LABELS } from '../keys.js';
 import { authenticationModesOf, channelText, secureDynamicQRCodeOf } from '../authentication.js';
@@ -34,12 +34,25 @@ const OPERATOR_COLORS = [ '#0f766e', '#dc2626', '#4338ca', '#c026d3', '#ca8a04',
 
 let currentMap;
 
+function destroyCurrentMap() {
+    if (currentMap === undefined)
+        return;
+    currentMap.destroy();
+    currentMap = undefined;
+}
 
-function descendants(node) {
-    let count = 0;
-    for (const child of node.children)
-        count += 1 + descendants(child);
-    return count;
+
+function descendantCounts(root) {
+    const counts = new Map();
+    const walk = (node) => {
+        let count = 0;
+        for (const child of node.children)
+            count += 1 + walk(child);
+        counts.set(node, count);
+        return count;
+    };
+    walk(root);
+    return counts;
 }
 
 function runtimeOf(report, version) {
@@ -65,6 +78,11 @@ function statusBadge(runtime, type, id) {
 function treeView(tree, selectedKey, runtime, onSelect) {
 
     const container = h('div', 'tree');
+    const counts    = descendantCounts(tree.root);
+    const ancestors = new Set();
+
+    for (let parent = selectedKey ? tree.index.get(selectedKey)?.parent : undefined; parent !== undefined; parent = parent.parent)
+        ancestors.add(parent);
 
     const nodeRow = (node, depth) => {
 
@@ -106,7 +124,7 @@ function treeView(tree, selectedKey, runtime, onSelect) {
             wrapper.append(children);
             // The roaming network, small subtrees and the parties of a network of few parties start expanded.
             const fewSiblings = node.parent?.parent === undefined && (node.parent?.groups.find(group => group.array === node.array)?.nodes.length ?? 99) <= 3;
-            setOpen(node.parent === undefined || fewSiblings || descendants(node) <= AUTO_EXPAND || isAncestorOfSelected(node));
+            setOpen(node.parent === undefined || fewSiblings || (counts.get(node) ?? 0) <= AUTO_EXPAND || ancestors.has(node));
         }
 
         if (key === selectedKey)
@@ -114,19 +132,6 @@ function treeView(tree, selectedKey, runtime, onSelect) {
 
         return wrapper;
 
-    };
-
-    const isAncestorOfSelected = (node) => {
-        let found = false;
-        const visit = (current) => {
-            if (found)
-                return;
-            if (`${current.type}:${current.id}` === selectedKey)
-                found = true;
-            current.children.forEach(visit);
-        };
-        node.children.forEach(visit);
-        return found;
     };
 
     const groupRow = (group, depth) => {
@@ -149,8 +154,8 @@ function treeView(tree, selectedKey, runtime, onSelect) {
         toggle.addEventListener('click', () => setOpen(children.hidden));
         head.addEventListener('dblclick', () => setOpen(children.hidden));
         wrapper.append(head, children);
-        const total = group.nodes.reduce((sum, node) => sum + 1 + descendants(node), 0);
-        setOpen(total <= AUTO_EXPAND || (depth <= 1 && group.nodes.length <= 12) || group.nodes.some(node => `${node.type}:${node.id}` === selectedKey || isAncestorOfSelected(node)));
+        const total = group.nodes.reduce((sum, node) => sum + 1 + (counts.get(node) ?? 0), 0);
+        setOpen(total <= AUTO_EXPAND || (depth <= 1 && group.nodes.length <= 12) || group.nodes.some(node => `${node.type}:${node.id}` === selectedKey || ancestors.has(node)));
         return wrapper;
     };
 
@@ -242,12 +247,29 @@ function mapView(content, tree, selectedPath, onSelect) {
         }
     };
 
-    requestAnimationFrame(() => {
+    let disposed = false;
+    let map;
+    let observer;
 
-        currentMap?.observer.disconnect();
-        currentMap?.map.remove();
+    const destroy = () => {
+        if (disposed)
+            return;
+        disposed = true;
+        cancelAnimationFrame(frame);
+        observer?.disconnect();
+        map?.remove();
+        observer = undefined;
+        map      = undefined;
+    };
 
-        const map = L.map(element, { preferCanvas: true, scrollWheelZoom: false, zoomSnap: 0.25 });
+    const frame = requestAnimationFrame(() => {
+
+        if (disposed || !element.isConnected)
+            return;
+
+        destroyCurrentMap();
+
+        map = L.map(element, { preferCanvas: true, scrollWheelZoom: false, zoomSnap: 0.25 });
 
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
@@ -279,23 +301,28 @@ function mapView(content, tree, selectedPath, onSelect) {
 
         }
 
-        map.fitBounds(bounds, { padding: [ 24, 24 ], maxZoom: 13 });
+        // Fit once the map has layout; later resizes only invalidateSize so the user's zoom and pan stay intact.
+        let fitted = element.clientWidth > 0;
+        if (fitted)
+            map.fitBounds(bounds, { padding: [ 24, 24 ], maxZoom: 13 });
         highlight(selectedPath);
 
-        // Once the layout settled, and whenever the map changes its size: fitted to the pools again.
-        const observer = new ResizeObserver(() => {
-            if (element.isConnected && element.clientWidth > 0) {
-                map.invalidateSize();
+        observer = new ResizeObserver(() => {
+            if (!element.isConnected || element.clientWidth === 0 || map === undefined)
+                return;
+            map.invalidateSize();
+            if (!fitted) {
+                fitted = true;
                 map.fitBounds(bounds, { padding: [ 24, 24 ], maxZoom: 13 });
             }
         });
         observer.observe(element);
 
-        currentMap = { map, observer };
+        currentMap = { destroy };
 
     });
 
-    return { element: h('div', 'map-panel', element, legend), highlight };
+    return { element: h('div', 'map-panel', element, legend), highlight, destroy };
 
 }
 
@@ -364,7 +391,7 @@ function childTable(node, runtime, onSelect) {
                 h('td', null, isArray(evse['chargingConnectors']) ? evse['chargingConnectors'].map(connector => String(connector['type'])).join(', ') : '—'),
                 h('td', null, isArray(evse['chargingTariffIds']) ? evse['chargingTariffIds'].join(', ') : '—'),
                 h('td', null, statusBadge(runtime, 'EVSE', child.id) ?? '—'));
-            row.addEventListener('click', () => onSelect(child));
+            clickableRow(row, () => onSelect(child));
             body.append(row);
         }
     }
@@ -378,7 +405,7 @@ function childTable(node, runtime, onSelect) {
                 h('td', 'num', evses.length),
                 h('td', 'nowrap', total ? `${(total / 1000).toLocaleString('en')} kW` : '—'),
                 h('td', null, [ ...new Set(evses.flatMap(evse => isArray(evse['templateIds']) ? evse['templateIds'] : [])) ].join(', ') || '—'));
-            row.addEventListener('click', () => onSelect(child));
+            clickableRow(row, () => onSelect(child));
             body.append(row);
         }
     }
@@ -816,5 +843,10 @@ export function renderNetwork(container, state, actions) {
     renderDetail();
 
     container.append(h('div', 'network-layout', left, right));
+
+    return () => {
+        map?.destroy();
+        destroyCurrentMap();
+    };
 
 }

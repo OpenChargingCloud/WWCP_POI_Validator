@@ -8,7 +8,7 @@ import {
     CHILD_ARRAYS, auditPath, canonicalJSON, entityDigest, get, isArray, isObject, merkleRootOfLeafHashes, rootFromAuditPath, skeleton, toHex,
 } from '@open-charging-cloud/wwcp-poi';
 
-import { i18n } from './dom.js';
+import { i18n } from './util.js';
 
 
 /** The entity type of the members of each child array (and of the embedded energy meters, which are no child array). */

@@ -5,7 +5,7 @@
 
 import { CHILD_ARRAYS, POIPublicKey, get, isArray, isObject } from '@open-charging-cloud/wwcp-poi';
 
-import { i18n } from './dom.js';
+import { i18n } from './util.js';
 
 
 /** The party types of the arrays of a roaming network, e.g. `chargingStationOperators` → `ChargingStationOperator`. */

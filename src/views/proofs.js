@@ -6,7 +6,7 @@
 
 import { CHILD_ARRAYS, etagToText, get, isArray, isObject } from '@open-charging-cloud/wwcp-poi';
 
-import { badge, button, facts, formatBytes, formatTime, h, i18n, jsonText, jsonView, plural, section, shortId } from '../dom.js';
+import { attrs, badge, button, facts, formatBytes, formatTime, h, i18n, jsonText, jsonView, plural, safeHttpURL, section, shortId } from '../dom.js';
 import { offersSessionsURL } from '../payments.js';
 import { authenticationModes, emptyState, evTalerMerchant, evTalerName, linkButton, secureDynamicQRCodeChannels, webPaymentPage } from './common.js';
 import { priceSummary } from './history.js';
@@ -121,10 +121,15 @@ function certificateTable(station) {
     for (const item of station.certificates) {
         const certificate = item.certificate;
         const meters      = isArray(certificate['energyMeters']) ? certificate['energyMeters'] : [];
+        const documentURL = safeHttpURL(certificate['documentURL']);
         body.append(h('tr', null,
             h('td', null, namedByText(item.namedBy)),
             h('td', null, h('code', null, String(certificate['@id'])), certificate['legislation'] ? h('div', 'muted small', String(certificate['legislation'])) : null,
-                          typeof certificate['documentURL'] === 'string' ? h('div', 'small', h('a', null, 'document')) : null),
+                          documentURL !== undefined
+                              ? h('div', 'small', attrs(h('a', null, 'document'), { href: documentURL, target: '_blank', rel: 'noopener noreferrer' }))
+                              : typeof certificate['documentURL'] === 'string'
+                                  ? h('div', 'small', h('code', null, certificate['documentURL']))
+                                  : null),
             h('td', null, certificateSubject(certificate),
                           meters.length ? h('div', 'muted small', `issued with ${meters.map(meter => `${meter['modelId']} of ${meter['manufacturerId']}`).join(', ')}`) : null,
                           isArray(certificate['verifiedTransparencySoftwareIds']) && certificate['verifiedTransparencySoftwareIds'].length
@@ -132,11 +137,6 @@ function certificateTable(station) {
             h('td', null, String(item.body['@id']), item.statedBy === 'RoamingNetworkOperator' ? h('div', 'muted small', 'stated by the roaming network operator in its place') : null),
             h('td', 'small', `${formatTime(certificate['notBefore'])} – ${formatTime(certificate['notAfter'])}`),
             h('td', null, item.forThisModel ? badge('yes', 'ok', 'For the model, the hardware revision and the firmware version of what names it') : badge('no', 'warn', 'Not for the model, hardware revision or firmware version of what names it'))));
-        const link = body.lastElementChild.querySelector('a');
-        if (link) {
-            link.href = String(certificate['documentURL']);
-            link.rel  = 'noopener';
-        }
     }
     table.append(body);
     return table;
@@ -389,7 +389,7 @@ const amountCheck = (check) => badge(AMOUNT_CHECKS[check]?.[0] ?? check, AMOUNT_
  */
 function evTalerEvidenceCard(result, actions) {
 
-    const { station, steps, settlement, verification } = result;
+    const { station, steps, settlement } = result;
     const first    = steps[0]?.verified;
     const money    = (amount, currency) => amount === undefined ? '—' : `${amount.toFixed(2)} ${currency}`;
     const kWh      = (value) => `${value.toString()} kWh`;
@@ -419,7 +419,7 @@ function evTalerEvidenceCard(result, actions) {
                         :                         h('span', null, badge('refused', 'error'), h('div', 'error-text small', step.error))));
     })));
 
-    const diagnostics = [ ...steps.flatMap(step => step.verified?.diagnostics ?? []), ...(verification?.diagnostics ?? []) ];
+    const diagnostics = steps.flatMap(step => step.verified?.diagnostics ?? []);
 
     return h('div', `card ${result.ok === false ? 'error-card' : ''}`,
         h('div', 'card-title-row', h('h3', null, `A session paid with EV Taler at ${result.evseId || '?'}`),

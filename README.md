@@ -75,8 +75,9 @@ epochs and price statements fit together.
   is said as such: the independent time of a measurement, the latest version, the consent of a customer without a
   receipt, the latest or only offer. The measurements themselves,
   signed by the meter, are Chargy's to check.
-- **Documents** — everything loaded, as POI reads it. A document can be **edited and verified again**: change a price, a
-  power, an identification or a signature, and see which check refuses it.
+- **Documents** — everything loaded, as POI reads it. A document can be **edited and verified again** (and reverted to
+  its original text afterwards): change a price, a power, an identification or a signature, and see which check refuses
+  it.
 
 
 ## Three ways in
@@ -332,6 +333,8 @@ npm --prefix "D:\Coding\OpenChargingCloud\WWCP_POI_Validator" test
 - `tests/transitions.test.js`: the trust transitions of the sessions demo verified, one refused, and the proofs of
   their targets with them, in their epoch; the journal of an app follows one way on and refuses the other as a fork,
   and takes everything of the QA and the Thuringia demo; with a holder untrusted, no transition and no proof holds.
+- `tests/util.test.js`: DOM-free helpers (`safeHttpURL`, `sameAnchor`), reverting edited documents in `DocumentPool`,
+  and error reporting on price statement proofs whose checkpoint lacks required witnesses.
 
 GitHub Actions run them (`.github/workflows/verify.yml`), and then make the demos anew, which have to be the ones
 committed, byte for byte; for the QA and the sessions demo with WWCP_POI.TS checked out next to the validator, at the tag
@@ -357,6 +360,7 @@ of its release:
 | `src/transfer.js` | the way of a report from the worker to the page, which keeps its classes |
 | `src/sources.js` | the demos, dropped files, and the servers of a trust anchor (POI_API) |
 | `src/documents.js` | what a document is, from its context or its shape; the pool of all documents |
+| `src/util.js` | DOM-free helpers shared by the analysis, the worker and the views: formatting, error messages, anchor comparison and URL validation |
 | `src/analyze.js` | the analysis with WWCP_POI.TS: trust, history, checkpoints, epochs, proofs, prices, evidence, archive |
 | `src/sessions.js` | charging sessions as an app checks them: their readings, trust context, meter key, historical evidence, prices |
 | `src/transitions.js` | trust transitions, verified from the trust anchor of the settings, a later one from the one it continues |

@@ -32,10 +32,7 @@ import { authenticationModesOf, secureDynamicQRCodeOf } from './authentication.j
 import { analyzeEVTalerEvidence } from './evTaler.js';
 import { observeVersions } from './journal.js';
 import { whyNotChecked } from './documents.js';
-import { plural, yieldToBrowser } from './dom.js';
-
-
-const message = (e) => e instanceof Error ? e.message : String(e);
+import { message, plural, sameAnchor, yieldToBrowser } from './util.js';
 
 const PARTY_TYPES = new Set([ 'ChargingStationOperator', 'EMobilityProvider', 'GridOperator', 'ParkingOperator', 'ChargingStationManufacturer',
                               'EnergyMeterManufacturer', 'TransparencySoftwareManufacturer', 'ConformityAssessmentBody', 'CalibrationLaboratory' ]);
@@ -1649,11 +1646,9 @@ export async function analyze(pool, settings, onProgress = () => {}) {
         try {
             const evidence = parseEvidence(document.json);
             result.evidence = evidence;
-            // The evidence names the trust anchor the app pinned: the same identity keys as the one given here, or others.
-            if (anchor !== undefined) {
-                const kept = TrustAnchor.parse(evidence.trustAnchor);
-                result.sameAnchor = kept.id === anchor.id && kept.keys.length === anchor.keys.length && kept.keys.every(key => anchor.keys.includes(key));
-            }
+            // The evidence names the trust anchor the app pinned: the same identity keys, holders and quorum as the one given here, or others.
+            if (anchor !== undefined)
+                result.sameAnchor = sameAnchor(TrustAnchor.parse(evidence.trustAnchor), anchor);
             result.verified = verifyEvidence(evidence, { witnesses: report.witnesses, requiredWitnesses: report.requiredWitnesses });
             result.ok = true;
         }
@@ -1720,6 +1715,8 @@ export async function analyze(pool, settings, onProgress = () => {}) {
             result.ok = step.ok !== false;
             if (!result.ok)
                 result.error = 'Its checkpoint does not carry the signatures required.';
+            if (!result.ok)
+                result.error = 'Its checkpoint does not carry the signatures required.';
         }
         catch (e) {
             result.ok = false;
@@ -1740,6 +1737,8 @@ export async function analyze(pool, settings, onProgress = () => {}) {
             proof.verify(step.checkpoint);
             result.checkpointStep = step;
             result.ok = step.ok !== false;
+            if (!result.ok)
+                result.error = 'Its checkpoint does not carry the signatures required.';
         }
         catch (e) {
             result.ok = false;

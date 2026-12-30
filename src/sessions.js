@@ -14,8 +14,7 @@ import {
     verifyHistoricalMeterEvidence, verifyMeterKey, verifySessionPriceEvidence,
 } from '@open-charging-cloud/wwcp-poi';
 
-
-const message = (e) => e instanceof Error ? e.message : String(e);
+import { message, sameAnchor } from './util.js';
 
 /** The key format of the meters of the sessions: a public key in SubjectPublicKeyInfo, as Chargy gives it (`publicKey`). */
 const KEY_FORMAT = 'spki-der';
@@ -77,13 +76,6 @@ function sessionKey(json, key) {
         return false;
     }
 }
-
-/** Whether two trust anchors are one: the same network, the same identity keys of the same holders, the same quorum. */
-function sameAnchor(left, right) {
-    const holders = (anchor) => anchor.holders.map(keys => [ ...keys ].sort().join(',')).sort().join(';');
-    return left.id === right.id && left.minConsensus === right.minConsensus && holders(left) === holders(right);
-}
-
 
 /**
  * Checks the charging sessions of the pool. `settings`: `anchor` (the trust anchor of the settings), `trustedIdentityKeyIds`

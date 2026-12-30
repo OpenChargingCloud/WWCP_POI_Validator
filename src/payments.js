@@ -33,4 +33,4 @@ export function webPaymentPageOf(entities) {
 }
 
 /** Where an app asks for a session at an EVSE, and gets its steps as offers: `POST {offersURL}EVSEs/{EVSE_Id}/evTaler/sessions`. */
-export const offersSessionsURL = (offersURL, evseId) => `${offersURL}EVSEs/${evseId}/evTaler/sessions`;
+export const offersSessionsURL = (offersURL, evseId) => `${offersURL.replace(/\/+$/, '')}/EVSEs/${evseId}/evTaler/sessions`;

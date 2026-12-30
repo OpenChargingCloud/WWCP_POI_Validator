@@ -171,3 +171,70 @@ test('A server answering nothing but 429 is given up after six times', async () 
     ]);
 
 });
+
+test('Aborting loadFromServers cancels a 429 wait immediately', async () => {
+
+    const controller = new AbortController();
+    const pool       = new DocumentPool();
+    const original   = globalThis.fetch;
+
+    globalThis.fetch = async () => {
+        setTimeout(() => controller.abort(new DOMException('Cancelled', 'AbortError')), 20);
+        return new Response('{"description":"Too many heavy reads!"}', { status: 429, headers: { 'Retry-After': '60' } });
+    };
+
+    const started = Date.now();
+    try {
+        await assert.rejects(loadFromServers(trustAnchor, pool, { signal: controller.signal }), /Cancelled/);
+    }
+    finally {
+        globalThis.fetch = original;
+    }
+
+    assert.ok(Date.now() - started < 1000, 'abort did not cancel the 429 retry wait');
+
+});
+
+test('Closed epochs with merge commits fetch every parent, not only the first', async () => {
+
+    const pool     = new DocumentPool();
+    const original = globalThis.fetch;
+    const fetched  = [];
+
+    const json = (body) => new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
+
+    const commits = {
+        'aaaa': { '@id': 'aaaa', parentIds: [ 'bbbb', 'cccc' ] },
+        'bbbb': { '@id': 'bbbb', parentIds: [ '0000' ] },
+        'cccc': { '@id': 'cccc', parentIds: [ '0000' ] },
+        '0000': { '@id': '0000', parentIds: [] },
+    };
+
+    globalThis.fetch = async (input) => {
+        const path = new URL(String(input)).pathname;
+        fetched.push(path);
+        if (path.endsWith('/history/epochs'))
+            return json([ { epoch: 1, status: 'closed' }, { epoch: 2, status: 'active' } ]);
+        if (path.endsWith('/history/epochs/1/checkpoints'))
+            return json([ { '@id': 'cp1', sequence: 0, epoch: 1, commitId: 'aaaa', final: true } ]);
+        if (path.endsWith('/history/epochs/2/checkpoints'))
+            return json([]);
+        const match = /\/history\/epochs\/1\/commits\/([0-9a-f]+)$/.exec(path);
+        if (match && commits[match[1]])
+            return json(commits[match[1]]);
+        if (path.endsWith('/history/commits'))
+            return json([]);
+        return new Response('{}', { status: 404 });
+    };
+
+    try {
+        await loadFromServers(trustAnchor, pool);
+    }
+    finally {
+        globalThis.fetch = original;
+    }
+
+    const epoch1Commits = fetched.filter(path => path.includes('/history/epochs/1/commits/')).map(path => path.split('/').at(-1));
+    assert.deepEqual(epoch1Commits.sort(), [ '0000', 'aaaa', 'bbbb', 'cccc' ]);
+
+});

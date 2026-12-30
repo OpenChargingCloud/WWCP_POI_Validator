@@ -6,7 +6,7 @@
 
 import { CONTEXT_PREFIX, TRUST_ANCHOR_QR_PREFIX, TRUST_TRANSITION_CONTEXT, WITNESS_PUBLICATION_POLICY_CONTEXT, TrustAnchor, isArray, isObject, parseJSON } from '@open-charging-cloud/wwcp-poi';
 
-import { formatBytes, i18n, plural } from './dom.js';
+import { formatBytes, i18n, plural } from './util.js';
 
 
 const ctx = (name) => CONTEXT_PREFIX + 'roamingNetwork/' + name;
@@ -507,12 +507,26 @@ export class DocumentPool {
 
     /** Replaces the text of a document, e.g. after the user edited it to see what the verification says then. */
     replaceText(document, text) {
-        const index = this.documents.indexOf(document);
+        const index        = this.documents.indexOf(document);
         const { id, name, origin, url, description } = document;
+        const originalText = document.originalText ?? document.text;
         this.documents.splice(index, 1);
-        const replaced = this.addText(name, text, origin, { url, description, edited: true });
+        const replaced = this.addText(name, text, origin, { url, description, edited: true, originalText });
         this.documents.splice(this.documents.indexOf(replaced), 1);
         this.documents.splice(index, 0, { ...replaced, id });
+        return this.documents[index];
+    }
+
+    /** Restores an edited document to the text it was loaded with. */
+    revertText(document) {
+        if (document.originalText === undefined)
+            return document;
+        const index = this.documents.indexOf(document);
+        const { id, name, origin, url, description, originalText } = document;
+        this.documents.splice(index, 1);
+        const restored = this.addText(name, originalText, origin, { url, description });
+        this.documents.splice(this.documents.indexOf(restored), 1);
+        this.documents.splice(index, 0, { ...restored, id });
         return this.documents[index];
     }
 

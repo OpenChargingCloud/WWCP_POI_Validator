@@ -229,6 +229,7 @@ function timeline(report, actions) {
             mark.title  = step.type === 'checkpoint' ? `Checkpoint ${step.checkpoint.sequence}${step.checkpoint.isFinal ? ' (final)' : ''}`
                         : step.type === 'root'       ? `Start: revision ${step.revision} (${step.kind})`
                         :                              `Revision ${step.revision}: ${step.changeSet?.description ?? ''}`;
+            mark.setAttribute('aria-label', mark.title);
             mark.addEventListener('click', () => actions.showStep(epoch.number, index));
             track.append(mark);
         });

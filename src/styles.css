@@ -658,7 +658,7 @@ table.grid th, table.grid td {
 table.grid th { color: var(--muted); font-weight: 600; font-size: 0.8rem; background: var(--panel-inset); }
 table.grid td.num, table.grid th.num { text-align: right; }
 table.grid tr.clickable { cursor: pointer; }
-table.grid tr.clickable:hover td { background: var(--panel-inset); }
+table.grid tr.clickable:hover td, table.grid tr.clickable:focus-visible td { background: var(--panel-inset); }
 table.grid tr.selected td { background: var(--accent-soft); }
 table.grid tr.failed td { color: var(--error-fg); }
 table.grid tr.from-template td { background: var(--info-bg); }

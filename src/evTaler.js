@@ -16,11 +16,7 @@
 
 import { EVTalerContractTerms, EVTalerSettlement, get, isArray, isObject } from '@open-charging-cloud/wwcp-poi';
 
-const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
-
-
-
-const message = (e) => e instanceof Error ? e.message : String(e);
+import { message, plural } from './util.js';
 
 /** Why the parts after step 1 are not checked here. */
 export const NOT_CHECKED_HERE = 'Its signed meter values are verified by a transparency software that knows the format of the meter, such as the Chargy WebApp, not by this page: ' +

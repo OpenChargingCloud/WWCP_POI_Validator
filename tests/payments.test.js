@@ -40,5 +40,6 @@ test('The web payment page: none where none of them names one, and no text is no
 test('Offers: an app posts to EVSEs/{EVSE_Id}/evTaler/sessions under the offers URL of the merchant', () => {
 
     assert.equal(offersSessionsURL('https://poi.gef.example/RNs/QA/', 'DE*GEF*E1*1'), 'https://poi.gef.example/RNs/QA/EVSEs/DE*GEF*E1*1/evTaler/sessions');
+    assert.equal(offersSessionsURL('https://poi.gef.example/RNs/QA',  'DE*GEF*E1*1'), 'https://poi.gef.example/RNs/QA/EVSEs/DE*GEF*E1*1/evTaler/sessions');
 
 });
