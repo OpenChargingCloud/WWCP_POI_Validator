@@ -43,8 +43,8 @@ function proofStructure(roamingNetwork) {
             }
             else if (isObject(value) && '@leaves' in value) {
                 const leaves = isArray(value['@leaves']) ? value['@leaves'] : [];
-                const paths  = leaves.reduce((sum, leaf) => sum + (isArray(leaf['@auditPath']) ? leaf['@auditPath'].length : 0), 0);
-                hashes += paths;
+                const paths  = leaves.reduce((sum, leaf) => Number(sum) + (isObject(leaf) && isArray(leaf['@auditPath']) ? leaf['@auditPath'].length : 0), 0);
+                hashes += Number(paths);
                 item.append(h('code', null, array), ' ', badge(`partial: ${leaves.length} of ${value['@size']}`, 'info'), ' ',
                             h('span', 'muted', leaves.map(leaf => `${String(leaf['@entity']?.['@id'])} at ${leaf['@index']} (${(leaf['@auditPath'] ?? []).length} hashes)`).join(', ')));
                 const nested = h('ul');
@@ -470,7 +470,7 @@ function commitProofTable(report, actions) {
             h('td', null, result.checkpointStep ? `${result.checkpointStep.checkpoint.sequence} of epoch ${result.checkpointStep.checkpoint.epoch}` : shortId(String(get(result.document.json, 'checkpointId')), 10)),
             h('td', 'num', jsonText(get(result.document.json, '@index'))),
             h('td', 'num', jsonText(get(result.document.json, '@size'))),
-            h('td', 'num', String((get(result.document.json, '@auditPath') ?? []).length)),
+            h('td', 'num', String((() => { const path = get(result.document.json, '@auditPath'); return isArray(path) ? path.length : 0; })())),
             h('td', null, result.ok ? badge('in the checkpoint', 'ok') : badge('refused', 'error', result.error), result.ok ? null : h('div', 'check-detail', result.error))));
     }
     table.append(body);

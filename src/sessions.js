@@ -17,7 +17,7 @@ import {
 import { message, sameAnchor } from './util.js';
 
 /** The key format of the meters of the sessions: a public key in SubjectPublicKeyInfo, as Chargy gives it (`publicKey`). */
-const KEY_FORMAT = 'spki-der';
+const KEY_FORMAT = /** @type {const} */ ('spki-der');
 
 
 /** The payload of an OCMF document, `OCMF|{payload}|{signature}`. */
@@ -88,13 +88,14 @@ export function analyzeSessions(documents, settings, issue) {
 
     return documents.map(document => {
 
-        const json     = document.json;
-        const evidence = get(json, 'poiEvidence');
-        const result   = {
+        const json      = document.json;
+        const evidence  = /** @type {any} */ (get(json, 'poiEvidence'));
+        const bootstrap = isObject(evidence?.['bootstrap']) ? evidence['bootstrap'] : {};
+        const result    = {
             document,
             evseId:            String(get(evidence, 'EVSEId') ?? get(json, 'chargeboxIdentifier') ?? ''),
             roamingNetworkId:  get(evidence, 'roamingNetworkId'),
-            offeredAnchor:     get(get(evidence, 'bootstrap') ?? {}, 'trustAnchor'),
+            offeredAnchor:     get(bootstrap, 'trustAnchor'),
         };
 
         const refuse = (text, level = 'error') => {
@@ -135,7 +136,7 @@ export function analyzeSessions(documents, settings, issue) {
         let historical;
 
         try {
-            const operator = RoamingNetworkOperator.parse(get(get(evidence, 'bootstrap'), 'keyStatement'), anchor.id);
+            const operator = RoamingNetworkOperator.parse(get(bootstrap, 'keyStatement'), anchor.id);
             if (operator.keyStatement === undefined)
                 return refuse('its operator gives no key statement.');
             const options = { trustedIdentityKeyIds: settings.trustedIdentityKeyIds ?? anchor.keys, otherIdentityKeys: operator.identityKeys };

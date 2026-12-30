@@ -71,7 +71,7 @@ function entry(key, kind, owner, extra = {}) {
  * Every key of a version: the identity keys of the roaming network operator and the signing keys its certificates
  * certify, the signing and identity keys of every party, and the keys of the witnesses a verifier trusts. Keyed by `@id`.
  */
-export function keyDirectory(network, { anchor, witnesses = [] } = {}) {
+export function keyDirectory(network, { anchor = undefined, witnesses = [] } = {}) {
 
     const directory = new Map();
     const pinned    = new Set(anchor?.keys ?? []);

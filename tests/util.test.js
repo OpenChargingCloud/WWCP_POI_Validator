@@ -9,7 +9,9 @@ import assert from 'node:assert/strict';
 import { TrustAnchor } from '@open-charging-cloud/wwcp-poi';
 
 import { DocumentPool } from '../src/documents.js';
-import { safeHttpURL, sameAnchor } from '../src/util.js';
+import { reportFilename, serializeReport } from '../src/export.js';
+import { orderCommits } from '../src/history.js';
+import { buildHashAnchorURL, parseHashAnchor, safeHttpURL, sameAnchor } from '../src/util.js';
 import { analyzeDemo } from './helpers.js';
 
 
@@ -80,5 +82,56 @@ test('A price statement proof whose checkpoint lacks required witnesses records 
         assert.equal(item.ok, false);
         assert.equal(item.error, 'Its checkpoint does not carry the signatures required.');
     }
+
+});
+
+test('orderCommits: orders branches and diamond merges by revision then lower id, skipping orphans', () => {
+
+    const item = (id, revision, parentIds) => ({ commit: { id, revision, parentIds } });
+
+    const commits = [
+        item('m1',     3, [ 'b_high', 'a_low' ]),
+        item('orphan', 2, [ 'missing' ]),
+        item('b_high', 1, [ 'root' ]),
+        item('a_low',  1, [ 'root' ]),
+        item('b_next', 2, [ 'b_high' ]),
+        item('a_next', 2, [ 'a_low' ]),
+        item('root',   0, []),
+    ];
+
+    const ordered = orderCommits(commits, [ 'root' ]);
+
+    assert.deepEqual(ordered.map(entry => entry.commit.id), [ 'a_low', 'b_high', 'a_next', 'b_next', 'm1' ]);
+
+});
+
+test('parseHashAnchor and buildHashAnchorURL: round-trip trust anchor in fragment and strip ?demo=', () => {
+
+    const anchor = 'WWCP/TA-2:ABC+123/XYZ=';
+    const url    = buildHashAnchorURL('https://validator.example/index.html?demo=qa#old', anchor);
+
+    assert.equal(url.includes('demo='), false);
+    assert.equal(parseHashAnchor(new URL(url).hash), anchor);
+    assert.equal(parseHashAnchor(''), undefined);
+    assert.equal(parseHashAnchor('#other=1'), undefined);
+    assert.equal(parseHashAnchor('#anchor=%20%20'), undefined);
+
+});
+
+test('serializeReport and reportFilename: produce clean JSON summary of a verification report', async () => {
+
+    const report   = await analyzeDemo('qa');
+    const summary  = serializeReport(report, { appVersion: '0.1.0', poiVersion: '0.9.0', exportedAt: Date.parse('2026-06-01T12:00:00Z') });
+    const roundtrip = JSON.parse(JSON.stringify(summary));
+
+    assert.equal(roundtrip.roamingNetworkId, 'QA');
+    assert.equal(roundtrip.verdict.level, 'ok');
+    assert.equal(roundtrip.verdict.commits, 29);
+    assert.equal(roundtrip.head.epoch, 2);
+    assert.equal(roundtrip.head.revision, 11);
+    assert.equal(roundtrip.validator.version, '0.1.0');
+    assert.equal(roundtrip.validator.exportedAt, '2026-06-01T12:00:00.000Z');
+    assert.ok(Array.isArray(roundtrip.head.eTags) && roundtrip.head.eTags.length > 0);
+    assert.match(reportFilename(report), /^wwcp-poi-report-QA-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z\.json$/);
 
 });

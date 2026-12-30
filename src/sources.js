@@ -113,7 +113,7 @@ async function waitSeconds(seconds, signal, onSecond) {
         onSecond(left);
         await new Promise((resolve, reject) => {
             const onAbort = () => { clearTimeout(timer); reject(signal.reason); };
-            const timer   = setTimeout(() => { signal?.removeEventListener('abort', onAbort); resolve(); }, 1000);
+            const timer   = setTimeout(() => { signal?.removeEventListener('abort', onAbort); resolve(undefined); }, 1000);
             signal?.addEventListener('abort', onAbort, { once: true });
         });
     }
@@ -124,7 +124,7 @@ async function waitSeconds(seconds, signal, onSecond) {
  * answer, or answers something else, is just one more document that did not load; the next one is asked only when the
  * first gave nothing at all.
  */
-export async function loadFromServers(trustAnchorText, pool, { onProgress, signal, stationIds = [] } = {}) {
+export async function loadFromServers(trustAnchorText, pool, { onProgress = undefined, signal = undefined, stationIds = [] } = {}) {
 
     const text   = trustAnchorText.trim();
     const anchor = text.startsWith('{') ? TrustAnchor.fromJSON(JSON.parse(text)) : TrustAnchor.parse(text);

@@ -93,6 +93,9 @@ jobs:
           VERSION=$(node -p "require('@open-charging-cloud/wwcp-poi/package.json').version")
           echo "Verified with WWCP_POI.TS $VERSION, $(git -C ../WWCP_POI.TS log -1 --format='%H, %cs: %s')" | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Typecheck
+        run: npm run typecheck
+
       # The demos verify, documents changed after they were signed are refused, and "Load from its servers" loads the
       # QA demo from tools/mock-poi-server.mjs, waiting where it answers 429. JUnit as well, for 'gh run download'.
       - name: Test

@@ -281,7 +281,7 @@ function mapView(content, tree, selectedPath, onSelect) {
         for (const { operator, operatorIndex, pool, lat, lng } of pools) {
 
             const stations = isArray(pool['chargingStations']) ? pool['chargingStations'] : [];
-            const evses    = stations.reduce((sum, station) => sum + (isArray(station['EVSEs']) ? station['EVSEs'].length : 0), 0);
+            const evses    = stations.reduce((sum, station) => Number(sum) + (isObject(station) && isArray(station['EVSEs']) ? station['EVSEs'].length : 0), 0);
             const marker   = L.circleMarker([ lat, lng ], {
                 ...style(stations.length, false),
                 fillColor:    OPERATOR_COLORS[operatorIndex % OPERATOR_COLORS.length],
@@ -460,7 +460,7 @@ function evTalerOfEvse(effectiveContent, path, evse) {
     const pool     = entityAt(effectiveContent, path.slice(0, 2));
     const tariffs  = isArray(operator['chargingTariffs']) ? operator['chargingTariffs'] : [];
     const ids      = isArray(evse['chargingTariffIds']) ? evse['chargingTariffIds'].map(String) : [];
-    const station  = { operator, chargingPool: pool, evses: [ evse ], tariffs: new Map([ [ id, ids.map(tariffId => tariffs.find(item => String(item['@id']) === tariffId)).filter(Boolean) ] ]) };
+    const station   = /** @type {any} */ ({ operator, chargingPool: pool, evses: [ evse ], tariffs: new Map([ [ id, ids.map(tariffId => tariffs.find(item => String(item['@id']) === tariffId)).filter(Boolean) ] ]) });
     const tariff   = evTalerTariffOf(station, id);
     const exchanges = evTalerExchangesAt(station, id);
     const options  = isArray(pool?.['paymentOptions']) ? pool['paymentOptions'].map(String) : [];

@@ -15,9 +15,11 @@
 import { TrustAnchor }                                     from '@open-charging-cloud/wwcp-poi';
 
 import { DocumentPool, trustAnchorTextOf }                 from './documents.js';
+import { reportFilename, serializeReport }                 from './export.js';
 import { AnalysisRunner, Superseded }                      from './runner.js';
 import { DEMOS, loadDemo, loadDemoManifest, loadFiles, loadFromServers } from './sources.js';
 import { $, button, clear, formatTime, h, plural, shortId } from './dom.js';
+import { parseHashAnchor }                                 from './util.js';
 
 import { renderOverview }   from './views/overview.js';
 import { renderTrust }      from './views/trust.js';
@@ -58,7 +60,7 @@ const state = {
 
 // The analysis runs in a worker of this very script (index.js); where the browser gives none, e.g. a page opened as a file,
 // in the page. Match query strings and content-hashed filenames as well as the plain `validator.js`.
-const scriptURL = document.currentScript?.src
+const scriptURL = (document.currentScript instanceof HTMLScriptElement ? document.currentScript.src : undefined)
                   ?? [ ...document.scripts ].find(script => /(?:^|\/)validator(?:\.[^/?#]+)?\.js(?:[?#]|$)/.test(script.src))?.src;
 const runner    = new AnalysisRunner(() => scriptURL === undefined ? undefined : new Worker(scriptURL));
 
@@ -503,6 +505,19 @@ const actions = {
         updateSettingsSummary();
         await run();
     },
+    /** Downloads a concise JSON summary of the current verification report; everything stays local in the browser. */
+    exportReport() {
+        if (state.report === undefined)
+            return;
+        const summary = serializeReport(state.report, { appVersion: __APP_VERSION__, poiVersion: __POI_VERSION__ });
+        const blob    = new Blob([ JSON.stringify(summary, null, 2) + '\n' ], { type: 'application/json' });
+        const url     = URL.createObjectURL(blob);
+        const link    = h('a');
+        link.href     = url;
+        link.download = reportFilename(state.report);
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    },
 };
 
 
@@ -515,13 +530,14 @@ async function init() {
     $('appVersion').textContent = __APP_VERSION__;
     $('poiVersion').textContent = __POI_VERSION__;
 
+    /** @type {HTMLButtonElement[]} */
     const tabButtons = [ ...$('tabs').querySelectorAll('button') ];
     for (const tab of tabButtons)
         tab.addEventListener('click', () => { if (!tab.disabled) switchTab(tab.dataset.tab); });
 
     $('tabs').addEventListener('keydown', (event) => {
         const enabled = tabButtons.filter(tab => !tab.disabled);
-        const index   = enabled.indexOf(document.activeElement);
+        const index   = enabled.indexOf(/** @type {HTMLButtonElement} */ (document.activeElement));
         if (index < 0)
             return;
         const next = event.key === 'ArrowRight' ? enabled[(index + 1) % enabled.length]
@@ -556,9 +572,10 @@ async function init() {
 
     $('trustAnchor').addEventListener('input', () => { renderTrustedKeys(); updateSettingsSummary(); });
 
-    $('fileInput').addEventListener('change', async (event) => {
-        await addFiles([ ...event.target.files ]);
-        event.target.value = '';
+    const fileInput = $('fileInput');
+    fileInput.addEventListener('change', async () => {
+        await addFiles([ ...(fileInput.files ?? []) ]);
+        fileInput.value = '';
     });
 
     const dropZone = $('dropZone');
@@ -567,7 +584,7 @@ async function init() {
         document.addEventListener(name, (event) => { event.preventDefault(); dropZone.classList.add('dragging'); });
 
     for (const name of [ 'dragleave', 'drop' ])
-        document.addEventListener(name, (event) => { event.preventDefault(); if (name === 'drop' || event.relatedTarget === null) dropZone.classList.remove('dragging'); });
+        document.addEventListener(name, (event) => { event.preventDefault(); if (name === 'drop' || /** @type {DragEvent} */ (event).relatedTarget === null) dropZone.classList.remove('dragging'); });
 
     document.addEventListener('drop', (event) => addFiles([ ...(event.dataTransfer?.files ?? []) ]));
 
@@ -596,7 +613,26 @@ async function init() {
         const manifest = demo ? await loadDemoManifest(demo) : undefined;
         if (manifest)
             await startDemo(manifest);
+        return;
     }
+
+    // #anchor=... pre-fills a trust anchor from the URL fragment without sending any network request until the user asks.
+    const applyHashAnchor = () => {
+        const hashAnchor = parseHashAnchor(location.hash);
+        if (hashAnchor === undefined)
+            return;
+        $('trustAnchor').value = hashAnchor;
+        state.untrusted.clear();
+        renderTrustedKeys();
+        updateSettingsSummary();
+        if (trustAnchorOf(hashAnchor) !== undefined)
+            setStatus('idle', 'Trust anchor loaded from link — press "Load from its servers" or drop documents to verify.');
+        else
+            setStatus('error', 'The trust anchor in the link can not be read.');
+    };
+
+    applyHashAnchor();
+    window.addEventListener('hashchange', applyHashAnchor);
 
 }
 

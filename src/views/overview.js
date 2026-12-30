@@ -7,12 +7,13 @@ import qrcode from 'qrcode-generator';
 
 import { get } from '@open-charging-cloud/wwcp-poi';
 
-import { badge, facts, formatTime, h, i18n, plural, section, shortId } from '../dom.js';
+import { badge, button, copyButton, facts, formatTime, h, i18n, plural, section, shortId } from '../dom.js';
+import { buildHashAnchorURL } from '../util.js';
 import { countEntities } from '../entities.js';
 import { emptyState, etagList, linkButton, networkName } from './common.js';
 
 
-function verdictBanner(report) {
+function verdictBanner(report, actions) {
 
     const { verdict } = report;
     const head    = report.head;
@@ -50,7 +51,8 @@ function verdictBanner(report) {
     }
 
     return h('div', `verdict ${verdict.level}`, h('div', 'verdict-icon', verdict.level === 'ok' ? '✓' : verdict.level === 'error' ? '✗' : '!'),
-             h('div', null, h('h2', null, title), h('p', null, text)));
+             h('div', 'verdict-body', h('h2', null, title), h('p', null, text)),
+             h('div', 'verdict-actions', button('Export report (JSON)', () => actions.exportReport(), 'small')));
 
 }
 
@@ -61,7 +63,9 @@ function qrCodeOf(text) {
         qr.addData(text, /^[0-9A-Z $%*+\-./:]+$/.test(text) ? 'Alphanumeric' : 'Byte');
         qr.make();
         const holder = h('div', 'qr');
-        holder.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 6, scalable: true, alt: 'QR code of the trust anchor' });
+        holder.setAttribute('role', 'img');
+        holder.setAttribute('aria-label', 'QR code of the trust anchor');
+        holder.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 6, scalable: true });
         return holder;
     }
     catch {
@@ -75,8 +79,9 @@ function trustAnchorCard(report) {
     const { anchor: info } = report;
 
     if (info.kind === 'pinned') {
-        const anchor = info.anchor;
-        const qr     = qrCodeOf(info.text.startsWith('WWCP/') ? info.text : anchor.toQRCode());
+        const anchor    = info.anchor;
+        const shareText = info.text.startsWith('WWCP/') ? info.text : anchor.toQRCode();
+        const qr        = qrCodeOf(shareText);
         return h('div', 'card',
             h('h3', null, 'Trust anchor ', badge('pinned', 'ok')),
             h('div', 'card-split',
@@ -88,7 +93,8 @@ function trustAnchorCard(report) {
                     [ 'Servers', h('div', 'stack', ...anchor.urls.map(url => h('code', 'url', url))) ],
                 ]),
                 qr),
-            h('p', 'note', 'Only the key @ids and the quorum are trusted. The name of a QR code is not: the page shows the one the verified network signs.'),
+            h('div', 'card-actions', copyButton(() => buildHashAnchorURL(location.href, shareText), 'Copy link')),
+            h('p', 'note', 'Only the key @ids and the quorum are trusted. The name of a QR code is not: the page shows the one the verified network signs. A copied link carries the anchor in the URL fragment, so it never reaches a server.'),
             report.followedAnchor ? h('p', 'note', 'The history moved on to other identity keys (key succession, 8.6); proofs of later versions are checked with the keys it followed.') : null,
         );
     }
@@ -254,7 +260,7 @@ export function renderOverview(container, state, actions) {
 
     const report = state.report;
 
-    container.append(verdictBanner(report));
+    container.append(verdictBanner(report, actions));
 
     const grid = h('div', 'cards');
     for (const card of [ networkCard(report), trustAnchorCard(report), headCard(report, actions), countsCard(report), historyCard(report), appCard(report, actions) ])

@@ -58,3 +58,24 @@ export function safeHttpURL(value) {
         return undefined;
     }
 }
+
+/**
+ * Extracts a trust anchor passed in the URL fragment (`#anchor=...`). Fragments stay in the browser and are never sent to
+ * a web server, unlike query strings.
+ */
+export function parseHashAnchor(hash) {
+    if (typeof hash !== 'string' || hash.length <= 1)
+        return undefined;
+    const raw    = hash.startsWith('#') ? hash.slice(1) : hash;
+    const params = new URLSearchParams(raw);
+    const value  = params.get('anchor')?.trim();
+    return value ? value : undefined;
+}
+
+/** Builds a shareable page URL carrying the given trust anchor in its fragment, stripping any `?demo=` parameter. */
+export function buildHashAnchorURL(currentURL, anchorText) {
+    const url = new URL(currentURL);
+    url.searchParams.delete('demo');
+    url.hash = `anchor=${encodeURIComponent(anchorText.trim())}`;
+    return url.href;
+}

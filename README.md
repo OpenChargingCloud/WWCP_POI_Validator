@@ -18,8 +18,9 @@ epochs and price statements fit together.
 
 ## What it shows
 
-- **Overview** — the verdict, the roaming network as its verified head names it, the trust anchor with its QR code, the
-  head with its ETags, what the network holds, a timeline of the history and every finding.
+- **Overview** — the verdict (with a button to export a concise JSON audit summary locally), the roaming network as its
+  verified head names it, the trust anchor with its QR code and a shareable `#anchor=…` link, the head with its ETags,
+  what the network holds, a timeline of the history and every finding.
 - **Trust** — your trust decisions: which identity keys of the trust anchor you trust (below); trust transitions to
   other identity keys or the next epoch, signed by the holders of both (below); the key statements of the operator
   one after the other, as a server gives them at `~/RNs/{RN_Id}/keyStatements`, followed from the trust anchor to the
@@ -126,6 +127,7 @@ epochs and price statements fit together.
    switch the verification time to *now* in the settings to see them refused.
 
 `index.html?demo=qa`, `index.html?demo=thuringia`, `index.html?demo=branches` and `index.html?demo=sessions` start a demo right away.
+`index.html#anchor=<URL-encoded trust anchor>` pre-fills a trust anchor from the URL fragment (which never leaves the browser) without contacting any server until you press *Load from its servers*.
 
 
 ## Your trust decisions
@@ -333,16 +335,33 @@ npm --prefix "D:\Coding\OpenChargingCloud\WWCP_POI_Validator" test
 - `tests/transitions.test.js`: the trust transitions of the sessions demo verified, one refused, and the proofs of
   their targets with them, in their epoch; the journal of an app follows one way on and refuses the other as a fork,
   and takes everything of the QA and the Thuringia demo; with a holder untrusted, no transition and no proof holds.
-- `tests/util.test.js`: DOM-free helpers (`safeHttpURL`, `sameAnchor`), reverting edited documents in `DocumentPool`,
-  and error reporting on price statement proofs whose checkpoint lacks required witnesses.
+- `tests/util.test.js`: DOM-free helpers (`safeHttpURL`, `sameAnchor`, `parseHashAnchor`, `buildHashAnchorURL`),
+  reverting edited documents in `DocumentPool`, min-heap commit ordering (`orderCommits`), JSON report serialization
+  (`serializeReport`), and error reporting on price statement proofs whose checkpoint lacks required witnesses.
+
+Static JSDoc typechecking (`jsconfig.json`) runs without changing the webpack build:
+
+```bash
+npm --prefix "D:\Coding\OpenChargingCloud\WWCP_POI_Validator" run typecheck
+```
+
+An automated headless Chromium smoke test (`tools/smoke-test-browser.mjs`, using `playwright-core`) verifies the built
+`dist/` page across all four demos, all tabs, `#anchor=…`, JSON report export and edit/revert, failing on any console
+error or uncaught page exception:
+
+```bash
+npm --prefix "D:\Coding\OpenChargingCloud\WWCP_POI_Validator" run build
+npm --prefix "D:\Coding\OpenChargingCloud\WWCP_POI_Validator" run test:browser
+```
 
 GitHub Actions run them (`.github/workflows/verify.yml`), and then make the demos anew, which have to be the ones
 committed, byte for byte; for the QA and the sessions demo with WWCP_POI.TS checked out next to the validator, at the tag
 of its release:
 
-- **CI** (`ci.yml`), on every push and pull request: with the release of WWCP_POI.TS `package-lock.json` holds, on
-  Debian 13 with Node 24.11.0, the oldest it runs on, and 26 (a container on GitHub's Ubuntu runner, as in the rest of this stack), and on
-  Windows with Node 24.
+- **CI** (`ci.yml`), on every push and pull request: with the release of WWCP_POI.TS `package-lock.json` holds,
+  running `typecheck`, `test`, `build` and byte-for-byte demo reproducibility on Debian 13 with Node 24.11.0 (the oldest
+  it runs on) and 26 (a container on GitHub's Ubuntu runner, as in the rest of this stack), and on Windows with Node 24,
+  plus a `browser-smoke` job on Ubuntu running `npm run test:browser` against `dist/`.
 - **Nightly** (`nightly.yml`): the same once more, and with WWCP_POI.TS master, built and taken instead of the release. A
   red there means WWCP_POI.TS moved on and the validator has to follow before its next release: adapt it, make the demos
   anew (`npm run vendor:qa`, `npm run vendor:sessions`, `npm run generate:thuringia`, `npm run generate:branches`), and take the release once it is on
@@ -360,8 +379,12 @@ of its release:
 | `src/transfer.js` | the way of a report from the worker to the page, which keeps its classes |
 | `src/sources.js` | the demos, dropped files, and the servers of a trust anchor (POI_API) |
 | `src/documents.js` | what a document is, from its context or its shape; the pool of all documents |
-| `src/util.js` | DOM-free helpers shared by the analysis, the worker and the views: formatting, error messages, anchor comparison and URL validation |
-| `src/analyze.js` | the analysis with WWCP_POI.TS: trust, history, checkpoints, epochs, proofs, prices, evidence, archive |
+| `src/util.js` | DOM-free helpers shared by the analysis, the worker and the views: formatting, error messages, anchor comparison, URL validation and `#anchor=…` handling |
+| `src/export.js` | plain-JSON audit export of a verification report |
+| `src/analyze.js` | orchestrates the analysis with WWCP_POI.TS, settings, unchecked documents and verdict |
+| `src/history.js` | history replay by epoch: causal commit ordering, change-set ownership, key succession, late anchoring, checkpoints, tips and quorum |
+| `src/proofs.js` | app-facing checks: station proofs, price statements, evidence, attestations, checkpoint proofs, archive and runtime status |
+| `src/qidigital.js` | QI-Digital papers (calibration certificates, certificates and declarations of conformity) checked against the head and each other |
 | `src/sessions.js` | charging sessions as an app checks them: their readings, trust context, meter key, historical evidence, prices |
 | `src/transitions.js` | trust transitions, verified from the trust anchor of the settings, a later one from the one it continues |
 | `src/evTaler.js` | the file an app kept of a session paid with EV Taler: its station and the steps that need no signed meter value, in the order an app checks them; the rest is read and left to the Chargy WebApp |
@@ -373,7 +396,7 @@ of its release:
 | `src/entities.js` | the entities of a version: tree, provenance of effective values, Merkle paths, entity history |
 | `src/views/*.js` | overview, trust, history, network, proofs & prices (with `qidigital.js`), sessions, documents |
 | `tests/*.test.js` | the demos, documents changed after they were signed, loading from servers, sessions, trust decisions and transitions |
-| `tools/*.mjs` | the QA and the sessions demo vendored, the Thuringia and the Saale-Unstrut demo generated, a stand-in POI_API server |
+| `tools/*.mjs` | the QA and the sessions demo vendored, the Thuringia and the Saale-Unstrut demo generated, a stand-in POI_API server, and the headless browser smoke test |
 
 Every verdict is the library's: the page only records what it checked, step by step, and goes on where it can, so that
 one refused signature does not hide the rest of the history, and a commit refused on one branch does not hide the others.

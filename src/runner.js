@@ -36,7 +36,7 @@ export class AnalysisRunner {
     }
 
     /** The report of the documents of the pool, as `analyze` gives it. */
-    async run(pool, settings, onProgress = () => {}) {
+    async run(pool, settings, onProgress = (_text, _fraction) => {}) {
 
         this.cancel();
 

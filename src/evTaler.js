@@ -32,12 +32,13 @@ export function analyzeEVTalerEvidence(documents, { verifyStation }, issue) {
 
     return documents.map(document => {
 
-        const json   = document.json;
-        const result = {
+        const json           = document.json;
+        const sessionStarted = get(json, 'sessionStarted');
+        const result         = {
             document,
             ok:             false,
             evseId:         String(get(json, 'EVSEId') ?? ''),
-            sessionStarted: typeof get(json, 'sessionStarted') === 'string' ? get(json, 'sessionStarted') : undefined,
+            sessionStarted: typeof sessionStarted === 'string' ? sessionStarted : undefined,
             steps:          [],
         };
 

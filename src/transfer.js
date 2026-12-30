@@ -44,11 +44,17 @@ const ANY_KEY = {
 
 /** The prototypes of these classes, by the name they are sent as: worker and page are of one script, so they know the same. */
 const classes = (() => {
+    /** @type {Map<string, any> | undefined} */
     let known;
-    return () => known ??= new Map([
-        ...Object.entries(CLASSES).map(([ name, value ]) => [ name, value.prototype ]),
-        [ 'CoseKey', Object.getPrototypeOf(POIPublicKey.parse(ANY_KEY).key) ],
-    ]);
+    return () => {
+        if (known === undefined) {
+            known = new Map();
+            for (const [ name, value ] of Object.entries(CLASSES))
+                known.set(name, value.prototype);
+            known.set('CoseKey', Object.getPrototypeOf(POIPublicKey.parse(ANY_KEY).key));
+        }
+        return known;
+    };
 })();
 
 

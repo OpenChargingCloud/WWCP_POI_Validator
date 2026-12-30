@@ -518,6 +518,7 @@ code.id { font-size: 0.85em; white-space: nowrap; }
     display:       flex;
     gap:           14px;
     align-items:   center;
+    flex-wrap:     wrap;
     margin-top:    18px;
     padding:       14px 18px;
     border-radius: 10px;
@@ -525,6 +526,8 @@ code.id { font-size: 0.85em; white-space: nowrap; }
     background:    var(--panel);
 }
 
+.verdict-body { flex: 1; min-width: 240px; }
+.verdict-actions { flex: none; }
 .verdict h2 { margin: 0 0 2px; font-size: 1.15rem; }
 .verdict p  { margin: 0; color: var(--muted); }
 

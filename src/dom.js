@@ -9,6 +9,7 @@ import { formatBytes, i18n, plural, safeHttpURL, yieldToBrowser } from './util.j
 export { formatBytes, i18n, plural, safeHttpURL, yieldToBrowser };
 
 
+/** @returns {any} */
 export const $ = (id) => document.getElementById(id);
 
 /** An element with a class and children: nodes, texts, numbers; null and undefined are left out, arrays flattened. */
@@ -140,7 +141,7 @@ const MAX_INLINE = 80;
  * A collapsible tree of a JSON value as POI reads it (decimals stay decimals). Children are rendered when expanded, so
  * that documents of hundreds of kilobytes open at once. `open` is how many levels start expanded.
  */
-export function jsonView(value, { open = 1, highlight } = {}) {
+export function jsonView(value, { open = 1, highlight = undefined } = {}) {
     const root = h('div', 'json-view');
     root.append(jsonNode(undefined, value, open, '$', highlight));
     return root;

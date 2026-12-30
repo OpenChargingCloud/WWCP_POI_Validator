@@ -272,6 +272,7 @@ export function provenance(storedContent, path, type, effective) {
         if (property === 'chargingTariffIds' && own === undefined) {
             const station = path.length >= 2 ? entityAt(storedContent, path.slice(0, -1)) : undefined;
             const pool    = path.length >= 3 ? entityAt(storedContent, path.slice(0, -2)) : undefined;
+            /** @type {[ any[], string ][]} */
             const levels  = [ [ templates, 'EVSE template' ], [ templatesOf(storedContent, path.slice(0, -1), 'ChargingStation', station), 'charging station template' ],
                               [ templatesOf(storedContent, path.slice(0, -2), 'ChargingPool', pool), 'charging pool template' ] ];
             for (const [ list, what ] of levels) {
@@ -317,9 +318,15 @@ export function provenance(storedContent, path, type, effective) {
  * at the top the root, the digest of the roaming network, which the `effectiveTree` ETag of the commit names. This is
  * what a proof of the entity gives (8.4), calculated here from the whole version.
  */
+/**
+ * @param {any} effective
+ * @param {Array<{ array: string, id: string }>} path
+ * @param {import('@open-charging-cloud/wwcp-poi').HashAlgorithm} [algorithm]
+ */
 export function merklePath(effective, path, algorithm = 'sha256') {
 
     const levels = [];
+    /** @type {Array<{ json: any, kind: import('@open-charging-cloud/wwcp-poi').TreeNodeKind, array?: string, index?: number, siblings?: any[] }>} */
     const nodes  = [ { json: effective, kind: 'roamingNetwork' } ];
 
     for (const { array, id } of path) {
